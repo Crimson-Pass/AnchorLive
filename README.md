@@ -31,7 +31,7 @@ flowchart LR
 Requirements: **Python 3.10+** and **`ffmpeg` / `ffprobe`**. First-run installs dependencies and prepares the 3 beauty starter packs (~15–30s cold start; instant on subsequent runs).
 
 ```bash
-git clone https://github.com/mornz/AnchorLive.git
+git clone https://github.com/Crimson-Pass/AnchorLive.git
 cd AnchorLive
 ./start.sh   # On Windows: start.bat
 ```

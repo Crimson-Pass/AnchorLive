@@ -20,7 +20,7 @@
 前置依赖：**Python 3.10+** 与 **`ffmpeg` / `ffprobe`**（macOS 可用 `brew install ffmpeg`）。首次启动会自动安装依赖并准备 3 位示范主播包（离线冷生成约 15–30 秒，二次启动秒开）。
 
 ```bash
-git clone https://github.com/mornz/AnchorLive.git
+git clone https://github.com/Crimson-Pass/AnchorLive.git
 cd AnchorLive
 ./start.sh   # Windows 用户双击或运行 start.bat
 ```
