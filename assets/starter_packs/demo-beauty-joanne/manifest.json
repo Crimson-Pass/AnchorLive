@@ -136,7 +136,7 @@
       "clip_url": "/packs/demo-beauty-joanne/clips/idle_stretch_smile.mp4",
       "start_anchor": "F_home",
       "end_anchor": "F_home",
-      "duration_sec": 4.0
+      "duration_sec": 6.0
     },
     {
       "id": "idle_listen_calm",
@@ -265,5 +265,5 @@
     }
   ],
   "qa_passed": true,
-  "qa_max_mad": 18.7383
+  "qa_max_mad": 3.2109
 }
