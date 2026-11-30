@@ -12,7 +12,7 @@
   "width": 480,
   "height": 854,
   "is_demo": true,
-  "render_engine": "vertex:gemini-omni-1.2-flash+native_audio",
+  "render_engine": "vertex:gemini-omni-1.2-flash+colab_latentsync_edge_tts",
   "primary_anchor": "F_home",
   "listen_anchor": "F_listen",
   "anchors": {
@@ -187,7 +187,7 @@
       "clip_url": "/packs/demo-gamer-kiko/clips/instant_hello_1.mp4",
       "start_anchor": "F_home",
       "end_anchor": "F_home",
-      "duration_sec": 4.1
+      "duration_sec": 4.0
     },
     {
       "id": "instant_hello_2",
@@ -199,7 +199,7 @@
       "clip_url": "/packs/demo-gamer-kiko/clips/instant_hello_2.mp4",
       "start_anchor": "F_home",
       "end_anchor": "F_home",
-      "duration_sec": 4.1
+      "duration_sec": 4.0
     },
     {
       "id": "instant_gift_1",
@@ -211,7 +211,7 @@
       "clip_url": "/packs/demo-gamer-kiko/clips/instant_gift_1.mp4",
       "start_anchor": "F_home",
       "end_anchor": "F_home",
-      "duration_sec": 4.1
+      "duration_sec": 5.0
     },
     {
       "id": "instant_gift_2",
@@ -223,7 +223,7 @@
       "clip_url": "/packs/demo-gamer-kiko/clips/instant_gift_2.mp4",
       "start_anchor": "F_home",
       "end_anchor": "F_home",
-      "duration_sec": 4.1
+      "duration_sec": 4.0
     },
     {
       "id": "instant_hype_gg_1",
@@ -235,7 +235,7 @@
       "clip_url": "/packs/demo-gamer-kiko/clips/instant_hype_gg_1.mp4",
       "start_anchor": "F_home",
       "end_anchor": "F_home",
-      "duration_sec": 4.1
+      "duration_sec": 5.0
     },
     {
       "id": "instant_hype_gg_2",
@@ -247,7 +247,7 @@
       "clip_url": "/packs/demo-gamer-kiko/clips/instant_hype_gg_2.mp4",
       "start_anchor": "F_home",
       "end_anchor": "F_home",
-      "duration_sec": 4.1
+      "duration_sec": 4.0
     }
   ],
   "demo_live_replies": [
@@ -255,15 +255,15 @@
       "id": "demo_live_reply_1",
       "clip_url": "/packs/demo-gamer-kiko/clips/demo_live_reply_1.mp4",
       "text": "收到弹幕啦兄弟，下把开黑缺个给力队友就等你上车了。",
-      "duration_sec": "5.1"
+      "duration_sec": "5.0"
     },
     {
       "id": "demo_live_reply_2",
       "clip_url": "/packs/demo-gamer-kiko/clips/demo_live_reply_2.mp4",
       "text": "放心吧这局手感火热，看我待会直接把对面全部拿捏住！",
-      "duration_sec": "5.1"
+      "duration_sec": "5.0"
     }
   ],
   "qa_passed": true,
-  "qa_max_mad": 4.2529
+  "qa_max_mad": 3.7222
 }

@@ -648,7 +648,18 @@ def _scale_to_demo_mp4(in_mp4: Path, out_mp4: Path, *, keep_audio: bool = False)
         "yuv420p",
     ]
     if keep_audio and has_audio_stream(in_mp4):
-        cmd += ["-c:a", "aac", "-b:a", "128k", "-af", "loudnorm=I=-16:TP=-1.5:LRA=11"]
+        info = ffprobe_media(in_mp4)
+        vdur = 0.0
+        for st in info.get("streams", []):
+            if st.get("codec_type") == "video":
+                vdur = float(st.get("duration") or 0.0)
+                break
+        if vdur <= 0.0:
+            vdur = float((info.get("format") or {}).get("duration") or 0.0)
+        af = "loudnorm=I=-16:TP=-1.5:LRA=11"
+        if vdur > 0.2:
+            af += f",apad,atrim=0:{vdur:.4f}"
+        cmd += ["-c:a", "aac", "-b:a", "128k", "-af", af, "-shortest"]
     else:
         cmd += ["-an"]
     cmd += ["-movflags", "+faststart", str(tmp)]

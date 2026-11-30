@@ -284,6 +284,94 @@ class GeminiVideoProvider(GeminiBase, VideoProvider):
                 elapsed_sec=round(time.perf_counter() - t0, 3),
             )
 
+    async def edit_video_lipsync(
+        self,
+        *,
+        source_video: Path | str,
+        prompt: str,
+        output_path: Path,
+        duration_sec: float,
+        resolution: str = "720p",
+        ratio: str = "9:16",
+        anchor_images: list[Path | str] | None = None,
+    ) -> MediaResult:
+        """Edit an audio-muxed source video on Vertex AI Gemini Omni to synthesize matching lip-sync."""
+        if not self.model.startswith("gemini-omni"):
+            raise ProviderError("edit_video_lipsync requires a gemini-omni-* model.", provider="vertex_ai")
+        t0 = time.perf_counter()
+        vid_b64 = base64.b64encode(Path(source_video).read_bytes()).decode("ascii")
+        input_parts: list[dict] = [{"type": "video", "data": vid_b64, "mime_type": "video/mp4"}]
+        for img_p in anchor_images or []:
+            if Path(img_p).is_file():
+                img_b64 = base64.b64encode(Path(img_p).read_bytes()).decode("ascii")
+                input_parts.append({"type": "image", "data": img_b64, "mime_type": "image/png"})
+        input_parts.append({"type": "text", "text": prompt})
+
+        dur_int = max(3, min(15, int(round(duration_sec))))
+        res_norm = (resolution or "720p").lower().strip()
+        if res_norm not in {"360p", "720p", "1080p", "4k"}:
+            res_norm = "720p"
+
+        body = {
+            "model": self.model,
+            "input": input_parts,
+            "response_format": {
+                "type": "video",
+                "aspect_ratio": ratio if ratio in {"16:9", "9:16"} else "9:16",
+                "duration": f"{dur_int}s",
+                "resolution": res_norm,
+            },
+        }
+        bases = [
+            f"https://aiplatform.googleapis.com/v1beta1/projects/{self.project_id}/locations/global",
+            f"https://{self.location}-aiplatform.googleapis.com/v1beta1/projects/{self.project_id}/locations/{self.location}",
+        ]
+        async with httpx.AsyncClient(timeout=240.0, transport=self._transport) as client:
+            used_base = bases[0]
+            resp = await self._post_with_retry(client, f"{used_base}/interactions", json_body=body)
+            if resp.status_code == 404:
+                used_base = bases[1]
+                resp = await self._post_with_retry(client, f"{used_base}/interactions", json_body=body)
+            if resp.status_code >= 400:
+                raise ProviderError(
+                    f"Vertex AI Omni lip-sync error {resp.status_code}: {resp.text[:400]}",
+                    provider="vertex_ai",
+                )
+            data = resp.json()
+            iid = str(data.get("id") or "")
+            while str(data.get("status") or "").lower() in {"queued", "in_progress"} and iid:
+                await asyncio.sleep(3.0)
+                poll = await client.get(f"{used_base}/interactions/{iid}", headers=self._headers())
+                if poll.status_code >= 400:
+                    raise ProviderError(
+                        f"Vertex AI Omni poll error {poll.status_code}: {poll.text[:350]}",
+                        provider="vertex_ai",
+                    )
+                data = poll.json()
+
+            raw_bytes, uri = GeminiVideoProvider._extract_omni_video_payload(data)
+            if raw_bytes is None and uri:
+                dl_url = uri if uri.startswith("http") else f"{used_base}/{uri.lstrip('/')}"
+                dl = await client.get(dl_url, headers=self._headers(), follow_redirects=True)
+                dl.raise_for_status()
+                raw_bytes = dl.content
+
+            if not raw_bytes:
+                raise ProviderError(
+                    f"Vertex AI Omni lip-sync finished without video payload: {str(data)[:350]}",
+                    provider="vertex_ai",
+                )
+            output_path.parent.mkdir(parents=True, exist_ok=True)
+            output_path.write_bytes(raw_bytes)
+            return MediaResult(
+                path=output_path,
+                remote_url=uri,
+                provider="vertex_ai",
+                model=self.model,
+                task_id=iid,
+                elapsed_sec=round(time.perf_counter() - t0, 3),
+            )
+
     async def generate_video(
         self,
         *,

@@ -36,6 +36,20 @@ export class AnchorGraphPlayer {
     this.lastCutMs = 0;
     this.audioUnlocked = false;
     this._preloadUrl = "";
+    this._preRollRafId = 0;
+    this._fadeCleanupTimer = 0;
+    this._boundaryTriggered = false;
+  }
+
+  _clearTimers() {
+    if (this._preRollRafId) {
+      cancelAnimationFrame(this._preRollRafId);
+      this._preRollRafId = 0;
+    }
+    if (this._fadeCleanupTimer) {
+      clearTimeout(this._fadeCleanupTimer);
+      this._fadeCleanupTimer = 0;
+    }
   }
 
   get activeVideo() {
@@ -56,6 +70,7 @@ export class AnchorGraphPlayer {
   }
 
   loadManifest(manifest) {
+    this._clearTimers();
     this.manifest = manifest;
     this.idleNodes = Array.isArray(manifest?.idle_nodes) ? manifest.idle_nodes : [];
     this.lastPlayedAt = new Map();
@@ -68,6 +83,13 @@ export class AnchorGraphPlayer {
     this.inDockTransition = false;
     this.isWaitingBackend = false;
     this.currentAnchor = manifest?.primary_anchor || "F_home";
+    this._preloadUrl = "";
+    for (const v of this.videos) {
+      v.style.transition = "none";
+      v.style.opacity = "0";
+      try { v.pause(); } catch (_) {}
+      v.removeAttribute("src");
+    }
 
     if (this.idleNodes.length > 0) {
       const first = this.pickNextIdleNode(false);
@@ -242,8 +264,10 @@ export class AnchorGraphPlayer {
     }
   }
 
-  playClip(clip, { kind = "idle", muted = true, onEnded = null, onSettled = null } = {}) {
+  playClip(clip, { kind = "idle", muted = true, onEnded = null, onSettled = null, exactCut = false } = {}) {
     if (!clip || !clip.clip_url) return;
+    this._clearTimers();
+    this._boundaryTriggered = false;
     const t0 = performance.now();
     const nextIdx = 1 - this.activeIdx;
     const nextVid = this.videos[nextIdx];
@@ -271,23 +295,75 @@ export class AnchorGraphPlayer {
     nextVid.playsInline = true;
     nextVid.onended = null;
     nextVid.ontimeupdate = null;
+    nextVid.style.transition = "none";
+    nextVid.style.opacity = "0";
+    nextVid.style.zIndex = "2";
 
-    if (this._preloadUrl !== clip.clip_url) {
+    const currentNextSrc = nextVid.getAttribute("src") || "";
+    if (currentNextSrc !== clip.clip_url) {
       nextVid.src = clip.clip_url;
-      this._preloadUrl = clip.clip_url;
     }
+    this._preloadUrl = "";
+
+    const triggerBoundary = () => {
+      if (this._boundaryTriggered) return;
+      this._boundaryTriggered = true;
+      if (this._preRollRafId) {
+        cancelAnimationFrame(this._preRollRafId);
+        this._preRollRafId = 0;
+      }
+      this.currentAnchor = clip.end_anchor || this.manifest?.primary_anchor || "F_home";
+      if (onEnded) {
+        onEnded();
+      } else {
+        this._onHomeBoundary();
+      }
+    };
+
+    const watchPreRoll = () => {
+      if (this._boundaryTriggered || this.activeIdx !== nextIdx) return;
+      const dur = nextVid.duration;
+      if (Number.isFinite(dur) && dur > 0.5 && dur - nextVid.currentTime <= 0.12) {
+        triggerBoundary();
+        return;
+      }
+      this._preRollRafId = requestAnimationFrame(watchPreRoll);
+    };
 
     const commitSwap = () => {
-      nextVid.style.zIndex = "2";
-      nextVid.style.opacity = "1";
-      prevVid.style.zIndex = "1";
-      prevVid.style.opacity = "0";
-      try {
-        prevVid.pause();
-      } catch (_) {}
+      const hasPrev = Boolean(prevVid && (prevVid.getAttribute("src") || ""));
+      if (exactCut || !hasPrev) {
+        nextVid.style.transition = "none";
+        nextVid.style.opacity = "1";
+        if (prevVid) {
+          prevVid.style.transition = "none";
+          prevVid.style.zIndex = "1";
+          prevVid.style.opacity = "0";
+          try { prevVid.pause(); } catch (_) {}
+        }
+      } else {
+        prevVid.style.transition = "none";
+        prevVid.style.zIndex = "1";
+        prevVid.style.opacity = "1";
+        if (!nextVid.muted) {
+          prevVid.muted = true;
+        }
+        nextVid.style.zIndex = "2";
+        nextVid.style.transition = "opacity 100ms linear";
+        requestAnimationFrame(() => {
+          nextVid.style.opacity = "1";
+        });
+        this._fadeCleanupTimer = setTimeout(() => {
+          prevVid.style.transition = "none";
+          prevVid.style.opacity = "0";
+          try { prevVid.pause(); } catch (_) {}
+        }, 120);
+      }
+
       this.activeIdx = nextIdx;
       this.lastCutMs = Math.round(performance.now() - t0);
       this._emitTelemetry();
+      this._preRollRafId = requestAnimationFrame(watchPreRoll);
       if (onSettled) onSettled();
     };
 
@@ -334,12 +410,7 @@ export class AnchorGraphPlayer {
     };
 
     nextVid.onended = () => {
-      this.currentAnchor = clip.end_anchor || this.manifest?.primary_anchor || "F_home";
-      if (onEnded) {
-        onEnded();
-      } else {
-        this._onHomeBoundary();
-      }
+      triggerBoundary();
     };
 
     if (nextVid.readyState >= 2) {
