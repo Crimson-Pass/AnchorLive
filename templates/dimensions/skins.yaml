@@ -1,0 +1,66 @@
+skins:
+  - id: douyin_mobile
+    name_zh: 抖音 / 视频号 9:16 竖屏直播壳
+    name_en: Douyin / Mobile Vertical Live Shell
+    description_zh: 高度还原手机端竖屏直播间：左上角主播信息与在线人数、左下角滚动弹幕与礼物气泡、底部输入框。
+    description_en: Realistic 9:16 mobile live room UI with top host pill, floating chat stream, gift toast, and quick reactions.
+    layout_mode: phone_vertical
+    show_chat_overlay: true
+    show_gift_bar: true
+    show_product_card: false
+    show_subtitles: true
+
+  - id: tiktok_mobile
+    name_zh: TikTok LIVE 海外竖屏直播壳
+    name_en: TikTok LIVE Global Vertical Shell
+    description_zh: 海外 TikTok 直播风格 UI，适配英文弹幕、Rose/Galaxy 礼物动效与 Creator LIVE 标签。
+    description_en: TikTok LIVE inspired 9:16 mobile overlay with live viewer count, Rose/SuperChat gifts, and clean captions.
+    layout_mode: phone_vertical
+    show_chat_overlay: true
+    show_gift_bar: true
+    show_product_card: false
+    show_subtitles: true
+
+  - id: ecommerce_card
+    name_zh: 电商带货悬浮商品卡直播壳
+    name_en: E-Commerce Product Card Overlay
+    description_zh: 竖屏直播壳叠加左下角「1号链接热卖商品卡」与实时库存/券后价弹窗，点击可一键触发报价动作。
+    description_en: Live shopping stage featuring a clickable pinned product card, flash-sale price badge, and instant CTA trigger.
+    layout_mode: phone_vertical
+    show_chat_overlay: true
+    show_gift_bar: false
+    show_product_card: true
+    show_subtitles: true
+
+  - id: landscape_studio
+    name_zh: 16:9 横屏演播室（B站 / YouTube / Twitch）
+    name_en: 16:9 Widescreen Creator Studio
+    description_zh: 宽屏直播舞台，右侧独立聊天流与状态机监控面板，适合桌面端录屏演示与横屏开播。
+    description_en: Widescreen 16:9 stage with side chat feed and optional live state-machine telemetry HUD.
+    layout_mode: landscape
+    show_chat_overlay: true
+    show_gift_bar: true
+    show_product_card: false
+    show_subtitles: true
+
+  - id: corner_widget
+    name_zh: 1:1 官网悬浮窗 / 桌面宠物框
+    name_en: 1:1 Floating Corner Assistant Widget
+    description_zh: 精致圆角悬浮窗样式，可直接内嵌官网右下角客服或做桌面陪伴小窗。
+    description_en: Compact rounded-square floating widget preview tailored for SaaS websites and desktop companions.
+    layout_mode: widget_square
+    show_chat_overlay: true
+    show_gift_bar: false
+    show_product_card: true
+    show_subtitles: true
+
+  - id: obs_clean
+    name_zh: OBS 纯净推流源（零 UI 干扰）
+    name_en: OBS Clean Browser Source (Zero UI)
+    description_zh: 100% 裸视频画布（可选底部透明字幕），专供 OBS 浏览器源直接采集推流各大平台。
+    description_en: Zero-chrome full-bleed video canvas designed specifically for OBS Studio Browser Source capture.
+    layout_mode: obs_bare
+    show_chat_overlay: false
+    show_gift_bar: false
+    show_product_card: false
+    show_subtitles: true

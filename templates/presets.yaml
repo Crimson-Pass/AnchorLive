@@ -1,0 +1,240 @@
+presets:
+  - id: midnight-warm-companion
+    name_zh: 深夜暖灯治愈陪伴
+    name_en: Midnight Warm Companion
+    badge: Flagship
+    description_zh: 复刻实战跑通的黄金双锚点结构：撩发/托腮/看屏思考 4 动作不连播 + 凑近倾听无缝衔接。
+    description_en: Battle-tested dual-anchor cozy stream with 4 non-repeating idle loops and zero-seam lean-in replies.
+    scenario: companion_night
+    style: cinematic_warm
+    framing: vertical_9_16
+    topology: standard_dual
+    persona: warm_confidant_zh
+    skin: douyin_mobile
+    subject_prompt: 一位25岁温柔治愈系亚洲女性主播，微卷栗色长发，米白色柔软针织开衫，暖黄台灯与客厅柔光书柜背景，自然裸妆与温暖眼神
+    tags: ["companion", "9:16", "standard", "chinese"]
+
+  - id: asmr-sleep-whisper
+    name_zh: 助眠轻语 ASMR 树洞
+    name_en: ASMR Sleep Whisper Studio
+    badge: Low Burn
+    description_zh: 极简舒缓睡前陪伴，超轻柔呼吸与凑近耳语模式，适合夜间长挂机直播间。
+    description_en: Slow soothing late-night whisper stream built for long overnight idle sessions at $0/hr idle cost.
+    scenario: companion_night
+    style: airy_natural
+    framing: vertical_9_16
+    topology: standard_dual
+    persona: asmr_whisper_zh
+    skin: douyin_mobile
+    subject_prompt: 一位安静温柔的24岁女生，低丸子头几缕碎发，浅灰棉麻居家卫衣，柔和月光感卧室小夜灯背景，神情安宁
+    tags: ["asmr", "sleep", "9:16", "chinese"]
+
+  - id: beauty-ecommerce-host
+    name_zh: 美妆护肤 24h 带货直播间
+    name_en: Beauty & Skincare Live Shop
+    badge: ROI Favorite
+    description_zh: 三锚点专属带货结构：坐姿讲解 ↔ 举品近景特写 ↔ 引导小黄车下单，桌面商品纹理清晰稳固。
+    description_en: Tri-anchor live commerce host with desk presentation, close-up product inspection, and shopping cart CTA.
+    scenario: ecommerce_live
+    style: commercial_studio
+    framing: vertical_9_16
+    topology: pro_tri_anchor
+    persona: beauty_shop_zh
+    skin: ecommerce_card
+    subject_prompt: 一位27岁精致干练的护肤带货女主播，温柔低马尾，奶杏色西装外套，整洁明亮的商业柔光直播台，桌上摆着磨砂玻璃精华瓶
+    tags: ["ecommerce", "tri-anchor", "9:16", "chinese"]
+
+  - id: 3c-gadget-reviewer
+    name_zh: 3C 数码好物测评官
+    name_en: 3C Gadget & Tech Live Shop
+    badge: Commerce
+    description_zh: 面向耳机、键盘、便携设备的专业桌面带货与答疑直播间，支持绿幕或横屏演播室。
+    description_en: Crisp studio presenter tailored for earbuds, keyboards, and consumer gadgets with clean specs Q&A.
+    scenario: ecommerce_live
+    style: commercial_studio
+    framing: landscape_16_9
+    topology: standard_dual
+    persona: tech_gear_zh
+    skin: landscape_studio
+    subject_prompt: 一位28岁清爽干练的科技数码测评男主播，深灰极简立领夹克，整洁金属风测试桌面摆放无线降噪耳机礼盒，商业棚拍柔光
+    tags: ["ecommerce", "3c", "16:9", "chinese"]
+
+  - id: anime-gamer-vtuber
+    name_zh: 赛博二次元电竞 VTuber
+    name_en: Cyber 2.5D Gamer VTuber
+    badge: Popular
+    description_zh: 2.5D 二次元画风 + 紫青霓虹电竞房，戴猫耳耳机接梗、吐槽、GG 庆祝全套动作。
+    description_en: Vibrant 2.5D anime VTuber in a cyan-magenta esports rig with headset reactions and GG hype moves.
+    scenario: gaming_vtuber
+    style: anime_25d
+    framing: landscape_16_9
+    topology: pro_tri_anchor
+    persona: cyber_gamer_zh
+    skin: landscape_studio
+    subject_prompt: 2.5D精致二次元赛博游戏少女主播，银紫色短发配发光猫耳耳机，黑色机能风连帽卫衣，身后是双屏霓虹电竞桌搭
+    tags: ["vtuber", "gaming", "anime", "16:9"]
+
+  - id: kawaii-desktop-pet
+    name_zh: 软萌二次元桌面伴侣
+    name_en: Kawaii Desktop Pet Streamer
+    badge: Overlay
+    description_zh: 1:1 方形或绿幕悬浮伴侣，适配学习打卡、写代码陪跑与 OBS 游戏角标叠加。
+    description_en: Compact 1:1 square companion perfect for co-working streams, OBS corner PiP, or study-with-me channels.
+    scenario: gaming_vtuber
+    style: anime_25d
+    framing: square_1_1
+    topology: standard_dual
+    persona: kawaii_pet_zh
+    skin: corner_widget
+    subject_prompt: 元气可爱的2.5D日系二次元少女，蜜桃粉双马尾配毛绒小熊发卡，奶油黄卫衣，温馨整洁的书桌与暖色小台灯
+    tags: ["vtuber", "1:1", "widget", "chinese"]
+
+  - id: english-speaking-coach
+    name_zh: 双语口语陪练私教
+    name_en: Bilingual English Coach
+    badge: Education
+    description_zh: 清透自然光书房，中英丝滑切换，支持扶眼镜思考、翻讲义和划重点连麦答疑。
+    description_en: Sunlit study room host offering live bilingual phrasing tips, note-taking idles, and Q&A lean-ins.
+    scenario: knowledge_host
+    style: airy_natural
+    framing: vertical_9_16
+    topology: standard_dual
+    persona: english_coach_bi
+    skin: douyin_mobile
+    subject_prompt: 一位知性亲和的双语口语教练Rachel，浅棕色微卷齐肩发，浅蓝衬衫，明亮窗边木质书桌与桌面电容麦，自然日光
+    tags: ["education", "bilingual", "9:16"]
+
+  - id: finance-morning-brief
+    name_zh: AI 科技与商业早报主播
+    name_en: AI & Tech Daily Briefing
+    badge: Podcast
+    description_zh: 16:9 横屏播客质感，适合科技资讯、财经早报和独立开发者产品周报。
+    description_en: Studio broadcast podcaster built for tech digests, founder briefings, and developer live streams.
+    scenario: knowledge_host
+    style: cinematic_warm
+    framing: landscape_16_9
+    topology: standard_dual
+    persona: ai_digest_zh
+    skin: landscape_studio
+    subject_prompt: 一位30岁干练儒雅的科技播客主理人，细框金属眼镜，深炭灰羊绒衫，暖调原木书架背景与专业Shure风格动圈麦
+    tags: ["podcast", "knowledge", "16:9", "chinese"]
+
+  - id: saas-product-concierge
+    name_zh: 官网 24h SaaS 智能导购窗
+    name_en: 24/7 SaaS Website Concierge
+    badge: B2B
+    description_zh: 1:1 悬浮客服小窗模板，7×24 回答定价、API 规格并引导预约 Demo。
+    description_en: Square floating website concierge answering pricing & API questions 24/7 and driving demo bookings.
+    scenario: brand_concierge
+    style: commercial_studio
+    framing: square_1_1
+    topology: lite_star
+    persona: saas_advisor_bi
+    skin: corner_widget
+    subject_prompt: 一位专业亲和的现代科技顾问Aria，利落及肩发，白色极简西装内搭浅灰T恤，极简浅白建筑感空间，柔和均质棚拍光
+    tags: ["b2b", "saas", "1:1", "bilingual"]
+
+  - id: luxury-auto-advisor
+    name_zh: 汽车 / 房产展厅 24h 顾问
+    name_en: Auto & Property Showroom Host
+    badge: High Ticket
+    description_zh: 商业级展厅布光，适合新能源汽车门店、高端房产样板间夜间留资与配置解答。
+    description_en: High-trust showroom advisor for automotive dealerships and real estate tours with booking CTAs.
+    scenario: brand_concierge
+    style: commercial_studio
+    framing: vertical_9_16
+    topology: pro_tri_anchor
+    persona: auto_property_zh
+    skin: ecommerce_card
+    subject_prompt: 一位32岁稳重得体的汽车与地产展厅首席顾问，定制深藏青西装，现代极简玻璃幕墙展厅背景虚化，商业级柔光箱照明
+    tags: ["b2b", "auto", "realestate", "9:16"]
+
+  - id: lofi-radio-dj
+    name_zh: 黑胶深夜点歌电台
+    name_en: Vinyl Lo-Fi Song Request FM
+    badge: Music
+    description_zh: 电影感暖调播音室，随拍微晃、轻调混音台、接单点歌切歌一气呵成。
+    description_en: Cozy vinyl broadcast booth with gentle beat sway, mixer fader touches, and live song request cues.
+    scenario: radio_music
+    style: cinematic_warm
+    framing: landscape_16_9
+    topology: standard_dual
+    persona: lofi_dj_zh
+    skin: landscape_studio
+    subject_prompt: 一位26岁文艺松弛感的电台DJ主播，复古咖色灯芯绒衬衫，脖颈挂监听耳机，桌上黑胶唱机与暖黄桌面台灯，窗外模糊城市夜景
+    tags: ["music", "radio", "16:9", "chinese"]
+
+  - id: cyberpunk-dj-host
+    name_zh: 赛博 Synthwave 夜间频道
+    name_en: Cyberpunk Synthwave Radio
+    badge: Global
+    description_zh: 紫青双色霓虹电子音乐电台，全英文互动报幕，适合 YouTube 24h 音乐流。
+    description_en: Atmospheric English electronic radio host in a neon cyberpunk booth made for 24/7 YouTube music streams.
+    scenario: radio_music
+    style: cyber_neon_y2k
+    framing: landscape_16_9
+    topology: standard_dual
+    persona: cyber_synth_en
+    skin: landscape_studio
+    subject_prompt: A cool futuristic female electronic music DJ wearing sleek metallic over-ear headphones and dark iridescent jacket in a cyan-magenta neon studio booth with synth pads
+    tags: ["music", "cyberpunk", "16:9", "english"]
+
+  - id: tiktok-en-lifestyle
+    name_zh: TikTok 海外英语生活直播
+    name_en: TikTok LIVE English Creator
+    badge: Global Hit
+    description_zh: 地道欧美竖屏直播调性，配备 Rose / SuperChat 秒回欢呼与英语口语接梗。
+    description_en: High-energy vertical English creator built for TikTok LIVE with Rose gift cheers and snappy chat replies.
+    scenario: global_en_stream
+    style: airy_natural
+    framing: vertical_9_16
+    topology: standard_dual
+    persona: tiktok_lifestyle_en
+    skin: tiktok_mobile
+    subject_prompt: An upbeat 24-year-old lifestyle creator with honey-brown waves in a casual sage blazer, sunlit modern apartment studio with indoor plants and clean ring-light catchlights
+    tags: ["tiktok", "global", "9:16", "english"]
+
+  - id: indie-podcast-cohost
+    name_zh: 出海独立开发者 AMA 直播台
+    name_en: Indie Maker Launch & AMA
+    badge: Open Source
+    description_zh: 面向 Product Hunt / X / YouTube 的英文开发者发布直播间，自带极客氛围。
+    description_en: Authentic English builder AMA studio built for live product launches, open-source demos, and community Q&A.
+    scenario: global_en_stream
+    style: cinematic_warm
+    framing: landscape_16_9
+    topology: standard_dual
+    persona: indie_podcast_en
+    skin: landscape_studio
+    subject_prompt: A friendly 29-year-old indie software builder in an olive overshirt seated at a warm studio desk with a broadcast mic, subtle code monitor glow and bookshelves behind
+    tags: ["creator", "indie", "16:9", "english"]
+
+  - id: orange-cat-streamer
+    name_zh: 治愈系大橘猫 IP 主播
+    name_en: Marmalade Orange Cat IP
+    badge: Viral IP
+    description_zh: 零真人肖像版权与过审风险的 3D 大橘猫主播，歪头抖耳踩奶卖萌，天然高完播吸粉。
+    description_en: Zero-likeness-risk 3D fluffy orange tabby streamer with ear twitches, paw kneads, and treat celebrations.
+    scenario: mascot_ip
+    style: pixar_3d_toy
+    framing: vertical_9_16
+    topology: standard_dual
+    persona: orange_cat_zh
+    skin: douyin_mobile
+    subject_prompt: A hyper-adorable 3D Pixar-style fluffy orange tabby cat streamer wearing a tiny cream knit scarf, seated at a cozy warm wooden desk with a miniature vintage microphone and soft fairy lights
+    tags: ["mascot", "cat", "3d", "9:16", "zero-risk"]
+
+  - id: pet-shop-shiba-host
+    name_zh: 柴犬店长 24h 毛绒潮玩直播间
+    name_en: Boss Shiba Plush Shopkeeper
+    badge: Viral IP
+    description_zh: 毛绒绘本风可爱柴犬店长，支持中英双语迎宾、商品卡引导与招财爪动作，适合品牌 IP 破圈。
+    description_en: Heartwarming plush Shiba Inu brand mascot handling bilingual shop welcomes, product cards, and paw-stamp follows.
+    scenario: mascot_ip
+    style: plush_mascot
+    framing: vertical_9_16
+    topology: pro_tri_anchor
+    persona: shiba_shopkeeper_bi
+    skin: ecommerce_card
+    subject_prompt: A charming plush felt and soft-fur Shiba Inu shopkeeper character wearing a tiny apron and name badge behind a miniature cozy boutique counter with warm golden fairy lights
+    tags: ["mascot", "commerce", "bilingual", "9:16"]

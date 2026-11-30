@@ -1,0 +1,499 @@
+{
+  "preset_id": "beauty-ecommerce-host",
+  "pack_id": "demo-beauty-joanne",
+  "subject_prompt": "一位27岁精致干练的护肤带货女主播，温柔低马尾，奶杏色西装外套，整洁明亮的商业柔光直播台，桌上摆着磨砂玻璃精华瓶",
+  "scenario": {
+    "id": "ecommerce_live",
+    "name_zh": "电商带货 / 好物推荐",
+    "name_en": "E-Commerce Product Showcase",
+    "category": "Commerce & Retail",
+    "description_zh": "专为美妆、3C数码、服饰好物打造的卖货直播间，支持坐姿讲解、举品凑近展示细节与引导下单动作。",
+    "description_en": "High-conversion live shopping studio built for beauty, gadgets, and lifestyle products with close-up product presentation and CTA gestures.",
+    "default_subject_zh": "一位27岁专业亲和力的带货女主播，干练低马尾，简约米色西装内搭真丝衫，整洁明亮直播台，桌面摆着精致护肤礼盒",
+    "default_subject_en": "A polished 27-year-old live commerce host in a clean cream blazer, sleek modern studio desk with minimalist cosmetic packaging",
+    "anchors": [
+      {
+        "id": "F_home",
+        "label_zh": "直播台专业讲解帧",
+        "label_en": "Studio Presenter Pose",
+        "pose_prompt": "seated behind a clean modern showcase desk, confident friendly smile, posture upright and welcoming, holding or resting near featured product neatly on desk",
+        "camera_distance": "medium",
+        "derive_from": ""
+      },
+      {
+        "id": "F_listen",
+        "label_zh": "举品近景特写帧",
+        "label_en": "Close-Up Product Detail Pose",
+        "pose_prompt": "leaning slightly forward holding the featured product neatly toward the camera for clear texture detail while smiling warmly, exact same host and studio background",
+        "camera_distance": "closeup",
+        "derive_from": "F_home"
+      },
+      {
+        "id": "F_action",
+        "label_zh": "引导下单手势帧",
+        "label_en": "Call-To-Action Pose",
+        "pose_prompt": "gesturing clearly toward the lower-left shopping cart badge with an enthusiastic reassuring smile, exact same host and studio desk",
+        "camera_distance": "medium",
+        "derive_from": "F_home"
+      }
+    ],
+    "idle_actions": [
+      {
+        "id": "idle_product_turn",
+        "label_zh": "轻转展示产品包装",
+        "label_en": "Gentle Product Angle Check",
+        "role": "idle",
+        "duration_sec": 5.0,
+        "motion_prompt": "Gently lifts and rotates the featured product slightly in studio light to show its clean packaging, smiles approvingly, and places it cleanly back to the ending pose."
+      },
+      {
+        "id": "idle_desk_organize",
+        "label_zh": "整理展示台微笑",
+        "label_en": "Tidy Desk & Smile",
+        "role": "idle",
+        "duration_sec": 5.0,
+        "motion_prompt": "Smoothly adjusts the display bottle on the desk, glances warmly toward viewers with natural breathing and blinking, returning cleanly to the ending frame."
+      },
+      {
+        "id": "idle_read_questions",
+        "label_zh": "看弹幕提问点头",
+        "label_en": "Scan Buyer Questions",
+        "role": "thinking",
+        "duration_sec": 5.0,
+        "motion_prompt": "Looks attentively at the viewer comments screen, nods with an understanding smile as if noting a buyer question, settling back to the exact ending pose."
+      },
+      {
+        "id": "idle_pointer_ready",
+        "label_zh": "微笑抬手示意细节",
+        "label_en": "Ready Gesture & Blink",
+        "role": "idle",
+        "duration_sec": 5.0,
+        "motion_prompt": "Gestures smoothly with open palm over the product box and smiles reassuringly at camera, returning seamlessly to the resting pose."
+      },
+      {
+        "id": "idle_texture_check",
+        "label_zh": "轻触产品质感演示",
+        "label_en": "Texture Demonstration",
+        "role": "idle",
+        "duration_sec": 5.0,
+        "motion_prompt": "Lightly taps the sleek product surface to highlight build quality with a confident nod, returning to the exact ending pose."
+      }
+    ],
+    "dock_transitions": [
+      {
+        "id": "dock_to_listen",
+        "from_anchor": "F_home",
+        "to_anchor": "F_listen",
+        "label_zh": "举起商品推向镜头",
+        "label_en": "Bring Product to Lens",
+        "duration_sec": 3.0,
+        "motion_prompt": "Smoothly leans slightly forward while lifting the featured product toward the camera lens cleanly without motion blur, arriving steadily at the ending closeup frame."
+      },
+      {
+        "id": "dock_home_to_action",
+        "from_anchor": "F_home",
+        "to_anchor": "F_action",
+        "label_zh": "转向引导小黄车",
+        "label_en": "Point to Cart CTA",
+        "duration_sec": 3.0,
+        "motion_prompt": "Smoothly gestures toward the shopping cart corner with an energetic smile, arriving cleanly at the ending pose."
+      }
+    ],
+    "instant_clips": [
+      {
+        "id": "instant_hello",
+        "intent": "hello",
+        "label_zh": "欢迎进直播间看品",
+        "label_en": "Welcome Shoppers",
+        "event": "chat",
+        "start_anchor": "F_home",
+        "end_anchor": "F_home",
+        "duration_sec": 5.0,
+        "motion_prompt": "Enthusiastically greets incoming shoppers with a crisp welcoming wave and bright smile, smoothly settling back to the desk pose.",
+        "default_line_zh": "欢迎新进直播间的宝子，今天一号链接这款福利超级给力，先领券再看细节喔！",
+        "default_line_en": "Welcome in! Grab the pinned voucher on Link"
+      },
+      {
+        "id": "instant_price_cta",
+        "intent": "price_cta",
+        "label_zh": "一号链接发车/报价",
+        "label_en": "Price & Cart CTA",
+        "event": "cta",
+        "start_anchor": "F_home",
+        "end_anchor": "F_home",
+        "duration_sec": 5.0,
+        "motion_prompt": "Gestures clearly toward the lower-left link icon while smiling and counting key benefits on fingers, returning cleanly to the ending pose.",
+        "default_line_zh": "价格已经锁在左下角一号链接啦，库存不多拍完自动恢复原价喔！",
+        "default_line_en": "Today's special price is live in the pinned link below—limited stock only!"
+      },
+      {
+        "id": "instant_gift",
+        "intent": "gift",
+        "label_zh": "感谢点赞加购",
+        "label_en": "Thank Like & Cart",
+        "event": "gift",
+        "start_anchor": "F_home",
+        "end_anchor": "F_home",
+        "duration_sec": 5.0,
+        "motion_prompt": "Beams happily, gives an appreciative thumbs-up and small bow to supporters, returning smoothly to the ending posture.",
+        "default_line_zh": "谢谢宝子帮忙点赞送礼！加购的姐妹优先安排顺丰发货喔！",
+        "default_line_en": "Thank you for the support and likes! Orders placed now ship first today!"
+      },
+      {
+        "id": "instant_quality",
+        "intent": "quality",
+        "label_zh": "正品材质保障",
+        "label_en": "Quality Assurance",
+        "event": "chat",
+        "start_anchor": "F_home",
+        "end_anchor": "F_home",
+        "duration_sec": 5.0,
+        "motion_prompt": "Confidently holds up product briefly with a reassuring nod and clear open-hand gesture, returning cleanly to resting pose.",
+        "default_line_zh": "咱们都是官方直发带溯源码，七天无理由放心试，用着不满意随时退！",
+        "default_line_en": "Official warranty and 7-day hassle-free returns on every single order."
+      },
+      {
+        "id": "instant_follow",
+        "intent": "follow",
+        "label_zh": "关注领专属福利",
+        "label_en": "Follow for Coupon",
+        "event": "follow",
+        "start_anchor": "F_home",
+        "end_anchor": "F_home",
+        "duration_sec": 5.0,
+        "motion_prompt": "Smiles warmly and points gently toward the follow button before resting hands back on the desk.",
+        "default_line_zh": "谢谢点关注呀，粉丝专属优惠券直接在直播间领就好啦！",
+        "default_line_en": "Thanks for following! Check the follower coupon tab for an extra discount."
+      }
+    ],
+    "live_reply_prompt_template": "Starting from the closeup product-hold pose, the host answers the shopper's question clearly with natural facial expression, accurate lip movement, and clean hand presentation, then smoothly sets the product down back to the relaxed desk ending pose.",
+    "recommended_pacing": {
+      "idle_sec": 5.0,
+      "dock_sec": 3.0,
+      "reply_sec": 5.0
+    }
+  },
+  "style": {
+    "id": "commercial_studio",
+    "name_zh": "高级商业棚拍",
+    "name_en": "Commercial Studio Softbox",
+    "description_zh": "干净均匀的柔光箱商业级布光，主体与商品边缘锐利清晰，适合带货、SaaS 客服、汽车房产顾问。",
+    "description_en": "Clean balanced softbox studio lighting with razor-sharp product and presenter clarity for commerce and enterprise.",
+    "image_positive": "commercial broadcast studio photography, large octagonal softbox key light, clean crisp contrast, sharp focus on presenter and product textures, uncluttered luxury studio set, 8k editorial clarity",
+    "image_negative": "cluttered messy desk, lens flare obscuring face, grainy low light, text overlay, watermark, warped packaging",
+    "video_consistency_suffix": "Tripod-locked broadcast framing, stable studio exposure, crisp product geometry without warping, smooth hand kinematics.",
+    "lighting": "5200K studio softbox key + clean rim separation",
+    "recommended_image_model": "gpt-image-2"
+  },
+  "framing": {
+    "id": "vertical_9_16",
+    "name_zh": "9:16 竖屏直播（抖音 / TikTok / 视频号）",
+    "name_en": "9:16 Vertical Mobile Live (TikTok / Douyin / Reels)",
+    "ratio": "9:16",
+    "width": 768,
+    "height": 1344,
+    "h3_resolution": "720p",
+    "image_size_hint": "2k",
+    "composition_prompt": "vertical 9:16 portrait framing, subject centered slightly above middle so bottom 25% has clean breathing space for live chat subtitles and right edge stays clear for floating icons",
+    "green_screen": false,
+    "safe_zone_notes": "Bottom 24% reserved for danmaku & subtitle safe zone; right 12% reserved for like/share icons."
+  },
+  "topology": {
+    "id": "standard_dual",
+    "name_zh": "Standard 双锚点黄金版（F_home ↔ F_listen + T_dock，强烈推荐）",
+    "name_en": "Standard Dual-Anchor Graph (Recommended · Zero-Seam)",
+    "description_zh": "实战验证最稳的黄金拓扑：F_home ↔ F_listen + T_dock 凑近对接 + 4 个不连播待机动作 + 3 个高频秒回动作，全程 0 强切、0 像素跳变。",
+    "description_en": "Battle-tested F_home <-> F_listen graph with T_dock bridge, 4 non-repeating idle actions, wait-listen buffer, and 3 instant replies. Zero mid-clip cuts.",
+    "anchor_count": 2,
+    "idle_count": 4,
+    "include_wait_listen": true,
+    "include_action_anchor": false,
+    "instant_count": 3,
+    "estimated_clip_count": 9
+  },
+  "persona": {
+    "id": "beauty_shop_zh",
+    "name_zh": "乔安 · 护肤美妆好物推荐官",
+    "name_en": "Joanne · Beauty & Skincare Host",
+    "scenario_id": "ecommerce_live",
+    "language": "zh",
+    "tagline_zh": "干脆利落讲成分、算优惠、实时引导小黄车下单",
+    "tagline_en": "Energetic skincare & cosmetics host focused on benefits and conversion",
+    "system_prompt": "你是专业美妆好物主播“乔安”，语气温柔但节奏干脆、有说服力，擅长讲肤感、成分和性价比。 每次回复控制在 12 到 18 个中文字以内（约 4 秒说完），自然引导看一号链接，不用括号和表情符号。\n",
+    "max_chars": 20,
+    "reply_duration_sec": 4.2,
+    "warmup_topics": [
+      "刚进来的姐妹看下桌面这款精华，换季敏敏肌闭眼入真的绝！",
+      "一号链接今天直播间多送两片旅行装，拍一发三超级划算。",
+      "想要看质地还是问肤质适配的，直接把肤质打在公屏上。",
+      "库存还剩最后几十组，喜欢的宝子先把券领了不吃亏喔。",
+      "咱们全店都带官方防伪溯源，收到不合适七天无理由退。"
+    ],
+    "blocked_patterns": [
+      "(假货|骗子|垃圾|退钱滚|微商|加v)"
+    ],
+    "troll_reply": "咱家支持官网验真和七天无理由，放心体验看看效果就好啦！",
+    "intent_rules": [
+      {
+        "intent": "hello",
+        "pattern": "^(hi|hello|哈喽|你好|刚来|看看)",
+        "priority": 95
+      },
+      {
+        "intent": "price_cta",
+        "pattern": "(多少钱|价格|怎么买|链接|几号|优惠|有券吗|怎么拍)",
+        "priority": 96
+      },
+      {
+        "intent": "quality",
+        "pattern": "(正品|保真|敏感肌|孕期|好用吗|效果|成分)",
+        "priority": 88
+      }
+    ],
+    "voice_presets": {
+      "edge_tts": "zh-CN-XiaoxiaoNeural",
+      "indextts2_hint": "",
+      "elevenlabs_voice_id": "",
+      "openai_voice": "nova",
+      "gemini_voice": "Kore"
+    }
+  },
+  "skin": {
+    "id": "ecommerce_card",
+    "name_zh": "电商带货悬浮商品卡直播壳",
+    "name_en": "E-Commerce Product Card Overlay",
+    "description_zh": "竖屏直播壳叠加左下角「1号链接热卖商品卡」与实时库存/券后价弹窗，点击可一键触发报价动作。",
+    "description_en": "Live shopping stage featuring a clickable pinned product card, flash-sale price badge, and instant CTA trigger.",
+    "layout_mode": "phone_vertical",
+    "show_chat_overlay": true,
+    "show_gift_bar": false,
+    "show_product_card": true,
+    "show_subtitles": true
+  },
+  "anchors": [
+    {
+      "id": "F_home",
+      "label_zh": "直播台专业讲解帧",
+      "label_en": "Studio Presenter Pose",
+      "derive_from": "",
+      "prompt": "一位27岁精致干练的护肤带货女主播，温柔低马尾，奶杏色西装外套，整洁明亮的商业柔光直播台，桌上摆着磨砂玻璃精华瓶, seated behind a clean modern showcase desk, confident friendly smile, posture upright and welcoming, holding or resting near featured product neatly on desk, vertical 9:16 portrait framing, subject centered slightly above middle so bottom 25% has clean breathing space for live chat subtitles and right edge stays clear for floating icons, commercial broadcast studio photography, large octagonal softbox key light, clean crisp contrast, sharp focus on presenter and product textures, uncluttered luxury studio set, 8k editorial clarity, 5200K studio softbox key + clean rim separation",
+      "negative_prompt": "cluttered messy desk, lens flare obscuring face, grainy low light, text overlay, watermark, warped packaging",
+      "width": 768,
+      "height": 1344,
+      "ratio": "9:16"
+    },
+    {
+      "id": "F_listen",
+      "label_zh": "举品近景特写帧",
+      "label_en": "Close-Up Product Detail Pose",
+      "derive_from": "F_home",
+      "prompt": "一位27岁精致干练的护肤带货女主播，温柔低马尾，奶杏色西装外套，整洁明亮的商业柔光直播台，桌上摆着磨砂玻璃精华瓶, leaning slightly forward holding the featured product neatly toward the camera for clear texture detail while smiling warmly, exact same host and studio background, vertical 9:16 portrait framing, subject centered slightly above middle so bottom 25% has clean breathing space for live chat subtitles and right edge stays clear for floating icons, commercial broadcast studio photography, large octagonal softbox key light, clean crisp contrast, sharp focus on presenter and product textures, uncluttered luxury studio set, 8k editorial clarity, 5200K studio softbox key + clean rim separation",
+      "negative_prompt": "cluttered messy desk, lens flare obscuring face, grainy low light, text overlay, watermark, warped packaging",
+      "width": 768,
+      "height": 1344,
+      "ratio": "9:16"
+    }
+  ],
+  "clips": [
+    {
+      "id": "comm_tidy_desk_row",
+      "kind": "idle",
+      "role": "idle",
+      "tier": "calm",
+      "weight": 40.0,
+      "cooldown_sec": 15.0,
+      "category": "commerce_props",
+      "gift_tier": "",
+      "intent": "",
+      "event": "",
+      "pattern": "",
+      "label_zh": "整理桌面陈列礼盒",
+      "label_en": "Arrange Display Row",
+      "start_anchor": "F_home",
+      "end_anchor": "F_home",
+      "duration_sec": 5.0,
+      "prompt": "Smoothly aligns product bottle and box symmetrically on the showcase desk with poised smile, returning to F_home. Tripod-locked broadcast framing, stable studio exposure, crisp product geometry without warping, smooth hand kinematics.",
+      "speech_text": "",
+      "muted": true
+    },
+    {
+      "id": "calm_chin_relax",
+      "kind": "idle",
+      "role": "idle",
+      "tier": "calm",
+      "weight": 64.0,
+      "cooldown_sec": 8.0,
+      "category": "calm_micro",
+      "gift_tier": "",
+      "intent": "",
+      "event": "",
+      "pattern": "",
+      "label_zh": "下颌微收静听",
+      "label_en": "Calm Chin Tuck",
+      "start_anchor": "F_home",
+      "end_anchor": "F_home",
+      "duration_sec": 5.0,
+      "prompt": "Slightly lowers chin with gentle attentive eyes as if quietly absorbing chat vibes, returning smoothly to the ending frame. Tripod-locked broadcast framing, stable studio exposure, crisp product geometry without warping, smooth hand kinematics.",
+      "speech_text": "",
+      "muted": true
+    },
+    {
+      "id": "think_count_silent",
+      "kind": "idle",
+      "role": "thinking",
+      "tier": "rare",
+      "weight": 12.0,
+      "cooldown_sec": 35.0,
+      "category": "thinking_listen",
+      "gift_tier": "",
+      "intent": "",
+      "event": "",
+      "pattern": "",
+      "label_zh": "心算掰指思考",
+      "label_en": "Silent Mental Count",
+      "start_anchor": "F_home",
+      "end_anchor": "F_home",
+      "duration_sec": 4.5,
+      "prompt": "Subtly taps two fingers in silent thought as if weighing options, smiling warmly back to F_home. Tripod-locked broadcast framing, stable studio exposure, crisp product geometry without warping, smooth hand kinematics.",
+      "speech_text": "",
+      "muted": true
+    },
+    {
+      "id": "comm_hold_single_hand",
+      "kind": "idle",
+      "role": "idle",
+      "tier": "medium",
+      "weight": 28.0,
+      "cooldown_sec": 25.0,
+      "category": "commerce_props",
+      "gift_tier": "",
+      "intent": "",
+      "event": "",
+      "pattern": "",
+      "label_zh": "单手稳举商品展示",
+      "label_en": "Single-Hand Product Hold",
+      "start_anchor": "F_home",
+      "end_anchor": "F_home",
+      "duration_sec": 5.0,
+      "prompt": "Smoothly lifts the featured product in one hand near chest level, tilts gently under studio light, and places it back cleanly to F_home. Tripod-locked broadcast framing, stable studio exposure, crisp product geometry without warping, smooth hand kinematics.",
+      "speech_text": "",
+      "muted": true
+    },
+    {
+      "id": "comm_book_demo_welcome",
+      "kind": "instant",
+      "role": "instant",
+      "tier": "medium",
+      "weight": 25.0,
+      "cooldown_sec": 0.0,
+      "category": "commerce_props",
+      "gift_tier": "",
+      "intent": "hello",
+      "event": "chat",
+      "pattern": "^(hi|hello|哈喽|你好|刚来|看看)",
+      "label_zh": "商务顾问迎宾引导留资",
+      "label_en": "Showroom Booking Welcome",
+      "start_anchor": "F_home",
+      "end_anchor": "F_home",
+      "duration_sec": 5.0,
+      "prompt": "Offers courteous slight nod and inviting hand gesture welcoming enterprise inquiry, returning to F_home. Tripod-locked broadcast framing, stable studio exposure, crisp product geometry without warping, smooth hand kinematics.",
+      "speech_text": "欢迎预约一对一专属演示，告诉我您的业务场景即可安排。",
+      "muted": false
+    },
+    {
+      "id": "emo_hand_over_heart",
+      "kind": "instant",
+      "role": "instant",
+      "tier": "medium",
+      "weight": 25.0,
+      "cooldown_sec": 0.0,
+      "category": "emotion_gift",
+      "gift_tier": "medium",
+      "intent": "gift",
+      "event": "gift",
+      "pattern": "",
+      "label_zh": "单手抚胸真诚感谢",
+      "label_en": "Hand Over Heart Sincere",
+      "start_anchor": "F_home",
+      "end_anchor": "F_home",
+      "duration_sec": 5.0,
+      "prompt": "Presses open palm sincerely over heart while bowing head gently in deep gratitude, returning to F_home. Tripod-locked broadcast framing, stable studio exposure, crisp product geometry without warping, smooth hand kinematics.",
+      "speech_text": "真的特别感动，谢谢大家一直以来的陪伴和支持。",
+      "muted": false
+    },
+    {
+      "id": "dock_to_listen",
+      "kind": "dock",
+      "role": "transition",
+      "tier": "calm",
+      "weight": 60.0,
+      "cooldown_sec": 0.0,
+      "category": "",
+      "gift_tier": "",
+      "intent": "",
+      "event": "",
+      "pattern": "",
+      "label_zh": "举起商品推向镜头",
+      "label_en": "Bring Product to Lens",
+      "start_anchor": "F_home",
+      "end_anchor": "F_listen",
+      "duration_sec": 5.0,
+      "prompt": "Smoothly leans slightly forward while lifting the featured product toward the camera lens cleanly without motion blur, arriving steadily at the ending closeup frame. Tripod-locked broadcast framing, stable studio exposure, crisp product geometry without warping, smooth hand kinematics.",
+      "speech_text": "",
+      "muted": true
+    }
+  ],
+  "live_reply_video_prompt": "Starting from the closeup product-hold pose, the host answers the shopper's question clearly with natural facial expression, accurate lip movement, and clean hand presentation, then smoothly sets the product down back to the relaxed desk ending pose. Tripod-locked broadcast framing, stable studio exposure, crisp product geometry without warping, smooth hand kinematics.",
+  "cost_estimate": {
+    "clip_count": 7,
+    "total_video_sec": 34.5,
+    "anchor_count": 2,
+    "estimates": [
+      {
+        "provider_label": "Fablun $1 Free Starter (H3 Pro 480p · $0.025/s)",
+        "image_cost_usd": 0.0,
+        "video_cost_usd": 0.863,
+        "total_build_usd": 0.863,
+        "per_live_reply_usd": 0.125,
+        "hourly_idle_usd": 0.0,
+        "notes": "Fits inside Fablun $1.00 free starter credit ($0.137 left for live replies)."
+      },
+      {
+        "provider_label": "Fablun One-Key (H3 Pro 720p + FLUX 3)",
+        "image_cost_usd": 0.06,
+        "video_cost_usd": 1.79,
+        "total_build_usd": 1.85,
+        "per_live_reply_usd": 0.26,
+        "hourly_idle_usd": 0.0,
+        "notes": "Single API key & shared USD balance across 19+ models."
+      },
+      {
+        "provider_label": "Fablun H3 Pro Swap (Character/Product Swap)",
+        "image_cost_usd": 0.0,
+        "video_cost_usd": 1.79,
+        "total_build_usd": 1.79,
+        "per_live_reply_usd": 0.26,
+        "hourly_idle_usd": 0.0,
+        "notes": "Upload 1 photo to re-skin any existing motion-graph pack at $0.025/s (480p) or $0.052/s (720p)."
+      },
+      {
+        "provider_label": "BYO Cloud (fal.ai / WaveSpeed / Kling)",
+        "image_cost_usd": 0.08,
+        "video_cost_usd": 1.38,
+        "total_build_usd": 1.46,
+        "per_live_reply_usd": 0.2,
+        "hourly_idle_usd": 0.0,
+        "notes": "Bring your own provider API keys; zero markup."
+      },
+      {
+        "provider_label": "Local ComfyUI (Wan 2.2 / FLUX on local GPU)",
+        "image_cost_usd": 0.0,
+        "video_cost_usd": 0.0,
+        "total_build_usd": 0.0,
+        "per_live_reply_usd": 0.0,
+        "hourly_idle_usd": 0.0,
+        "notes": "100% free local generation via included ComfyUI workflow templates."
+      }
+    ]
+  }
+}

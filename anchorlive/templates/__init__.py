@@ -1,0 +1,45 @@
+"""6-Dimension Template System for AnchorLive."""
+
+from .registry import TemplateCompiler, TemplateRegistry, get_registry
+from .schema import (
+    ActionSpec,
+    AnchorGraphManifest,
+    AnchorSpec,
+    CompiledAnchorJob,
+    CompiledBlueprint,
+    CompiledClipJob,
+    CostEstimate,
+    FramingSpec,
+    IdleNodeEntry,
+    InstantClipSpec,
+    MotionClipEntry,
+    PersonaSpec,
+    PresetBundle,
+    ScenarioSpec,
+    SkinSpec,
+    StyleSpec,
+    TopologySpec,
+)
+
+__all__ = [
+    "ActionSpec",
+    "AnchorGraphManifest",
+    "AnchorSpec",
+    "CompiledAnchorJob",
+    "CompiledBlueprint",
+    "CompiledClipJob",
+    "CostEstimate",
+    "FramingSpec",
+    "IdleNodeEntry",
+    "InstantClipSpec",
+    "MotionClipEntry",
+    "PersonaSpec",
+    "PresetBundle",
+    "ScenarioSpec",
+    "SkinSpec",
+    "StyleSpec",
+    "TemplateCompiler",
+    "TemplateRegistry",
+    "TopologySpec",
+    "get_registry",
+]

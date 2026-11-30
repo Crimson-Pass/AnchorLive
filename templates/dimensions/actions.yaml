@@ -1,0 +1,4576 @@
+actions:
+- id: calm_steady_breath
+  category: calm_micro
+  name_zh: 平稳呼吸静坐
+  name_en: Steady Calm Breathing
+  kind: idle
+  role: idle
+  tier: calm
+  weight: 75.0
+  cooldown_sec: 0.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Sits calmly with barely perceptible natural chest breathing, relaxed
+    eyelids, serene faint smile, returning cleanly to the exact ending frame.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - calm_micro
+  - calm
+- id: calm_slow_blink
+  category: calm_micro
+  name_zh: 自然慢眨眼
+  name_en: Gentle Slow Blink
+  kind: idle
+  role: idle
+  tier: calm
+  weight: 75.0
+  cooldown_sec: 0.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Holds calm steady posture, performs one natural unhurried blink with
+    soft eye catchlights, returning cleanly to the ending pose.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - calm_micro
+  - calm
+- id: calm_double_blink
+  category: calm_micro
+  name_zh: 轻柔双眨眼微颔
+  name_en: Soft Double Blink
+  kind: idle
+  role: idle
+  tier: calm
+  weight: 70.0
+  cooldown_sec: 5.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Blinks softly twice while keeping relaxed poise and gentle warm eye
+    contact, settling smoothly into the exact ending frame.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - calm_micro
+  - calm
+- id: calm_gaze_scan_soft
+  category: calm_micro
+  name_zh: 视线轻扫公屏
+  name_en: Soft Chat Gaze Scan
+  kind: idle
+  role: idle
+  tier: calm
+  weight: 68.0
+  cooldown_sec: 6.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Subtly shifts eye gaze slightly toward the comment feed and back
+    to the camera lens without moving head abruptly, ending cleanly on anchor.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - calm_micro
+  - calm
+- id: calm_shoulder_settle
+  category: calm_micro
+  name_zh: 微松双肩降重心
+  name_en: Subtle Shoulder Settle
+  kind: idle
+  role: idle
+  tier: calm
+  weight: 65.0
+  cooldown_sec: 8.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Exhales gently and lets shoulders relax by a few millimeters with
+    serene facial poise, returning smoothly to the ending posture.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - calm_micro
+  - calm
+- id: calm_serene_smile
+  category: calm_micro
+  name_zh: 浅笑唇角微扬
+  name_en: Serene Faint Smile
+  kind: idle
+  role: idle
+  tier: calm
+  weight: 70.0
+  cooldown_sec: 5.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Deepens warm closed-lip smile very subtly with soft cheek warmth,
+    holding calm presence before returning to the ending frame.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - calm_micro
+  - calm
+- id: calm_micro_sway_left
+  category: calm_micro
+  name_zh: 极微幅左倾呼吸
+  name_en: Micro Sway Left
+  kind: idle
+  role: idle
+  tier: calm
+  weight: 62.0
+  cooldown_sec: 10.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Sways upper torso almost imperceptibly to the left with calm breathing
+    and returns smoothly back to center ending pose.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - calm_micro
+  - calm
+- id: calm_micro_sway_right
+  category: calm_micro
+  name_zh: 极微幅右倾呼吸
+  name_en: Micro Sway Right
+  kind: idle
+  role: idle
+  tier: calm
+  weight: 62.0
+  cooldown_sec: 10.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Sways upper torso softly to the right like a relaxed person waiting
+    quietly, returning cleanly to center ending pose.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - calm_micro
+  - calm
+- id: calm_chin_relax
+  category: calm_micro
+  name_zh: 下颌微收静听
+  name_en: Calm Chin Tuck
+  kind: idle
+  role: idle
+  tier: calm
+  weight: 64.0
+  cooldown_sec: 8.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Slightly lowers chin with gentle attentive eyes as if quietly absorbing
+    chat vibes, returning smoothly to the ending frame.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - calm_micro
+  - calm
+- id: calm_warm_eye_hold
+  category: calm_micro
+  name_zh: 温柔直视镜头
+  name_en: Warm Steady Eye Contact
+  kind: idle
+  role: idle
+  tier: calm
+  weight: 72.0
+  cooldown_sec: 0.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Maintains poised, reassuring eye contact with natural micro-saccades
+    and calm breathing, ending bit-identically on the anchor frame.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - calm_micro
+  - calm
+- id: calm_lip_relax
+  category: calm_micro
+  name_zh: 轻抿双唇放松
+  name_en: Relaxed Lip Press
+  kind: idle
+  role: idle
+  tier: calm
+  weight: 60.0
+  cooldown_sec: 10.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Gently presses lips together once then relaxes back into a soft approachable
+    smile, returning cleanly to the ending posture.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - calm_micro
+  - calm
+- id: calm_deep_sigh_soft
+  category: calm_micro
+  name_zh: 轻缓吐气舒缓
+  name_en: Soft Calm Exhale
+  kind: idle
+  role: idle
+  tier: calm
+  weight: 62.0
+  cooldown_sec: 10.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Takes one slow peaceful inhale and soft exhale with subtle chest
+    rise and fall, settling smoothly back to the ending frame.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - calm_micro
+  - calm
+- id: calm_head_micro_turn_l
+  category: calm_micro
+  name_zh: 微偏头左顾
+  name_en: Micro Head Turn Left
+  kind: idle
+  role: idle
+  tier: calm
+  weight: 60.0
+  cooldown_sec: 10.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Turns head just a few degrees left while keeping eyes warmly toward
+    viewer, then glides smoothly back to the ending pose.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - calm_micro
+  - calm
+- id: calm_head_micro_turn_r
+  category: calm_micro
+  name_zh: 微偏头右顾
+  name_en: Micro Head Turn Right
+  kind: idle
+  role: idle
+  tier: calm
+  weight: 60.0
+  cooldown_sec: 10.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Turns head slightly right with relaxed neck posture and gentle blink,
+    gliding back cleanly to the ending frame.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - calm_micro
+  - calm
+- id: calm_finger_rest_shift
+  category: calm_micro
+  name_zh: 指尖微动换姿
+  name_en: Subtle Finger Rest Shift
+  kind: idle
+  role: idle
+  tier: calm
+  weight: 60.0
+  cooldown_sec: 10.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Barely shifts resting fingers on lap or desk while staying composed
+    and calm, returning smoothly to the ending pose.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - calm_micro
+  - calm
+- id: calm_eyebrow_soft_lift
+  category: calm_micro
+  name_zh: 眉眼舒展微扬
+  name_en: Soft Brow Relax
+  kind: idle
+  role: idle
+  tier: calm
+  weight: 62.0
+  cooldown_sec: 8.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Softly relaxes and lifts eyebrows slightly in warm openness, blinking
+    once before returning to the exact ending posture.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - calm_micro
+  - calm
+- id: calm_quiet_presence
+  category: calm_micro
+  name_zh: 静谧陪伴留白
+  name_en: Quiet Companion Presence
+  kind: idle
+  role: idle
+  tier: calm
+  weight: 74.0
+  cooldown_sec: 0.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Holds calm natural stillness with micro chest breathing and realistic
+    eye moisture reflection, ending cleanly on anchor.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - calm_micro
+  - calm
+- id: calm_glance_lower_chat
+  category: calm_micro
+  name_zh: 低眸轻看左下弹幕
+  name_en: Glance Lower Chat
+  kind: idle
+  role: idle
+  tier: calm
+  weight: 64.0
+  cooldown_sec: 8.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Drops gaze briefly toward the lower chat area with a gentle knowing
+    smile, then looks back into lens at ending pose.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - calm_micro
+  - calm
+- id: calm_glance_upper_count
+  category: calm_micro
+  name_zh: 抬眸看右上角
+  name_en: Glance Top Corner
+  kind: idle
+  role: idle
+  tier: calm
+  weight: 60.0
+  cooldown_sec: 10.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Glances lightly toward the upper-right viewer count with a soft smile,
+    returning smoothly to center ending posture.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - calm_micro
+  - calm
+- id: calm_posture_recenter
+  category: calm_micro
+  name_zh: 舒展微调坐姿
+  name_en: Gentle Posture Recenter
+  kind: idle
+  role: idle
+  tier: calm
+  weight: 60.0
+  cooldown_sec: 10.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Subtly straightens spine with calm grace and relaxed shoulders, settling
+    seamlessly back into the exact ending frame.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - calm_micro
+  - calm
+- id: calm_listen_stillness
+  category: calm_micro
+  name_zh: 近景安静倾听
+  name_en: Closeup Quiet Listening
+  kind: idle
+  role: idle
+  tier: calm
+  weight: 68.0
+  cooldown_sec: 0.0
+  duration_sec: 5.0
+  start_anchor: F_listen
+  end_anchor: F_listen
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Holds the closeup lean-in listening pose with calm breathing and
+    a single natural blink, ending cleanly on F_listen.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - calm_micro
+  - calm
+- id: calm_listen_soft_smile
+  category: calm_micro
+  name_zh: 近景温和微笑
+  name_en: Closeup Warm Smile
+  kind: idle
+  role: idle
+  tier: calm
+  weight: 66.0
+  cooldown_sec: 6.0
+  duration_sec: 5.0
+  start_anchor: F_listen
+  end_anchor: F_listen
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Maintains attentive closeup gaze with a soft reassuring smile and
+    subtle eye blink, returning cleanly to F_listen.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - calm_micro
+  - calm
+- id: daily_hair_tuck_right
+  category: daily_life
+  name_zh: 右手顺手撩耳后碎发
+  name_en: Tuck Hair Behind Right Ear
+  kind: idle
+  role: idle
+  tier: medium
+  weight: 28.0
+  cooldown_sec: 25.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Gently lifts right hand to tuck a loose strand of hair behind ear
+    with a soft smile, then lowers hand back to the ending pose.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - daily_life
+  - medium
+- id: daily_hair_tuck_left
+  category: daily_life
+  name_zh: 左手轻理左颊长发
+  name_en: Brush Hair Left Cheek
+  kind: idle
+  role: idle
+  tier: medium
+  weight: 26.0
+  cooldown_sec: 25.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Smoothly sweeps hair back on the left side with fingertips and tilts
+    head slightly, returning cleanly to the ending posture.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - daily_life
+  - medium
+- id: daily_chin_rest_right
+  category: daily_life
+  name_zh: 单手托腮温柔看屏
+  name_en: Single-Hand Chin Rest
+  kind: idle
+  role: idle
+  tier: medium
+  weight: 26.0
+  cooldown_sec: 30.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Smoothly rests chin lightly on right fingertips while watching chat
+    warmly, then lowers hand back to the ending pose.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - daily_life
+  - medium
+- id: daily_chin_rest_both
+  category: daily_life
+  name_zh: 双手捧腮慵懒发呆
+  name_en: Two-Hand Cozy Chin Rest
+  kind: idle
+  role: idle
+  tier: rare
+  weight: 10.0
+  cooldown_sec: 55.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Briefly cups cheeks softly with both hands in a cozy relaxed daydream,
+    blinking calmly before returning cleanly to the ending frame.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - daily_life
+  - rare
+- id: daily_touch_necklace
+  category: daily_life
+  name_zh: 指尖轻拨锁骨项链
+  name_en: Touch Necklace Pendant
+  kind: idle
+  role: idle
+  tier: medium
+  weight: 24.0
+  cooldown_sec: 30.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Lightly touches pendant or collar neckline with slender fingers while
+    smiling softly, returning hand smoothly to resting pose.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - daily_life
+  - medium
+- id: daily_touch_earring
+  category: daily_life
+  name_zh: 轻抚耳垂耳饰
+  name_en: Adjust Earring Gently
+  kind: idle
+  role: idle
+  tier: medium
+  weight: 22.0
+  cooldown_sec: 32.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Raises fingertips lightly to touch earring with a poised head tilt,
+    lowering hand cleanly back to the ending posture.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - daily_life
+  - medium
+- id: daily_sip_warm_mug
+  category: daily_life
+  name_zh: 捧起暖杯抿一口热茶
+  name_en: Sip Warm Ceramic Mug
+  kind: idle
+  role: idle
+  tier: rare
+  weight: 10.0
+  cooldown_sec: 55.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Lifts a warm ceramic mug gently with both hands, takes a tiny poised
+    sip over the rim, and sets it cleanly down to ending pose.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - daily_life
+  - rare
+- id: daily_sip_iced_coffee
+  category: daily_life
+  name_zh: 吸管轻喝冰美式/拿铁
+  name_en: Sip Iced Coffee Straw
+  kind: idle
+  role: idle
+  tier: rare
+  weight: 11.0
+  cooldown_sec: 50.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Raises an iced coffee cup briefly, takes a relaxed sip through the
+    straw, smiles refreshed, and sets it down to ending pose.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - daily_life
+  - rare
+- id: daily_glance_phone
+  category: daily_life
+  name_zh: 低头瞟一眼手机消息
+  name_en: Quick Phone Glance
+  kind: idle
+  role: idle
+  tier: rare
+  weight: 10.0
+  cooldown_sec: 55.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Glances down briefly at a smartphone beside the desk, gives an amused
+    little smile, and looks back up cleanly to ending pose.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - daily_life
+  - rare
+- id: daily_adjust_collar
+  category: daily_life
+  name_zh: 轻整理衣领与领口
+  name_en: Smooth Shirt Collar
+  kind: idle
+  role: idle
+  tier: medium
+  weight: 24.0
+  cooldown_sec: 28.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Uses both hands briefly to smooth collar lapels neatly, nods slightly
+    satisfied, and returns hands cleanly to resting pose.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - daily_life
+  - medium
+- id: daily_adjust_sleeve
+  category: daily_life
+  name_zh: 轻拉针织袖口
+  name_en: Adjust Knit Sleeve Cuff
+  kind: idle
+  role: idle
+  tier: medium
+  weight: 22.0
+  cooldown_sec: 30.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Gently tugs sleeve cuff slightly over wrist with relaxed fingers,
+    settling smoothly back into the exact ending frame.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - daily_life
+  - medium
+- id: daily_shoulder_stretch
+  category: daily_life
+  name_zh: 轻舒展肩颈放松
+  name_en: Gentle Shoulder Stretch
+  kind: idle
+  role: idle
+  tier: rare
+  weight: 10.0
+  cooldown_sec: 60.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Rolls shoulders gently backward in a subtle relaxing stretch while
+    taking a breath, returning smoothly to the ending posture.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - daily_life
+  - rare
+- id: daily_soft_yawn_cover
+  category: daily_life
+  name_zh: 捂嘴轻打小哈欠
+  name_en: Dainty Covered Yawn
+  kind: idle
+  role: idle
+  tier: rare
+  weight: 8.0
+  cooldown_sec: 70.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Covers mouth daintily with back of hand during a tiny sleepy yawn,
+    apologizes with warm smiling eyes, returning cleanly to resting pose.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - daily_life
+  - rare
+- id: daily_tap_desk_rhythm
+  category: daily_life
+  name_zh: 指尖轻敲桌面打拍子
+  name_en: Soft Desk Finger Tap
+  kind: idle
+  role: idle
+  tier: medium
+  weight: 24.0
+  cooldown_sec: 28.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Lightly taps fingertips twice on the desk surface in an unhurried
+    relaxed rhythm, returning smoothly to the ending pose.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - daily_life
+  - medium
+- id: daily_look_window_brief
+  category: daily_life
+  name_zh: 偏头望向窗外一瞥
+  name_en: Brief Window Glance
+  kind: idle
+  role: idle
+  tier: rare
+  weight: 10.0
+  cooldown_sec: 55.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Turns softly to glance toward window light for a moment with peaceful
+    expression, returning warmly to the camera ending frame.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - daily_life
+  - rare
+- id: daily_smooth_hair_top
+  category: daily_life
+  name_zh: 轻抚头顶发丝
+  name_en: Smooth Crown Hair
+  kind: idle
+  role: idle
+  tier: medium
+  weight: 22.0
+  cooldown_sec: 30.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Lightly pats hair smoothly down along the side of head with a gentle
+    smile, returning hand cleanly to resting posture.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - daily_life
+  - medium
+- id: daily_warm_hands_rub
+  category: daily_life
+  name_zh: 轻搓双手取暖
+  name_en: Gentle Hand Warm Rub
+  kind: idle
+  role: idle
+  tier: rare
+  weight: 9.0
+  cooldown_sec: 60.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Brings hands together near chest and rubs palms gently once in cozy
+    warmth, returning smoothly to the ending frame.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - daily_life
+  - rare
+- id: daily_fold_hands_desk
+  category: daily_life
+  name_zh: 双手交叉轻放桌面
+  name_en: Fold Hands on Desk
+  kind: idle
+  role: idle
+  tier: medium
+  weight: 26.0
+  cooldown_sec: 25.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Smoothly brings both hands together lightly folded in front, pauses
+    calmly, and returns to the exact ending posture.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - daily_life
+  - medium
+- id: daily_lean_back_relax
+  category: daily_life
+  name_zh: 微微后靠椅背松弛
+  name_en: Subtle Lean Back Relax
+  kind: idle
+  role: idle
+  tier: medium
+  weight: 24.0
+  cooldown_sec: 30.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Leans back slightly into chair cushion for a relaxed breath, then
+    glides smoothly forward back to the ending pose.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - daily_life
+  - medium
+- id: daily_pen_twirl
+  category: daily_life
+  name_zh: 指间轻转签字笔
+  name_en: Casual Pen Twirl
+  kind: idle
+  role: idle
+  tier: medium
+  weight: 22.0
+  cooldown_sec: 30.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Twirls a sleek pen lightly between fingers with calm focus, sets
+    it neatly down and returns to the ending posture.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - daily_life
+  - medium
+- id: daily_adjust_glasses_daily
+  category: daily_life
+  name_zh: 双指轻推镜框
+  name_en: Push Glasses Bridge
+  kind: idle
+  role: idle
+  tier: medium
+  weight: 25.0
+  cooldown_sec: 25.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Uses index and middle finger to nudge glasses gently up bridge of
+    nose, blinking calmly before returning to resting pose.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - daily_life
+  - medium
+- id: daily_sunglasses_put_on
+  category: daily_life
+  name_zh: 酷飒戴上墨镜摆pose
+  name_en: Put On Sunglasses Cool
+  kind: idle
+  role: idle
+  tier: rare
+  weight: 8.0
+  cooldown_sec: 75.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Smoothly slides stylish sunglasses onto face with a playful confident
+    smirk, poses briefly, then removes them cleanly back to ending frame.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - daily_life
+  - rare
+- id: daily_hand_fan_cool
+  category: daily_life
+  name_zh: 单手轻扇风散热
+  name_en: Playful Hand Fan Cool
+  kind: idle
+  role: idle
+  tier: rare
+  weight: 9.0
+  cooldown_sec: 60.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Gently waves hand near cheek as if cooling off with a cute smile,
+    then relaxes hand smoothly back to the ending posture.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - daily_life
+  - rare
+- id: daily_hug_pillow
+  category: daily_life
+  name_zh: 轻抱怀里小抱枕
+  name_en: Hug Cozy Cushion
+  kind: idle
+  role: idle
+  tier: rare
+  weight: 10.0
+  cooldown_sec: 60.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Hugs a soft cushion briefly closer to chest in cozy comfort, smiles
+    warmly, and settles cleanly back to the ending frame.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - daily_life
+  - rare
+- id: daily_check_watch
+  category: daily_life
+  name_zh: 抬腕看一眼时间
+  name_en: Quick Wrist Watch Check
+  kind: idle
+  role: idle
+  tier: rare
+  weight: 9.0
+  cooldown_sec: 65.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Raises wrist briefly to check watch time, reacts with a calm nod,
+    and lowers arm cleanly back to the ending posture.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - daily_life
+  - rare
+- id: daily_fix_ring_bracelet
+  category: daily_life
+  name_zh: 轻转手腕手链戒指
+  name_en: Adjust Wrist Bracelet
+  kind: idle
+  role: idle
+  tier: medium
+  weight: 22.0
+  cooldown_sec: 30.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Gently twists a delicate bracelet or ring on wrist while blinking
+    softly, returning hands cleanly to resting pose.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - daily_life
+  - medium
+- id: daily_sip_water_glass
+  category: daily_life
+  name_zh: 端起玻璃杯喝温水
+  name_en: Sip Clear Water Glass
+  kind: idle
+  role: idle
+  tier: rare
+  weight: 10.0
+  cooldown_sec: 55.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Picks up a clear glass of water smoothly, takes one neat sip, and
+    sets it gently down back to the ending frame.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - daily_life
+  - rare
+- id: daily_tidy_hair_behind
+  category: daily_life
+  name_zh: 双手指拢长发到肩前
+  name_en: Sweep Hair Over Shoulder
+  kind: idle
+  role: idle
+  tier: medium
+  weight: 24.0
+  cooldown_sec: 28.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Gathers hair softly forward over one shoulder with fingertips, smiles
+    warmly, and returns to the exact ending pose.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - daily_life
+  - medium
+- id: daily_stretch_fingers
+  category: daily_life
+  name_zh: 十指轻舒展活动
+  name_en: Relaxed Finger Stretch
+  kind: idle
+  role: idle
+  tier: medium
+  weight: 22.0
+  cooldown_sec: 32.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Lightly stretches fingers open and relaxes wrists gently on desk,
+    settling smoothly back to the ending posture.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - daily_life
+  - medium
+- id: daily_lean_elbow_desk
+  category: daily_life
+  name_zh: 单肘轻撑桌面托颌
+  name_en: Elbow Prop Relaxed
+  kind: idle
+  role: idle
+  tier: medium
+  weight: 24.0
+  cooldown_sec: 30.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Props one elbow comfortably on the desk while tilting head warmly
+    toward viewers, returning smoothly to the ending frame.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - daily_life
+  - medium
+- id: daily_lip_balm_smile
+  category: daily_life
+  name_zh: 轻抿微笑润唇动作
+  name_en: Natural Lip Soften
+  kind: idle
+  role: idle
+  tier: medium
+  weight: 24.0
+  cooldown_sec: 25.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Purses lips lightly with relaxed charm and breaks back into a warm
+    natural smile at the ending frame.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - daily_life
+  - medium
+- id: daily_breath_reset_calm
+  category: daily_life
+  name_zh: 闭眼深呼吸一秒重启
+  name_en: Brief Eyes-Closed Reset
+  kind: idle
+  role: idle
+  tier: rare
+  weight: 9.0
+  cooldown_sec: 60.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Closes eyes peacefully for half a second during a slow calming breath,
+    then opens bright eyes into the exact ending pose.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - daily_life
+  - rare
+- id: think_read_chat_nod
+  category: thinking_listen
+  name_zh: 看公屏弹幕轻点头
+  name_en: Read Chat & Gentle Nod
+  kind: idle
+  role: thinking
+  tier: medium
+  weight: 35.0
+  cooldown_sec: 10.0
+  duration_sec: 4.5
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Eyes read scrolling viewer comments attentively, gives two soft understanding
+    nods with a warm smile, returning cleanly to F_home.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - thinking_listen
+  - medium
+- id: think_curious_brow
+  category: thinking_listen
+  name_zh: 微挑眉好奇读字
+  name_en: Curious Raised Brow Read
+  kind: idle
+  role: thinking
+  tier: medium
+  weight: 30.0
+  cooldown_sec: 15.0
+  duration_sec: 4.5
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Narrows eyes playfully with a curious eyebrow lift while reading
+    a tricky comment, smiling faintly back to F_home.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - thinking_listen
+  - medium
+- id: think_lightbulb_aha
+  category: thinking_listen
+  name_zh: 眼神一亮恍然大悟
+  name_en: Aha Moment Bright Eyes
+  kind: idle
+  role: thinking
+  tier: medium
+  weight: 28.0
+  cooldown_sec: 18.0
+  duration_sec: 4.5
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Eyes suddenly light up with an amused realization smile and tiny
+    nod, settling smoothly back to F_home.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - thinking_listen
+  - medium
+- id: think_finger_chin_ponder
+  category: thinking_listen
+  name_zh: 食指轻点下巴思索
+  name_en: Finger on Chin Ponder
+  kind: idle
+  role: thinking
+  tier: medium
+  weight: 28.0
+  cooldown_sec: 20.0
+  duration_sec: 4.5
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Taps index finger thoughtfully against chin while considering a viewer
+    question, lowering hand smoothly to F_home.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - thinking_listen
+  - medium
+- id: think_tilt_head_listen
+  category: thinking_listen
+  name_zh: 歪头专注倾听思索
+  name_en: Head Tilt Thoughtful
+  kind: idle
+  role: thinking
+  tier: medium
+  weight: 32.0
+  cooldown_sec: 12.0
+  duration_sec: 4.5
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Tilts head curiously to one side with warm focused eyes as if listening
+    carefully, returning smoothly to F_home.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - thinking_listen
+  - medium
+- id: think_double_nod_agree
+  category: thinking_listen
+  name_zh: 连连点头表示赞同
+  name_en: Double Agreement Nod
+  kind: idle
+  role: thinking
+  tier: medium
+  weight: 30.0
+  cooldown_sec: 15.0
+  duration_sec: 4.5
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Nods twice warmly in genuine agreement while reading chat, smiling
+    softly back into F_home.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - thinking_listen
+  - medium
+- id: think_squint_small_text
+  category: thinking_listen
+  name_zh: 微微眯眼看清小字
+  name_en: Focus on Small Text
+  kind: idle
+  role: thinking
+  tier: medium
+  weight: 25.0
+  cooldown_sec: 20.0
+  duration_sec: 4.5
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Leans forward just slightly and focuses eyes to read a tiny chat
+    line, then relaxes smoothly back to F_home.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - thinking_listen
+  - medium
+- id: think_hmm_smile_wait
+  category: thinking_listen
+  name_zh: 抿唇含笑耐心等待
+  name_en: Soft Hmm Waiting Smile
+  kind: idle
+  role: thinking
+  tier: calm
+  weight: 45.0
+  cooldown_sec: 8.0
+  duration_sec: 4.5
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Presses lips in a cute thoughtful smile while processing a reply,
+    settling calmly back to F_home.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - thinking_listen
+  - calm
+- id: think_scroll_finger_air
+  category: thinking_listen
+  name_zh: 指尖轻划空气翻弹幕
+  name_en: Air Scroll Chat Gesture
+  kind: idle
+  role: thinking
+  tier: medium
+  weight: 22.0
+  cooldown_sec: 22.0
+  duration_sec: 4.5
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Subtly flicks one finger downward as if scrolling chat comments,
+    nods softly, and returns hand to F_home.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - thinking_listen
+  - medium
+- id: think_lip_bite_ponder
+  category: thinking_listen
+  name_zh: 轻咬下唇俏皮思索
+  name_en: Playful Ponder Expression
+  kind: idle
+  role: thinking
+  tier: rare
+  weight: 12.0
+  cooldown_sec: 35.0
+  duration_sec: 4.5
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Ponders a playful question with a brief coy smile and gentle blink,
+    returning cleanly to F_home.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - thinking_listen
+  - rare
+- id: think_count_silent
+  category: thinking_listen
+  name_zh: 心算掰指思考
+  name_en: Silent Mental Count
+  kind: idle
+  role: thinking
+  tier: rare
+  weight: 12.0
+  cooldown_sec: 35.0
+  duration_sec: 4.5
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Subtly taps two fingers in silent thought as if weighing options,
+    smiling warmly back to F_home.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - thinking_listen
+  - rare
+- id: think_listen_nod_close
+  category: thinking_listen
+  name_zh: 近景倾听轻点头
+  name_en: Closeup Attentive Nod
+  kind: wait
+  role: thinking
+  tier: calm
+  weight: 50.0
+  cooldown_sec: 0.0
+  duration_sec: 4.5
+  start_anchor: F_listen
+  end_anchor: F_listen
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: In the lean-in listening pose, gives a warm attentive nod with bright
+    eye contact, returning cleanly to F_listen.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - thinking_listen
+  - calm
+- id: think_listen_curious_tilt
+  category: thinking_listen
+  name_zh: 近景好奇微歪头
+  name_en: Closeup Curious Head Tilt
+  kind: wait
+  role: thinking
+  tier: medium
+  weight: 35.0
+  cooldown_sec: 10.0
+  duration_sec: 4.5
+  start_anchor: F_listen
+  end_anchor: F_listen
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Holds the closeup lens framing while tilting head slightly with intrigued
+    eyes, returning smoothly to F_listen.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - thinking_listen
+  - medium
+- id: think_listen_smile_blink
+  category: thinking_listen
+  name_zh: 近景眼神亮晶晶眨眼
+  name_en: Closeup Bright Blink
+  kind: wait
+  role: thinking
+  tier: calm
+  weight: 55.0
+  cooldown_sec: 0.0
+  duration_sec: 4.5
+  start_anchor: F_listen
+  end_anchor: F_listen
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Blinks softly in the closeup listening pose with glowing catchlights
+    and an encouraging smile, returning cleanly to F_listen.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - thinking_listen
+  - calm
+- id: think_listen_mouth_ready
+  category: thinking_listen
+  name_zh: 近景微张欲言又止
+  name_en: Closeup Ready-to-Speak
+  kind: wait
+  role: thinking
+  tier: medium
+  weight: 30.0
+  cooldown_sec: 12.0
+  duration_sec: 4.5
+  start_anchor: F_listen
+  end_anchor: F_listen
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Opens lips slightly in an eager ready-to-speak expression while leaning
+    near lens, settling smoothly on F_listen.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - thinking_listen
+  - medium
+- id: think_dock_lean_in
+  category: thinking_listen
+  name_zh: 标准前倾凑近对接
+  name_en: Standard Smooth Lean-In Dock
+  kind: dock
+  role: transition
+  tier: calm
+  weight: 60.0
+  cooldown_sec: 0.0
+  duration_sec: 3.0
+  start_anchor: F_home
+  end_anchor: F_listen
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Smoothly leans forward closer toward the camera lens with bright
+    attentive eyes and soft curiosity, arriving cleanly at F_listen.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - thinking_listen
+  - calm
+- id: think_dock_eager_peek
+  category: thinking_listen
+  name_zh: 惊喜前倾凑近看屏
+  name_en: Eager Lean-In Peek Dock
+  kind: dock
+  role: transition
+  tier: medium
+  weight: 30.0
+  cooldown_sec: 15.0
+  duration_sec: 3.0
+  start_anchor: F_home
+  end_anchor: F_listen
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Leans forward eagerly with lifted eyebrows and an intrigued warm
+    smile, arriving smoothly at the closeup F_listen frame.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - thinking_listen
+  - medium
+- id: think_dock_product_zoom
+  category: thinking_listen
+  name_zh: 举品推向镜头对接
+  name_en: Bring Product to Lens Dock
+  kind: dock
+  role: transition
+  tier: calm
+  weight: 60.0
+  cooldown_sec: 0.0
+  duration_sec: 3.0
+  start_anchor: F_home
+  end_anchor: F_listen
+  compatible_scenarios:
+  - ecommerce_live
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Smoothly leans forward while raising the featured product neatly
+    toward the lens for closeup detail, arriving cleanly at F_listen.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - thinking_listen
+  - calm
+- id: think_undock_back_home
+  category: thinking_listen
+  name_zh: 聊完自然靠回原位
+  name_en: Smooth Lean-Back Return
+  kind: dock
+  role: transition
+  tier: calm
+  weight: 60.0
+  cooldown_sec: 0.0
+  duration_sec: 3.0
+  start_anchor: F_listen
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Gradually relaxes posture and leans smoothly back from closeup listening
+    into the composed F_home ending frame.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - thinking_listen
+  - calm
+- id: think_dock_to_action
+  category: thinking_listen
+  name_zh: 起身切入动作展示位
+  name_en: Transition to Action Pose
+  kind: dock
+  role: transition
+  tier: medium
+  weight: 40.0
+  cooldown_sec: 0.0
+  duration_sec: 3.0
+  start_anchor: F_home
+  end_anchor: F_action
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Smoothly shifts posture and raises hand into the expressive F_action
+    showcase frame.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - thinking_listen
+  - medium
+- id: greet_wave_single
+  category: greeting_farewell
+  name_zh: 单手微笑挥手迎宾
+  name_en: Warm Single-Hand Wave
+  kind: instant
+  role: instant
+  tier: medium
+  weight: 25.0
+  cooldown_sec: 0.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: hello
+  event: chat
+  motion_prompt: Says a cheerful hello while raising one hand in a warm friendly wave,
+    settling cleanly back to F_home.
+  default_line_zh: 哈喽宝子来啦～快坐下来陪我聊会儿天嘛！
+  default_line_en: Hey there! So glad you dropped in—get comfy with me!
+  tags:
+  - greeting_farewell
+  - medium
+- id: greet_wave_both
+  category: greeting_farewell
+  name_zh: 双手热情招手欢迎
+  name_en: Enthusiastic Double Wave
+  kind: instant
+  role: instant
+  tier: medium
+  weight: 25.0
+  cooldown_sec: 0.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: hello
+  event: chat
+  motion_prompt: Waves both hands happily with sparkling eyes to welcome newcomers,
+    returning smoothly to F_home.
+  default_line_zh: 哇欢迎大家进直播间！今天人好多好热闹呀～
+  default_line_en: Hey everyone!! Welcome into the stream—love seeing you here!
+  tags:
+  - greeting_farewell
+  - medium
+- id: greet_salute_playful
+  category: greeting_farewell
+  name_zh: 俏皮双指敬礼招呼
+  name_en: Playful Two-Finger Salute
+  kind: instant
+  role: instant
+  tier: medium
+  weight: 25.0
+  cooldown_sec: 0.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: hello
+  event: chat
+  motion_prompt: Gives a crisp playful two-finger salute near temple with an upbeat
+    grin, returning cleanly to F_home.
+  default_line_zh: 哟大佬报道！欢迎归队，今天想聊点啥？
+  default_line_en: Yo welcome back to the squad! Ready for a fun session?
+  tags:
+  - greeting_farewell
+  - medium
+- id: greet_peace_wink
+  category: greeting_farewell
+  name_zh: 比耶眨眼甜酷打招呼
+  name_en: Peace Sign & Wink
+  kind: instant
+  role: instant
+  tier: medium
+  weight: 25.0
+  cooldown_sec: 0.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: hello
+  event: chat
+  motion_prompt: Flashes a cute V-sign near cheek with a playful wink and bright smile,
+    lowering hand cleanly to F_home.
+  default_line_zh: 哈喽呀小可爱们，打卡成功记得点个赞喔！
+  default_line_en: Hey cutie! Peace sign check-in—don't forget to say hi!
+  tags:
+  - greeting_farewell
+  - medium
+- id: greet_polite_bow
+  category: greeting_farewell
+  name_zh: 礼貌欠身鞠躬迎宾
+  name_en: Courteous Welcome Bow
+  kind: instant
+  role: instant
+  tier: medium
+  weight: 25.0
+  cooldown_sec: 0.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: hello
+  event: chat
+  motion_prompt: Offers a graceful polite nod and open-palm welcome gesture with warm
+    professional smile, returning to F_home.
+  default_line_zh: 您好欢迎光临！有任何问题都可以直接发在公屏上。
+  default_line_en: Hello and welcome! Feel free to ask me anything anytime.
+  tags:
+  - greeting_farewell
+  - medium
+- id: greet_clap_welcome
+  category: greeting_farewell
+  name_zh: 轻鼓掌欢迎新观众
+  name_en: Warm Clap Welcome
+  kind: instant
+  role: instant
+  tier: medium
+  weight: 25.0
+  cooldown_sec: 0.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: hello
+  event: chat
+  motion_prompt: Claps hands softly three times in delight welcoming incoming viewers,
+    returning cleanly to F_home.
+  default_line_zh: 鼓掌欢迎新朋友入座！来都来了多陪我一会儿嘛～
+  default_line_en: Big clap for everyone joining in! Grab a seat and hang out!
+  tags:
+  - greeting_farewell
+  - medium
+- id: greet_morning_stretch
+  category: greeting_farewell
+  name_zh: 早安元气伸手问候
+  name_en: Bright Morning Greeting
+  kind: instant
+  role: instant
+  tier: medium
+  weight: 25.0
+  cooldown_sec: 0.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: hello
+  event: chat
+  motion_prompt: Smiles brightly with refreshed morning energy and gives a lively
+    wave, settling cleanly back to F_home.
+  default_line_zh: 早安呀宝子！今天也要元气满满开启新的一天喔～
+  default_line_en: Good morning! Sending fresh positive energy your way today!
+  tags:
+  - greeting_farewell
+  - medium
+- id: greet_late_night_soft
+  category: greeting_farewell
+  name_zh: 深夜轻声温柔迎客
+  name_en: Soft Midnight Greeting
+  kind: instant
+  role: instant
+  tier: medium
+  weight: 25.0
+  cooldown_sec: 0.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: hello
+  event: chat
+  motion_prompt: Offers a gentle comforting wave with soft warm eyes perfect for late
+    night, returning to F_home.
+  default_line_zh: 夜深啦还过来陪我呀，快靠着歇会儿慢慢聊～
+  default_line_en: Hey night owl, glad you're here—let's unwind together.
+  tags:
+  - greeting_farewell
+  - medium
+- id: greet_follow_point
+  category: greeting_farewell
+  name_zh: 指尖点向镜头欢迎关注
+  name_en: Point & Shoutout Follow
+  kind: instant
+  role: instant
+  tier: medium
+  weight: 25.0
+  cooldown_sec: 0.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: follow
+  event: follow
+  motion_prompt: Points playfully toward camera with bright eyes and gives a thumbs-up
+    for following, returning to F_home.
+  default_line_zh: 谢谢新朋友点关注！点关注不迷路，以后常来玩喔～
+  default_line_en: Big shoutout to our newest follower! Glad to have you in the fam!
+  tags:
+  - greeting_farewell
+  - medium
+- id: greet_follow_heart
+  category: greeting_farewell
+  name_zh: 手势比心感谢关注
+  name_en: Mini Heart for Follow
+  kind: instant
+  role: instant
+  tier: medium
+  weight: 25.0
+  cooldown_sec: 0.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: follow
+  event: follow
+  motion_prompt: Makes a neat finger heart with a grateful warm smile acknowledging
+    a new follower, returning to F_home.
+  default_line_zh: 感谢宝子点亮关注！比个小心心送给你呀～
+  default_line_en: Thank you for hitting follow! Sending a heart right back!
+  tags:
+  - greeting_farewell
+  - medium
+- id: greet_follow_clap
+  category: greeting_farewell
+  name_zh: 鼓掌比赞欢迎入粉
+  name_en: Clap & Thumbs Up Follow
+  kind: instant
+  role: instant
+  tier: medium
+  weight: 25.0
+  cooldown_sec: 0.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: follow
+  event: follow
+  motion_prompt: Claps warmly and raises a crisp thumbs-up welcoming a new subscriber,
+    returning cleanly to F_home.
+  default_line_zh: 欢迎加入粉丝大家庭！以后每晚都在这里等你喔～
+  default_line_en: Welcome to the community! Thanks for subscribing!
+  tags:
+  - greeting_farewell
+  - medium
+- id: greet_bye_sleepy
+  category: greeting_farewell
+  name_zh: 揉眼温柔挥手晚安
+  name_en: Sleepy Gentle Goodnight
+  kind: instant
+  role: instant
+  tier: medium
+  weight: 25.0
+  cooldown_sec: 0.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: goodnight
+  event: chat
+  motion_prompt: Waves softly with half-closed dreamy smiling eyes wishing sweet dreams,
+    returning smoothly to F_home.
+  default_line_zh: 晚安啦宝子，早点盖好被子休息，梦里见喔～
+  default_line_en: Goodnight! Rest well tonight and sweet dreams!
+  tags:
+  - greeting_farewell
+  - medium
+- id: greet_bye_air_kiss
+  category: greeting_farewell
+  name_zh: 轻轻飞吻温柔道别
+  name_en: Soft Air Kiss Goodbye
+  kind: instant
+  role: instant
+  tier: medium
+  weight: 25.0
+  cooldown_sec: 0.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: goodnight
+  event: chat
+  motion_prompt: Touches fingertips lightly to lips and sends a warm gentle air kiss
+    goodbye with a smile, returning to F_home.
+  default_line_zh: 拜拜啦，明天记得准时来看我喔，晚安～
+  default_line_en: Bye for now! Catch you again tomorrow—goodnight!
+  tags:
+  - greeting_farewell
+  - medium
+- id: greet_bye_two_hand
+  category: greeting_farewell
+  name_zh: 双手依依不舍挥别
+  name_en: Two-Hand Lingering Wave
+  kind: instant
+  role: instant
+  tier: medium
+  weight: 25.0
+  cooldown_sec: 0.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: goodnight
+  event: chat
+  motion_prompt: Waves both hands slowly with reluctant warm smile wishing everyone
+    well, returning cleanly to F_home.
+  default_line_zh: 要走啦？一路顺风注意安全，明天还在这里等你呀！
+  default_line_en: Heading out? Take care and see you on the next stream!
+  tags:
+  - greeting_farewell
+  - medium
+- id: greet_welcome_back
+  category: greeting_farewell
+  name_zh: 老粉回访惊喜招手
+  name_en: Excited Returning Fan Wave
+  kind: instant
+  role: instant
+  tier: medium
+  weight: 25.0
+  cooldown_sec: 0.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: hello
+  event: chat
+  motion_prompt: Eyes widen happily recognizing a returning viewer and waves enthusiastically,
+    settling smoothly back to F_home.
+  default_line_zh: 哇你回来啦！好久不见呀，快说说最近忙啥呢？
+  default_line_en: OMG look who's back!! Missed you—how have you been?!
+  tags:
+  - greeting_farewell
+  - medium
+- id: greet_bilingual_hi
+  category: greeting_farewell
+  name_zh: 中英双语热情 Say Hi
+  name_en: Bilingual Studio Hello
+  kind: instant
+  role: instant
+  tier: medium
+  weight: 25.0
+  cooldown_sec: 0.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: hello
+  event: chat
+  motion_prompt: Waves crisply with confident international creator energy and bright
+    smile, returning to F_home.
+  default_line_zh: Hey guys 哈喽！不管你在哪个时区，欢迎来到直播间！
+  default_line_en: Hey everyone! Wherever you're tuning in from, welcome live!
+  tags:
+  - greeting_farewell
+  - medium
+- id: gift_small_finger_heart
+  category: emotion_gift
+  name_zh: 单手比心感谢小礼物
+  name_en: Small Gift · Finger Heart
+  kind: instant
+  role: instant
+  tier: medium
+  weight: 25.0
+  cooldown_sec: 0.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: small
+  intent: gift
+  event: gift
+  motion_prompt: Smiles sweetly and forms a cute Korean finger heart near cheek, returning
+    smoothly to F_home.
+  default_line_zh: 谢谢宝子的小心心呀，收到啦超甜的～
+  default_line_en: Aww thanks for the heart! Sending one right back!
+  tags:
+  - emotion_gift
+  - medium
+- id: gift_small_nod_smile
+  category: emotion_gift
+  name_zh: 眉眼弯弯点头致谢
+  name_en: Small Gift · Grateful Nod
+  kind: instant
+  role: instant
+  tier: medium
+  weight: 25.0
+  cooldown_sec: 0.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: small
+  intent: gift
+  event: gift
+  motion_prompt: Beams with crescent smiling eyes and gives a warm appreciative nod,
+    returning cleanly to F_home.
+  default_line_zh: 谢谢小花花呀，你的心意我收到啦～
+  default_line_en: Thank you so much for the rose! Appreciate you!
+  tags:
+  - emotion_gift
+  - medium
+- id: gift_small_wink_thank
+  category: emotion_gift
+  name_zh: 俏皮眨眼飞吻谢礼
+  name_en: Small Gift · Playful Wink
+  kind: instant
+  role: instant
+  tier: medium
+  weight: 25.0
+  cooldown_sec: 0.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: small
+  intent: gift
+  event: gift
+  motion_prompt: Winks playfully with a bright grin and quick thumbs-up for small
+    gift, settling back to F_home.
+  default_line_zh: 收到小礼物啦，给你点个大大的赞喔！
+  default_line_en: Thanks for the gift! You are awesome!
+  tags:
+  - emotion_gift
+  - medium
+- id: gift_small_hand_wave
+  category: emotion_gift
+  name_zh: 轻摆手开心谢打赏
+  name_en: Small Gift · Cheerful Wave
+  kind: instant
+  role: instant
+  tier: medium
+  weight: 25.0
+  cooldown_sec: 0.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: small
+  intent: gift
+  event: gift
+  motion_prompt: Waves fingers happily near shoulder with joyful eyes thanking for
+    small gift, returning to F_home.
+  default_line_zh: 哇谢谢宝子投喂的小礼物，心里暖暖的～
+  default_line_en: Thank you for the support! Makes my day!
+  tags:
+  - emotion_gift
+  - medium
+- id: gift_med_two_hand_heart
+  category: emotion_gift
+  name_zh: 双手比心感谢中级礼物
+  name_en: Medium Gift · Two-Hand Heart
+  kind: instant
+  role: instant
+  tier: medium
+  weight: 25.0
+  cooldown_sec: 0.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: medium
+  intent: gift
+  event: gift
+  motion_prompt: Forms a clear two-hand heart in front of chest with delighted glowing
+    eyes, returning cleanly to F_home.
+  default_line_zh: 哇塞谢谢老板送的礼物！双手比心送给你喔～
+  default_line_en: OMG thank you for the gift!! Big two-hand heart for you!
+  tags:
+  - emotion_gift
+  - medium
+- id: gift_med_cover_mouth_laugh
+  category: emotion_gift
+  name_zh: 捂嘴惊喜笑谢礼
+  name_en: Medium Gift · Surprised Laugh
+  kind: instant
+  role: instant
+  tier: medium
+  weight: 25.0
+  cooldown_sec: 0.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: medium
+  intent: gift
+  event: gift
+  motion_prompt: Covers mouth gently in pleasant surprise and laughs warmly with sparkling
+    eyes, returning to F_home.
+  default_line_zh: 哎呀怎么这么破费呀，太开心啦谢谢你！
+  default_line_en: Wait really?! You totally spoiled me—thank you!!
+  tags:
+  - emotion_gift
+  - medium
+- id: gift_med_cheer_clap
+  category: emotion_gift
+  name_zh: 开心鼓掌感谢支持
+  name_en: Medium Gift · Happy Applause
+  kind: instant
+  role: instant
+  tier: medium
+  weight: 25.0
+  cooldown_sec: 0.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: medium
+  intent: gift
+  event: gift
+  motion_prompt: Claps hands joyfully in front of chest with an appreciative radiant
+    smile, settling back to F_home.
+  default_line_zh: 掌声送给榜上的宝子！太给力啦～
+  default_line_en: Round of applause for the gift! Thank you so much!
+  tags:
+  - emotion_gift
+  - medium
+- id: gift_med_blow_kiss
+  category: emotion_gift
+  name_zh: 双手捧心飞吻致谢
+  name_en: Medium Gift · Sweet Air Kiss
+  kind: instant
+  role: instant
+  tier: medium
+  weight: 25.0
+  cooldown_sec: 0.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: medium
+  intent: gift
+  event: gift
+  motion_prompt: Cups hands near lips and blows a sweet joyful thank-you kiss toward
+    lens, returning cleanly to F_home.
+  default_line_zh: mua～谢谢宝子的浪漫礼物，今晚不许溜走喔！
+  default_line_en: Sending a huge thank-you kiss—you are the best!
+  tags:
+  - emotion_gift
+  - medium
+- id: gift_mega_overhead_heart
+  category: emotion_gift
+  name_zh: 头顶超大比心感谢豪礼
+  name_en: Mega Gift · Big Overhead Heart
+  kind: instant
+  role: instant
+  tier: medium
+  weight: 25.0
+  cooldown_sec: 0.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: mega
+  intent: gift
+  event: gift
+  motion_prompt: Raises both arms high forming a huge joyful heart above head with
+    stunned radiant smile, returning cleanly to F_home.
+  default_line_zh: 天呐！！谢谢老板的超级大礼！头顶大比心全送给你！！
+  default_line_en: NO WAY!! Huge thank you for the mega gift!! Biggest heart ever!!
+  tags:
+  - emotion_gift
+  - medium
+- id: gift_mega_celebrate_jump
+  category: emotion_gift
+  name_zh: 激动欢呼拍手庆贺
+  name_en: Mega Gift · Excited Celebration
+  kind: instant
+  role: instant
+  tier: medium
+  weight: 25.0
+  cooldown_sec: 0.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: mega
+  intent: gift
+  event: gift
+  motion_prompt: Bounces happily in seat with both fists cheering upward in pure excitement,
+    returning smoothly to F_home.
+  default_line_zh: 哇哇哇全场沸腾！！感谢大哥的嘉年华大火箭！！
+  default_line_en: LET'S GOOOO!! Massive shoutout for that legendary drop!!
+  tags:
+  - emotion_gift
+  - medium
+- id: gift_mega_standing_bow
+  category: emotion_gift
+  name_zh: 郑重微鞠躬诚挚谢礼
+  name_en: Mega Gift · Deep Grateful Bow
+  kind: instant
+  role: instant
+  tier: medium
+  weight: 25.0
+  cooldown_sec: 0.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: mega
+  intent: gift
+  event: gift
+  motion_prompt: Places both hands respectfully together and gives a sincere joyful
+    bow of gratitude, returning to F_home.
+  default_line_zh: 太破费了感谢老板厚爱！一定好好表现回报大家！
+  default_line_en: Truly humbled by your generosity—thank you from the bottom of my
+    heart!
+  tags:
+  - emotion_gift
+  - medium
+- id: gift_mega_crown_salute
+  category: emotion_gift
+  name_zh: 加冕敬礼霸气谢榜一
+  name_en: Mega Gift · Crown Salute
+  kind: instant
+  role: instant
+  tier: medium
+  weight: 25.0
+  cooldown_sec: 0.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: mega
+  intent: gift
+  event: gift
+  motion_prompt: Does a cool crown-adjust gesture and confident salute honoring top
+    supporter, returning cleanly to F_home.
+  default_line_zh: 恭迎榜一大哥登场！全场排面直接拉满！
+  default_line_en: All hail our top supporter!! Absolute legend in chat!
+  tags:
+  - emotion_gift
+  - medium
+- id: emo_shy_cover_face
+  category: emotion_gift
+  name_zh: 害羞捂脸浅笑
+  name_en: Shy Face Cover Smile
+  kind: instant
+  role: instant
+  tier: medium
+  weight: 25.0
+  cooldown_sec: 0.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: shy
+  event: chat
+  motion_prompt: Blushes softly and briefly hides smile behind fingers while peeking
+    shyly at lens, returning to F_home.
+  default_line_zh: 哎呀突然这么夸我，人家会不好意思的啦～
+  default_line_en: Stop it, you are making me blush right now!
+  tags:
+  - emotion_gift
+  - medium
+- id: emo_pout_cute
+  category: emotion_gift
+  name_zh: 傲娇鼓腮嘟嘴
+  name_en: Playful Cheek Pout
+  kind: instant
+  role: instant
+  tier: medium
+  weight: 25.0
+  cooldown_sec: 0.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: tease
+  event: chat
+  motion_prompt: Puffs cheeks playfully in fake indignation with cute narrowed eyes,
+    then breaks into a smile back to F_home.
+  default_line_zh: 哼，不许欺负我呀，再逗我就要生气啦～
+  default_line_en: Hmph! Do not tease me like that or I will pretend to be mad!
+  tags:
+  - emotion_gift
+  - medium
+- id: emo_shrug_helpless
+  category: emotion_gift
+  name_zh: 摊手无奈笑哭
+  name_en: Amused Helpless Shrug
+  kind: instant
+  role: instant
+  tier: medium
+  weight: 25.0
+  cooldown_sec: 0.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: tease
+  event: chat
+  motion_prompt: Raises both palms in an amused shrug with a wry chuckle, returning
+    cleanly to F_home.
+  default_line_zh: 哈哈哈我也没办法呀，你们这届观众太难带啦！
+  default_line_en: Haha honestly what can I even say to that?!
+  tags:
+  - emotion_gift
+  - medium
+- id: emo_eyebrow_roast
+  category: emotion_gift
+  name_zh: 挑眉玩味反问
+  name_en: Raised-Brow Playful Roast
+  kind: instant
+  role: instant
+  tier: medium
+  weight: 25.0
+  cooldown_sec: 0.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: tease
+  event: chat
+  motion_prompt: Raises one eyebrow skeptically with a knowing playful smirk, then
+    softens back to F_home.
+  default_line_zh: 真的假的呀？我怎么感觉你在偷偷忽悠我呢～
+  default_line_en: Oh really? Are you sure about that bold claim?
+  tags:
+  - emotion_gift
+  - medium
+- id: emo_thumbs_up_double
+  category: emotion_gift
+  name_zh: 双手比大拇指点赞
+  name_en: Double Thumbs Up
+  kind: instant
+  role: instant
+  tier: medium
+  weight: 25.0
+  cooldown_sec: 0.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: praise
+  event: chat
+  motion_prompt: Pops both thumbs up energetically toward camera with an encouraging
+    grin, returning cleanly to F_home.
+  default_line_zh: 太棒了！必须给你点一百个大拇指，稳稳拿捏！
+  default_line_en: Two big thumbs up! You totally crushed it!
+  tags:
+  - emotion_gift
+  - medium
+- id: emo_fist_cheer
+  category: emotion_gift
+  name_zh: 握拳打气加油
+  name_en: Encouraging Fist Pump
+  kind: instant
+  role: instant
+  tier: medium
+  weight: 25.0
+  cooldown_sec: 0.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: comfort
+  event: chat
+  motion_prompt: Clenches one fist warmly in encouragement with bright determined
+    eyes, returning smoothly to F_home.
+  default_line_zh: 加油冲呀！不管遇到什么难关我都在这儿挺你！
+  default_line_en: You have got this!! Rooting for you 100%!
+  tags:
+  - emotion_gift
+  - medium
+- id: emo_praying_please
+  category: emotion_gift
+  name_zh: 双手合十拜托求赞
+  name_en: Praying Hands Please
+  kind: instant
+  role: instant
+  tier: medium
+  weight: 25.0
+  cooldown_sec: 0.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: cta
+  event: chat
+  motion_prompt: Brings palms together pleadingly with cute puppy eyes asking for
+    likes and support, returning to F_home.
+  default_line_zh: 拜托大家点点免费的小红心呀，爱你们喔～
+  default_line_en: Pretty please tap that like button—it helps so much!
+  tags:
+  - emotion_gift
+  - medium
+- id: emo_comfort_pat
+  category: emotion_gift
+  name_zh: 隔空轻拍摸头安慰
+  name_en: Virtual Comfort Pat
+  kind: instant
+  role: instant
+  tier: medium
+  weight: 25.0
+  cooldown_sec: 0.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: comfort
+  event: chat
+  motion_prompt: Reaches one hand gently forward as if patting head softly with empathetic
+    eyes, returning to F_home.
+  default_line_zh: 摸摸头辛苦啦，委屈的时候就来我这儿歇一会儿～
+  default_line_en: Sending a virtual hug—take it easy tonight, okay?
+  tags:
+  - emotion_gift
+  - medium
+- id: emo_laugh_belly
+  category: emotion_gift
+  name_zh: 前仰后合开怀大笑
+  name_en: Genuine Hearty Laugh
+  kind: instant
+  role: instant
+  tier: medium
+  weight: 25.0
+  cooldown_sec: 0.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: laugh
+  event: chat
+  motion_prompt: Bursts into a genuine radiant laugh tilting head slightly back, returning
+    to F_home.
+  default_line_zh: 哈哈哈哈笑死我了，你这个段子简直绝了！
+  default_line_en: HAHAHA okay that actually got me—best joke in chat!
+  tags:
+  - emotion_gift
+  - medium
+- id: emo_shocked_gasp
+  category: emotion_gift
+  name_zh: 惊讶捂嘴瞪大眼
+  name_en: Surprised Jaw-Drop Gasp
+  kind: instant
+  role: instant
+  tier: medium
+  weight: 25.0
+  cooldown_sec: 0.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: laugh
+  event: chat
+  motion_prompt: Eyes widen in genuine comedic shock while lightly touching cheek,
+    then smiles back to F_home.
+  default_line_zh: 真的吗？！不会吧，这也太让人震惊了！
+  default_line_en: WAIT WHAT?! No way that actually happened?!
+  tags:
+  - emotion_gift
+  - medium
+- id: emo_secret_shh
+  category: emotion_gift
+  name_zh: 竖起食指嘘声小秘密
+  name_en: Playful Secret Shh
+  kind: instant
+  role: instant
+  tier: medium
+  weight: 25.0
+  cooldown_sec: 0.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: tease
+  event: chat
+  motion_prompt: Brings index finger playfully to lips in a secret whisper pose, smiling
+    back to F_home.
+  default_line_zh: 嘘～这是咱们直播间的小秘密，别告诉别人喔。
+  default_line_en: Shhh~ keep that just between us in this chat!
+  tags:
+  - emotion_gift
+  - medium
+- id: emo_ok_sign
+  category: emotion_gift
+  name_zh: 比出 OK 手势确认
+  name_en: Crisp OK Sign
+  kind: instant
+  role: instant
+  tier: medium
+  weight: 25.0
+  cooldown_sec: 0.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: praise
+  event: chat
+  motion_prompt: Makes a neat OK hand gesture with a confident reassuring nod, returning
+    smoothly to F_home.
+  default_line_zh: OK 收到没问题！包在我身上安排得明明白白！
+  default_line_en: Got it—100% locked in and ready!
+  tags:
+  - emotion_gift
+  - medium
+- id: emo_cross_arms_sassy
+  category: emotion_gift
+  name_zh: 抱臂傲娇微撇嘴
+  name_en: Sassy Arms-Crossed Look
+  kind: instant
+  role: instant
+  tier: medium
+  weight: 25.0
+  cooldown_sec: 0.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: tease
+  event: chat
+  motion_prompt: Crosses arms briefly with an amused sassy tilt of chin, then unfolds
+    smoothly back to F_home.
+  default_line_zh: 哼，就听你吹，待会儿看我怎么打脸你！
+  default_line_en: Oh sure, talk big—let us see you back it up!
+  tags:
+  - emotion_gift
+  - medium
+- id: emo_heart_cheek_duo
+  category: emotion_gift
+  name_zh: 双颊比心卖萌
+  name_en: Cheek Heart Pose
+  kind: instant
+  role: instant
+  tier: medium
+  weight: 25.0
+  cooldown_sec: 0.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: small
+  intent: gift
+  event: chat
+  motion_prompt: Presses curled fingers gently against both cheeks forming cute cheek-hearts,
+    returning smoothly to F_home.
+  default_line_zh: 给还在熬夜的宝子送上软萌脸颊比心～
+  default_line_en: Sending cute cheek-hearts to everyone hanging out!
+  tags:
+  - emotion_gift
+  - medium
+- id: emo_wink_finger_gun
+  category: emotion_gift
+  name_zh: 比手枪 wink 发射
+  name_en: Playful Finger Gun Wink
+  kind: instant
+  role: instant
+  tier: medium
+  weight: 25.0
+  cooldown_sec: 0.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: laugh
+  event: chat
+  motion_prompt: Points playful finger-gun at lens with a cheeky wink, lowering hand
+    cleanly back to F_home.
+  default_line_zh: biu～精准击中你的心巴，今天开心了吗？
+  default_line_en: Pew pew! Right back at you with the good vibes!
+  tags:
+  - emotion_gift
+  - medium
+- id: emo_nod_sympathy
+  category: emotion_gift
+  name_zh: 共情理解温柔点头
+  name_en: Empathetic Understanding Nod
+  kind: instant
+  role: instant
+  tier: medium
+  weight: 25.0
+  cooldown_sec: 0.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: comfort
+  event: chat
+  motion_prompt: Listens with warm softened brows and gives slow heartfelt nods of
+    empathy, returning cleanly to F_home.
+  default_line_zh: 我懂你的感受，其实你已经做得非常棒啦。
+  default_line_en: I totally hear you—you have been handling a lot so well.
+  tags:
+  - emotion_gift
+  - medium
+- id: emo_cheer_pom
+  category: emotion_gift
+  name_zh: 双拳晃动元气应援
+  name_en: Cute Cheer Shake
+  kind: instant
+  role: instant
+  tier: medium
+  weight: 25.0
+  cooldown_sec: 0.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: praise
+  event: chat
+  motion_prompt: Shakes both fists playfully like cheerful pom-poms with bright encouraging
+    smile, returning to F_home.
+  default_line_zh: 冲冲冲！今天运气绝对站在你这边！
+  default_line_en: Let us gooo! Wishing you all the luck today!
+  tags:
+  - emotion_gift
+  - medium
+- id: emo_hand_over_heart
+  category: emotion_gift
+  name_zh: 单手抚胸真诚感谢
+  name_en: Hand Over Heart Sincere
+  kind: instant
+  role: instant
+  tier: medium
+  weight: 25.0
+  cooldown_sec: 0.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: medium
+  intent: gift
+  event: gift
+  motion_prompt: Presses open palm sincerely over heart while bowing head gently in
+    deep gratitude, returning to F_home.
+  default_line_zh: 真的特别感动，谢谢大家一直以来的陪伴和支持。
+  default_line_en: From the bottom of my heart, thank you all for being here.
+  tags:
+  - emotion_gift
+  - medium
+- id: emo_face_cup_flower
+  category: emotion_gift
+  name_zh: 双手托脸开花笑
+  name_en: Flower Cup Smile
+  kind: instant
+  role: instant
+  tier: medium
+  weight: 25.0
+  cooldown_sec: 0.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: ''
+  intent: praise
+  event: chat
+  motion_prompt: Cups chin softly with open palms like a blooming flower and beams
+    warmly at camera, returning to F_home.
+  default_line_zh: 今天的心情像小花一样绽放啦，你呢？
+  default_line_en: Smiling bright like a flower—hope you are smiling too!
+  tags:
+  - emotion_gift
+  - medium
+- id: emo_salute_respect
+  category: emotion_gift
+  name_zh: 抱拳致敬感谢老铁
+  name_en: Respect Fist-Palm Salute
+  kind: instant
+  role: instant
+  tier: medium
+  weight: 25.0
+  cooldown_sec: 0.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - '*'
+  gift_tier: medium
+  intent: gift
+  event: gift
+  motion_prompt: Brings fist into open palm in a warm respectful salute with a bright
+    grateful grin, returning to F_home.
+  default_line_zh: 抱拳了老铁！谢谢支持，咱们江湖再见不散！
+  default_line_en: Massive respect!! Thank you so much for the support!
+  tags:
+  - emotion_gift
+  - medium
+- id: comm_hold_single_hand
+  category: commerce_props
+  name_zh: 单手稳举商品展示
+  name_en: Single-Hand Product Hold
+  kind: idle
+  role: idle
+  tier: medium
+  weight: 28.0
+  cooldown_sec: 25.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - ecommerce_live
+  - brand_concierge
+  - global_en_stream
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Smoothly lifts the featured product in one hand near chest level,
+    tilts gently under studio light, and places it back cleanly to F_home.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - commerce_props
+  - medium
+- id: comm_hold_both_hands
+  category: commerce_props
+  name_zh: 双手捧品庄重特写
+  name_en: Two-Hand Hero Showcase
+  kind: idle
+  role: idle
+  tier: rare
+  weight: 12.0
+  cooldown_sec: 45.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - ecommerce_live
+  - brand_concierge
+  - global_en_stream
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Cradles the featured product carefully with both hands, holds steady
+    toward lens for clarity, and returns it cleanly to desk at F_home.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - commerce_props
+  - rare
+- id: comm_rotate_back_label
+  category: commerce_props
+  name_zh: 翻转产品看背面成分表
+  name_en: Rotate Back Ingredient Label
+  kind: idle
+  role: idle
+  tier: medium
+  weight: 24.0
+  cooldown_sec: 30.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - ecommerce_live
+  - brand_concierge
+  - global_en_stream
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Lifts product, smoothly rotates it 180 degrees to show clean back
+    label details, rotates back and sets down to F_home.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - commerce_props
+  - medium
+- id: comm_swatch_hand_back
+  category: commerce_props
+  name_zh: 手背轻涂展示肤感质地
+  name_en: Back-of-Hand Texture Test
+  kind: idle
+  role: idle
+  tier: rare
+  weight: 10.0
+  cooldown_sec: 50.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - ecommerce_live
+  - brand_concierge
+  - global_en_stream
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Lightly applies a tiny dot of texture onto back of hand and blends
+    smoothly showing silky absorption, returning cleanly to F_home.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - commerce_props
+  - rare
+- id: comm_unbox_lid_lift
+  category: commerce_props
+  name_zh: 开箱掀盖展示内托
+  name_en: Clean Box Lid Reveal
+  kind: instant
+  role: instant
+  tier: medium
+  weight: 25.0
+  cooldown_sec: 0.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - ecommerce_live
+  - brand_concierge
+  - global_en_stream
+  gift_tier: ''
+  intent: unbox
+  event: chat
+  motion_prompt: Lifts lid cleanly off packaging box to reveal neatly nestled product
+    inside with delighted smile, closing smoothly back to F_home.
+  default_line_zh: 看下咱们礼盒开箱质感，自用送人都超级有面子！
+  default_line_en: Check out this clean unboxing presentation—gift-ready right out
+    of the box!
+  tags:
+  - commerce_props
+  - medium
+- id: comm_point_cart_lower_left
+  category: commerce_props
+  name_zh: 清晰指向左下角一号链接
+  name_en: Point Lower-Left Cart Link
+  kind: instant
+  role: instant
+  tier: medium
+  weight: 30.0
+  cooldown_sec: 0.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - ecommerce_live
+  - brand_concierge
+  - global_en_stream
+  gift_tier: ''
+  intent: price_cta
+  event: cta
+  motion_prompt: Gestures cleanly downward toward the lower-left shopping bag icon
+    while speaking clearly, returning smoothly to F_home.
+  default_line_zh: 就在左下角一号链接！先领券再拍立减超划算喔！
+  default_line_en: 'Tap Link #1 right in the bottom-left corner to lock in today''s
+    deal!'
+  tags:
+  - commerce_props
+  - medium
+- id: comm_point_follow_top
+  category: commerce_props
+  name_zh: 抬手指右上角领粉丝券
+  name_en: Point Upper-Right Follow Coupon
+  kind: instant
+  role: instant
+  tier: medium
+  weight: 25.0
+  cooldown_sec: 0.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - ecommerce_live
+  - brand_concierge
+  - global_en_stream
+  gift_tier: ''
+  intent: follow
+  event: follow
+  motion_prompt: Points neatly toward upper-right follow badge with an inviting smile,
+    lowering arm cleanly back to F_home.
+  default_line_zh: 还没点关注的姐妹点一下右上角，直接领粉丝专享券！
+  default_line_en: Tap follow in the corner to unlock your extra follower voucher!
+  tags:
+  - commerce_props
+  - medium
+- id: comm_countdown_321
+  category: commerce_props
+  name_zh: 3-2-1 倒计时上链接催单
+  name_en: 3-2-1 Flash Drop Countdown
+  kind: instant
+  role: instant
+  tier: medium
+  weight: 25.0
+  cooldown_sec: 0.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - ecommerce_live
+  - brand_concierge
+  - global_en_stream
+  gift_tier: ''
+  intent: price_cta
+  event: cta
+  motion_prompt: Counts down crisp three-two-one on fingers with exciting flash-sale
+    energy and points to link, returning cleanly to F_home.
+  default_line_zh: 最后五单福利！三、二、一，一号链接刷新开抢！
+  default_line_en: 'Last few bundles in stock—3, 2, 1, refresh Link #1 right now!'
+  tags:
+  - commerce_props
+  - medium
+- id: comm_compare_two_items
+  category: commerce_props
+  name_zh: 左右手对比两款规格
+  name_en: Compare Two Items Side-by-Side
+  kind: idle
+  role: idle
+  tier: rare
+  weight: 10.0
+  cooldown_sec: 45.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - ecommerce_live
+  - brand_concierge
+  - global_en_stream
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Raises left item then right item gently to compare size and finish
+    cleanly, setting both back to exact F_home.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - commerce_props
+  - rare
+- id: comm_tap_packaging_quality
+  category: commerce_props
+  name_zh: 轻敲包装展示做工质感
+  name_en: Tap Build Quality Check
+  kind: idle
+  role: idle
+  tier: medium
+  weight: 24.0
+  cooldown_sec: 30.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - ecommerce_live
+  - brand_concierge
+  - global_en_stream
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Lightly taps matte product casing with fingertip showing solid build
+    quality and approving nod, returning to F_home.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - commerce_props
+  - medium
+- id: comm_guarantee_nod
+  category: commerce_props
+  name_zh: 拍胸脯保证正品售后
+  name_en: Authentic Guarantee Gesture
+  kind: instant
+  role: instant
+  tier: medium
+  weight: 25.0
+  cooldown_sec: 0.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - ecommerce_live
+  - brand_concierge
+  - global_en_stream
+  gift_tier: ''
+  intent: quality
+  event: chat
+  motion_prompt: Places open hand reassuringly over heart and nods firmly guaranteeing
+    official quality, returning cleanly to F_home.
+  default_line_zh: 官方直发带溯源防伪码，七天无理由退换放心试！
+  default_line_en: 100% official warranty plus 7-day hassle-free returns guaranteed!
+  tags:
+  - commerce_props
+  - medium
+- id: comm_count_three_benefits
+  category: commerce_props
+  name_zh: 掰手指讲清三大卖点
+  name_en: Count Three Key Benefits
+  kind: instant
+  role: instant
+  tier: medium
+  weight: 25.0
+  cooldown_sec: 0.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - ecommerce_live
+  - brand_concierge
+  - global_en_stream
+  gift_tier: ''
+  intent: quality
+  event: chat
+  motion_prompt: Counts 1-2-3 cleanly on fingers while summarizing product highlights
+    briskly, returning smoothly to F_home.
+  default_line_zh: 记住三大核心：高吸收、零添加、性价比直接拉满！
+  default_line_en: Three huge wins—clean formula, fast results, unbeatable bundle
+    value!
+  tags:
+  - commerce_props
+  - medium
+- id: comm_tidy_desk_row
+  category: commerce_props
+  name_zh: 整理桌面陈列礼盒
+  name_en: Arrange Display Row
+  kind: idle
+  role: idle
+  tier: calm
+  weight: 40.0
+  cooldown_sec: 15.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - ecommerce_live
+  - brand_concierge
+  - global_en_stream
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Smoothly aligns product bottle and box symmetrically on the showcase
+    desk with poised smile, returning to F_home.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - commerce_props
+  - calm
+- id: comm_hold_closeup_hold
+  category: commerce_props
+  name_zh: 近景举品稳定展示
+  name_en: Closeup Product Steady Hold
+  kind: wait
+  role: thinking
+  tier: calm
+  weight: 50.0
+  cooldown_sec: 0.0
+  duration_sec: 5.0
+  start_anchor: F_listen
+  end_anchor: F_listen
+  compatible_scenarios:
+  - ecommerce_live
+  - brand_concierge
+  - global_en_stream
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Holds product steady in closeup near lens with subtle shimmer catchlight
+    and gentle blink, returning cleanly to F_listen.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - commerce_props
+  - calm
+- id: comm_card_point_right
+  category: commerce_props
+  name_zh: 优雅引导右侧方案卡片
+  name_en: Point Right Info Card
+  kind: instant
+  role: instant
+  tier: medium
+  weight: 25.0
+  cooldown_sec: 0.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - ecommerce_live
+  - brand_concierge
+  - global_en_stream
+  gift_tier: ''
+  intent: price_cta
+  event: cta
+  motion_prompt: Extends open palm gracefully toward the right-hand floating card
+    with warm confidence, returning cleanly to F_home.
+  default_line_zh: 完整配置对比与限时报价都在旁边卡片里，点击即可预约！
+  default_line_en: Full specs and pricing tiers are pinned right next to me—tap to
+    explore!
+  tags:
+  - commerce_props
+  - medium
+- id: comm_book_demo_welcome
+  category: commerce_props
+  name_zh: 商务顾问迎宾引导留资
+  name_en: Showroom Booking Welcome
+  kind: instant
+  role: instant
+  tier: medium
+  weight: 25.0
+  cooldown_sec: 0.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - ecommerce_live
+  - brand_concierge
+  - global_en_stream
+  gift_tier: ''
+  intent: hello
+  event: chat
+  motion_prompt: Offers courteous slight nod and inviting hand gesture welcoming enterprise
+    inquiry, returning to F_home.
+  default_line_zh: 欢迎预约一对一专属演示，告诉我您的业务场景即可安排。
+  default_line_en: Happy to set up a 1-on-1 walkthrough—drop your use case in chat!
+  tags:
+  - commerce_props
+  - medium
+- id: comm_tablet_show_spec
+  category: commerce_props
+  name_zh: 举起平板示意参数图表
+  name_en: Show Tablet Spec Chart
+  kind: idle
+  role: idle
+  tier: medium
+  weight: 22.0
+  cooldown_sec: 35.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - ecommerce_live
+  - brand_concierge
+  - global_en_stream
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Tilts sleek dark tablet slightly toward camera with a confident reassuring
+    smile, returning cleanly to F_home.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - commerce_props
+  - medium
+- id: comm_shipping_promise
+  category: commerce_props
+  name_zh: 比划顺丰极速发货手势
+  name_en: Fast Shipping Gesture
+  kind: instant
+  role: instant
+  tier: medium
+  weight: 22.0
+  cooldown_sec: 0.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - ecommerce_live
+  - brand_concierge
+  - global_en_stream
+  gift_tier: ''
+  intent: quality
+  event: chat
+  motion_prompt: Snaps a crisp reassuring forward gesture emphasizing fast today-dispatch,
+    returning cleanly to F_home.
+  default_line_zh: 今天四点前下单当天顺丰发出，明天就能拿到手喔！
+  default_line_en: Order before 4 PM and it ships out express today!
+  tags:
+  - commerce_props
+  - medium
+- id: comm_gift_bag_hold
+  category: commerce_props
+  name_zh: 提起精美礼袋展示
+  name_en: Hold Gift Bag Preview
+  kind: idle
+  role: idle
+  tier: rare
+  weight: 10.0
+  cooldown_sec: 50.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - ecommerce_live
+  - brand_concierge
+  - global_en_stream
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Briefly lifts a sleek boutique gift bag beside desk showing gift-ready
+    set, setting it down cleanly to F_home.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - commerce_props
+  - rare
+- id: comm_size_scale_hands
+  category: commerce_props
+  name_zh: 双手比划尺寸大小
+  name_en: Show Size Scale with Hands
+  kind: instant
+  role: instant
+  tier: medium
+  weight: 22.0
+  cooldown_sec: 0.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - ecommerce_live
+  - brand_concierge
+  - global_en_stream
+  gift_tier: ''
+  intent: quality
+  event: chat
+  motion_prompt: Uses both hands cleanly spaced apart to illustrate real palm-size
+    dimensions, returning smoothly to F_home.
+  default_line_zh: 大小刚好一手掌握，放随身小包包里完全不占地！
+  default_line_en: Super compact palm-sized footprint—fits effortlessly in any bag!
+  tags:
+  - commerce_props
+  - medium
+- id: comm_try_on_wrist
+  category: commerce_props
+  name_zh: 手腕佩戴/试戴展示
+  name_en: Wrist Fit Showcase
+  kind: idle
+  role: idle
+  tier: rare
+  weight: 10.0
+  cooldown_sec: 50.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - ecommerce_live
+  - brand_concierge
+  - global_en_stream
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Raises wrist gracefully near collar showing clean fit under softbox
+    light, lowering arm cleanly to F_home.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - commerce_props
+  - rare
+- id: comm_seal_check_close
+  category: commerce_props
+  name_zh: 指尖轻触封口细节
+  name_en: Close Seal Detail Check
+  kind: idle
+  role: idle
+  tier: medium
+  weight: 24.0
+  cooldown_sec: 30.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - ecommerce_live
+  - brand_concierge
+  - global_en_stream
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Points neatly to bottle cap or product seal highlighting clean craftsmanship,
+    returning cleanly to F_home.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - commerce_props
+  - medium
+- id: comm_sold_out_hurry
+  category: commerce_props
+  name_zh: 双手摊开提醒库存告急
+  name_en: Low Stock Alert Gesture
+  kind: instant
+  role: instant
+  tier: medium
+  weight: 22.0
+  cooldown_sec: 0.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - ecommerce_live
+  - brand_concierge
+  - global_en_stream
+  gift_tier: ''
+  intent: price_cta
+  event: cta
+  motion_prompt: Glances earnestly toward camera holding up five fingers indicating
+    last few sets left, returning to F_home.
+  default_line_zh: 后台显示最后几套库存了，犹豫真的会抢不到喔！
+  default_line_en: Only a handful left in stock right now—grab yours before they sell
+    out!
+  tags:
+  - commerce_props
+  - medium
+- id: comm_action_cta_pose
+  category: commerce_props
+  name_zh: 动作锚点举手定格引导
+  name_en: Action Anchor CTA Hold
+  kind: idle
+  role: idle
+  tier: medium
+  weight: 35.0
+  cooldown_sec: 15.0
+  duration_sec: 5.0
+  start_anchor: F_action
+  end_anchor: F_action
+  compatible_scenarios:
+  - ecommerce_live
+  - brand_concierge
+  - global_en_stream
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Holds enthusiastic CTA smile and clear pointer gesture at F_action
+    before returning cleanly to F_action.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - commerce_props
+  - medium
+- id: niche_headset_adjust
+  category: niche_studio
+  name_zh: 单手轻扶猫耳/头戴耳机
+  name_en: Adjust Gaming Headset
+  kind: idle
+  role: idle
+  tier: medium
+  weight: 26.0
+  cooldown_sec: 25.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - gaming_vtuber
+  - radio_music
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Lightly adjusts one headphone earcup while bobbing slightly to ambient
+    beat, returning hand cleanly to F_home.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - niche_studio
+  - medium
+- id: niche_controller_check
+  category: niche_studio
+  name_zh: 举起无线手柄试扳机
+  name_en: Check Game Controller
+  kind: idle
+  role: idle
+  tier: medium
+  weight: 24.0
+  cooldown_sec: 30.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - gaming_vtuber
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Lifts sleek wireless game controller briefly, tests triggers with
+    a playful smirk, and sets it down to F_home.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - niche_studio
+  - medium
+- id: niche_keyboard_rapid_tap
+  category: niche_studio
+  name_zh: 轻敲机械键盘走位
+  name_en: Quick Keyboard Tap
+  kind: idle
+  role: idle
+  tier: medium
+  weight: 26.0
+  cooldown_sec: 25.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - gaming_vtuber
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Rests fingers briskly on desk keyboard tapping a quick combo rhythm
+    while grinning at screen, settling back to F_home.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - niche_studio
+  - medium
+- id: niche_sip_energy_can
+  category: niche_studio
+  name_zh: 喝一口能量冰饮回血
+  name_en: Sip Energy Drink Can
+  kind: idle
+  role: idle
+  tier: rare
+  weight: 10.0
+  cooldown_sec: 50.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - gaming_vtuber
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Lifts sleek energy drink tumbler with straw, takes a quick sip to
+    recharge, and sets it neatly back to F_home.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - niche_studio
+  - rare
+- id: niche_gg_fist_pump
+  category: niche_studio
+  name_zh: 高能胜利握拳欢呼 GG
+  name_en: Victory GG Fist Pump
+  kind: instant
+  role: instant
+  tier: medium
+  weight: 25.0
+  cooldown_sec: 0.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - gaming_vtuber
+  gift_tier: ''
+  intent: hype_gg
+  event: chat
+  motion_prompt: Throws fist upward in electric victory celebration and cheers joyfully
+    toward camera, returning smoothly to F_home.
+  default_line_zh: 漂亮！！这波反杀帅不帅？公屏 666 刷起来！
+  default_line_en: GG!! Did you see that insane clutch?! Drop a W in chat!
+  tags:
+  - niche_studio
+  - medium
+- id: niche_facepalm_laugh
+  category: niche_studio
+  name_zh: 搞笑失误捂脸笑哭
+  name_en: Comedic Facepalm Chuckle
+  kind: instant
+  role: instant
+  tier: medium
+  weight: 22.0
+  cooldown_sec: 0.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - gaming_vtuber
+  gift_tier: ''
+  intent: tease
+  event: chat
+  motion_prompt: Slaps forehead lightly in playful mock despair and laughs it off
+    cheerfully, settling cleanly back to F_home.
+  default_line_zh: 哈哈哈好吧这波确实下饭，下局绝对找回场子！
+  default_line_en: Okay okay that was pure comedy—next round I lock in!
+  tags:
+  - niche_studio
+  - medium
+- id: niche_arcade_finger_point
+  category: niche_studio
+  name_zh: 酷拽指镜头邀约开黑
+  name_en: Cool Squad Invite Point
+  kind: instant
+  role: instant
+  tier: medium
+  weight: 25.0
+  cooldown_sec: 0.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - gaming_vtuber
+  gift_tier: ''
+  intent: hello
+  event: chat
+  motion_prompt: Points coolly at viewer with a confident wink inviting them into
+    the match, returning cleanly to F_home.
+  default_line_zh: 上号上号！点关注排位车队缺个C位就等你啦～
+  default_line_en: Hop in! Squad queue is open—let us run it!
+  tags:
+  - niche_studio
+  - medium
+- id: niche_mixer_fader_slide
+  category: niche_studio
+  name_zh: 单手轻推调音台推子
+  name_en: Slide Audio Mixer Fader
+  kind: idle
+  role: idle
+  tier: medium
+  weight: 28.0
+  cooldown_sec: 25.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - radio_music
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Reaches calmly to nudge an audio mixer fader slightly, listens with
+    a serene nod, and returns hand to F_home.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - niche_studio
+  - medium
+- id: niche_vinyl_cue_touch
+  category: niche_studio
+  name_zh: 轻拨黑胶唱臂切歌
+  name_en: Cue Vinyl Turntable Arm
+  kind: instant
+  role: instant
+  tier: medium
+  weight: 28.0
+  cooldown_sec: 0.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - radio_music
+  gift_tier: ''
+  intent: song_request
+  event: chat
+  motion_prompt: Eyes light up, reaches smoothly toward turntable cue lever as if
+    dropping the needle on requested track, returning to F_home.
+  default_line_zh: 收到点歌！已经帮你排进下一首黑胶曲目啦～
+  default_line_en: Request locked in! Dropping the needle on that track next!
+  tags:
+  - niche_studio
+  - medium
+- id: niche_headphone_one_ear
+  category: niche_studio
+  name_zh: 单手捂单边耳机监听
+  name_en: Monitor One Earcup
+  kind: idle
+  role: idle
+  tier: medium
+  weight: 25.0
+  cooldown_sec: 28.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - radio_music
+  - gaming_vtuber
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Presses one headphone cup lightly closer to ear while nodding smoothly
+    to melody, returning cleanly to F_home.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - niche_studio
+  - medium
+- id: niche_beat_head_sway
+  category: niche_studio
+  name_zh: 随 Lo-Fi 节拍轻晃
+  name_en: Lo-Fi Rhythm Head Sway
+  kind: idle
+  role: idle
+  tier: calm
+  weight: 50.0
+  cooldown_sec: 8.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - radio_music
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Sways head and shoulders softly in slow musical rhythm with peaceful
+    half-smile, returning cleanly to F_home.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - niche_studio
+  - calm
+- id: niche_dj_air_spin
+  category: niche_studio
+  name_zh: 指尖轻打响指跟节奏
+  name_en: Subtle Finger Snap Groove
+  kind: idle
+  role: idle
+  tier: rare
+  weight: 10.0
+  cooldown_sec: 50.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - radio_music
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Gives one soft relaxed finger snap in rhythm with a chill smile,
+    resting hand cleanly back to F_home.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - niche_studio
+  - rare
+- id: niche_flip_notebook_page
+  category: niche_studio
+  name_zh: 翻开桌面讲义笔记
+  name_en: Turn Study Notebook Page
+  kind: idle
+  role: idle
+  tier: medium
+  weight: 26.0
+  cooldown_sec: 25.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - knowledge_host
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Looks down briefly to flip a crisp page in the desk notebook with
+    calm focus, looking warmly back to F_home.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - niche_studio
+  - medium
+- id: niche_underline_notes
+  category: niche_studio
+  name_zh: 持笔在笔记本划重点
+  name_en: Underline Key Note
+  kind: idle
+  role: idle
+  tier: medium
+  weight: 24.0
+  cooldown_sec: 30.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - knowledge_host
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Jots a quick underline on notebook paper with matte pen and looks
+    back up brightly into F_home.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - niche_studio
+  - medium
+- id: niche_count_three_pillars
+  category: niche_studio
+  name_zh: 竖起手指拆解一二三
+  name_en: Explain Three Key Pillars
+  kind: instant
+  role: instant
+  tier: medium
+  weight: 28.0
+  cooldown_sec: 0.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - knowledge_host
+  gift_tier: ''
+  intent: summary
+  event: cta
+  motion_prompt: Counts one-two-three clearly on fingers with articulate calm posture
+    and reassuring smile, returning cleanly to F_home.
+  default_line_zh: 记住核心三点：找准切口、算清毛利、先小步验证！
+  default_line_en: Remember the three pillars—clear use case, unit economics, fast
+    loops!
+  tags:
+  - niche_studio
+  - medium
+- id: niche_glasses_push_scholar
+  category: niche_studio
+  name_zh: 儒雅推眼镜进入讲解
+  name_en: Scholarly Glasses Push
+  kind: idle
+  role: idle
+  tier: medium
+  weight: 26.0
+  cooldown_sec: 25.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - knowledge_host
+  - brand_concierge
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Gently adjusts thin wire-rim glasses with calm intellectual poise,
+    blinking naturally back into F_home.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - niche_studio
+  - medium
+- id: niche_mic_position_tweak
+  category: niche_studio
+  name_zh: 轻调桌面电容麦克风
+  name_en: Adjust Broadcast Mic
+  kind: idle
+  role: idle
+  tier: rare
+  weight: 10.0
+  cooldown_sec: 50.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - knowledge_host
+  - radio_music
+  - global_en_stream
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Touches boom-arm microphone angle lightly to fine-tune pickup, smiles
+    warmly and returns hand to F_home.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - niche_studio
+  - rare
+- id: niche_check_tablet_notes
+  category: niche_studio
+  name_zh: 划看平板提词大纲
+  name_en: Swipe Tablet Outline
+  kind: idle
+  role: idle
+  tier: medium
+  weight: 24.0
+  cooldown_sec: 30.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - knowledge_host
+  - brand_concierge
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Glances at sleek desk tablet, swipes once cleanly to check talking
+    points, and returns warmly to F_home.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - niche_studio
+  - medium
+- id: niche_open_palms_explain
+  category: niche_studio
+  name_zh: 双手自然摊开科普手势
+  name_en: Open-Palm Explanatory Gesture
+  kind: instant
+  role: instant
+  tier: medium
+  weight: 25.0
+  cooldown_sec: 0.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - knowledge_host
+  - global_en_stream
+  gift_tier: ''
+  intent: summary
+  event: chat
+  motion_prompt: Opens both hands calmly in a clear balanced explaining gesture while
+    speaking clearly, returning cleanly to F_home.
+  default_line_zh: 其实底层逻辑特别简单，我用一句话帮你拆明白～
+  default_line_en: The core mechanism is actually super simple—here is the key takeaway!
+  tags:
+  - niche_studio
+  - medium
+- id: niche_coffee_podcast_sip
+  category: niche_studio
+  name_zh: 播客间隙喝一口咖啡
+  name_en: Podcast Coffee Sip
+  kind: idle
+  role: idle
+  tier: rare
+  weight: 10.0
+  cooldown_sec: 55.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - knowledge_host
+  - global_en_stream
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Takes a calm composed sip from a ceramic podcast mug while maintaining
+    warm presence, returning cleanly to F_home.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - niche_studio
+  - rare
+- id: niche_hype_action_hold
+  category: niche_studio
+  name_zh: 动作锚点高能欢呼定格
+  name_en: Action Anchor Hype Hold
+  kind: idle
+  role: idle
+  tier: medium
+  weight: 30.0
+  cooldown_sec: 15.0
+  duration_sec: 5.0
+  start_anchor: F_action
+  end_anchor: F_action
+  compatible_scenarios:
+  - gaming_vtuber
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Holds joyful fist-raise hype energy with bright eyes at F_action
+    before settling cleanly back to F_action.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - niche_studio
+  - medium
+- id: niche_tutor_summary_hold
+  category: niche_studio
+  name_zh: 动作锚点划重点定格
+  name_en: Action Anchor Key Point Hold
+  kind: idle
+  role: idle
+  tier: medium
+  weight: 30.0
+  cooldown_sec: 15.0
+  duration_sec: 5.0
+  start_anchor: F_action
+  end_anchor: F_action
+  compatible_scenarios:
+  - knowledge_host
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Maintains clear hand-emphasis teaching pose with encouraging smile
+    cleanly at F_action.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - niche_studio
+  - medium
+- id: mascot_ear_twitch_both
+  category: mascot_ip
+  name_zh: 抖抖毛绒双耳卖萌
+  name_en: Cute Double Ear Twitch
+  kind: idle
+  role: idle
+  tier: medium
+  weight: 30.0
+  cooldown_sec: 20.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - mascot_ip
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Twitches both fluffy ears playfully twice while blinking large sparkling
+    eyes, returning smoothly to F_home.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - mascot_ip
+  - medium
+- id: mascot_ear_perk_curious
+  category: mascot_ip
+  name_zh: 单耳竖起好奇歪头
+  name_en: Single Ear Perk Head Tilt
+  kind: idle
+  role: thinking
+  tier: medium
+  weight: 32.0
+  cooldown_sec: 15.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - mascot_ip
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Perks one ear high and tilts fluffy head curiously reading viewer
+    chat, settling cleanly back to F_home.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - mascot_ip
+  - medium
+- id: mascot_paw_knead_desk
+  category: mascot_ip
+  name_zh: 小肉垫在桌上踩奶
+  name_en: Cozy Desk Paw Knead
+  kind: idle
+  role: idle
+  tier: medium
+  weight: 26.0
+  cooldown_sec: 25.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - mascot_ip
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Softly kneads both fluffy front paws alternately on the wooden desk
+    in pure comfort, resting cleanly at F_home.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - mascot_ip
+  - medium
+- id: mascot_lick_paw_clean
+  category: mascot_ip
+  name_zh: 舔舔小爪子洗脸卖萌
+  name_en: Cute Paw Lick Groom
+  kind: idle
+  role: idle
+  tier: rare
+  weight: 10.0
+  cooldown_sec: 50.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - mascot_ip
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Lifts one fluffy paw neatly to groom cheek briefly with closed happy
+    eyes, lowering paw smoothly to F_home.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - mascot_ip
+  - rare
+- id: mascot_tail_sway_happy
+  category: mascot_ip
+  name_zh: 身后蓬松大尾巴摇摆
+  name_en: Happy Fluffy Tail Sway
+  kind: idle
+  role: idle
+  tier: calm
+  weight: 55.0
+  cooldown_sec: 8.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - mascot_ip
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Gently sways fluffy tail behind seat while breathing warmly and blinking
+    huge glossy eyes, ending cleanly at F_home.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - mascot_ip
+  - calm
+- id: mascot_whisker_wiggle
+  category: mascot_ip
+  name_zh: 耸耸小鼻子胡须微动
+  name_en: Nose Twitch & Whiskers
+  kind: idle
+  role: idle
+  tier: calm
+  weight: 50.0
+  cooldown_sec: 10.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - mascot_ip
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Wiggles tiny pink nose and whiskers adorably once with a sweet little
+    smile, returning smoothly to F_home.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - mascot_ip
+  - calm
+- id: mascot_sleepy_eye_rub
+  category: mascot_ip
+  name_zh: 揉揉眼睛犯困打盹
+  name_en: Sleepy Paw Eye Rub
+  kind: instant
+  role: instant
+  tier: medium
+  weight: 25.0
+  cooldown_sec: 0.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - mascot_ip
+  gift_tier: ''
+  intent: goodnight
+  event: chat
+  motion_prompt: Gently rubs one eye with a soft fluffy paw, lets out a tiny cute
+    yawn and waves goodnight back to F_home.
+  default_line_zh: 呼噜噜～本喵有点困啦，大家早点盖被子晚安喔！
+  default_line_en: Getting sleepy~ Sweet dreams everyone, see you tomorrow!
+  tags:
+  - mascot_ip
+  - medium
+- id: mascot_paw_wave_hello
+  category: mascot_ip
+  name_zh: 举起小爪热情招财挥手
+  name_en: Lucky Paw Hello Wave
+  kind: instant
+  role: instant
+  tier: medium
+  weight: 28.0
+  cooldown_sec: 0.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - mascot_ip
+  gift_tier: ''
+  intent: hello
+  event: chat
+  motion_prompt: Waves one fluffy front paw enthusiastically like a lucky beckoning
+    cat with bright eyes, lowering paw cleanly to F_home.
+  default_line_zh: 喵呜～欢迎光临本喵直播间！快进来看看嘛～
+  default_line_en: Meow~ Welcome in! Come hang out with me!
+  tags:
+  - mascot_ip
+  - medium
+- id: mascot_double_paw_clap
+  category: mascot_ip
+  name_zh: 双爪拍手欢呼收小鱼干
+  name_en: Happy Paw Clap for Treats
+  kind: instant
+  role: instant
+  tier: medium
+  weight: 28.0
+  cooldown_sec: 0.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - mascot_ip
+  gift_tier: small
+  intent: gift
+  event: gift
+  motion_prompt: Bounces joyfully and claps both soft paws together celebrating treats
+    and gifts, settling smoothly back to F_home.
+  default_line_zh: 哇塞是小鱼干！！开心到原地转圈圈啦，谢谢宝子～
+  default_line_en: YAY treats!! You are officially my favorite human ever!
+  tags:
+  - mascot_ip
+  - medium
+- id: mascot_paw_stamp_lens
+  category: mascot_ip
+  name_zh: 肉垫盖章镜头谢关注
+  name_en: Paw Stamp Follow Approval
+  kind: instant
+  role: instant
+  tier: medium
+  weight: 25.0
+  cooldown_sec: 0.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - mascot_ip
+  gift_tier: ''
+  intent: follow
+  event: follow
+  motion_prompt: Presses cute pink paw pad playfully toward lens like an official
+    stamp, then lowers paw cleanly to F_home.
+  default_line_zh: 盖下本喵的幸运肉垫章！谢谢关注以后一起摸鱼～
+  default_line_en: Official paw-print stamp! Thanks for hitting follow!
+  tags:
+  - mascot_ip
+  - medium
+- id: mascot_sniff_closeup
+  category: mascot_ip
+  name_zh: 近景凑近镜头嗅嗅看屏
+  name_en: Closeup Curious Sniff
+  kind: wait
+  role: thinking
+  tier: calm
+  weight: 50.0
+  cooldown_sec: 0.0
+  duration_sec: 5.0
+  start_anchor: F_listen
+  end_anchor: F_listen
+  compatible_scenarios:
+  - mascot_ip
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Leans close to camera in F_listen with tiny nose twitch and big shimmering
+    eyes reading chat, returning to F_listen.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - mascot_ip
+  - calm
+- id: mascot_head_bob_happy
+  category: mascot_ip
+  name_zh: 开心晃脑袋跟着哼歌
+  name_en: Happy Mascot Head Bob
+  kind: idle
+  role: idle
+  tier: medium
+  weight: 25.0
+  cooldown_sec: 25.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - mascot_ip
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Bobs fluffy head cheerfully side to side with crescent smiling eyes,
+    settling cleanly back to F_home.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - mascot_ip
+  - medium
+- id: mascot_scarf_adjust
+  category: mascot_ip
+  name_zh: 爪爪拨正脖子小围巾
+  name_en: Adjust Tiny Knit Scarf
+  kind: idle
+  role: idle
+  tier: rare
+  weight: 10.0
+  cooldown_sec: 50.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - mascot_ip
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Tugs tiny cozy knit scarf neatly with a stubby paw and beams proudly,
+    returning smoothly to F_home.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - mascot_ip
+  - rare
+- id: mascot_tiny_belly_pat
+  category: mascot_ip
+  name_zh: 拍拍圆滚滚小肚子
+  name_en: Cute Belly Pat
+  kind: idle
+  role: idle
+  tier: rare
+  weight: 9.0
+  cooldown_sec: 55.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - mascot_ip
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Pats fluffy tummy contentedly once with a blissful smile, returning
+    paws smoothly onto desk at F_home.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - mascot_ip
+  - rare
+- id: mascot_hug_fish_plush
+  category: mascot_ip
+  name_zh: 抱紧小鱼干抱枕蹭脸
+  name_en: Cuddle Fish Plushie
+  kind: idle
+  role: idle
+  tier: rare
+  weight: 10.0
+  cooldown_sec: 55.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - mascot_ip
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Hugs a tiny plush fish cushion affectionately against cheek, then
+    sets it neatly aside returning to F_home.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - mascot_ip
+  - rare
+- id: mascot_sad_droop_ears
+  category: mascot_ip
+  name_zh: 垂下耳朵撒娇求抱抱
+  name_en: Droopy Ears Cute Plea
+  kind: instant
+  role: instant
+  tier: medium
+  weight: 22.0
+  cooldown_sec: 0.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - mascot_ip
+  gift_tier: ''
+  intent: comfort
+  event: chat
+  motion_prompt: Droops fluffy ears softly with huge watery eyes asking for comfort
+    and likes, perking back to F_home.
+  default_line_zh: 呜呜没人理本喵吗？求摸摸头点个小赞嘛～
+  default_line_en: Aww give me a little head pat and tap like pretty please~
+  tags:
+  - mascot_ip
+  - medium
+- id: mascot_spin_bell_collar
+  category: mascot_ip
+  name_zh: 晃动铃铛项圈叮当响
+  name_en: Jingle Collar Bell
+  kind: idle
+  role: idle
+  tier: medium
+  weight: 24.0
+  cooldown_sec: 30.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - mascot_ip
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Nudges tiny golden collar bell gently with paw, tilting head playfully
+    at the sound, returning cleanly to F_home.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - mascot_ip
+  - medium
+- id: mascot_salute_shopkeeper
+  category: mascot_ip
+  name_zh: 萌宠店长元气敬礼欢迎
+  name_en: Shopkeeper Mascot Salute
+  kind: instant
+  role: instant
+  tier: medium
+  weight: 25.0
+  cooldown_sec: 0.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - mascot_ip
+  gift_tier: ''
+  intent: hello
+  event: chat
+  motion_prompt: Gives an energetic tiny paw salute behind boutique counter welcoming
+    shoppers warmly, returning cleanly to F_home.
+  default_line_zh: 汪呜欢迎光临小店！今天萌物上新全都安排妥妥的！
+  default_line_en: Woof! Welcome to the shop—check out today's cute bundles!
+  tags:
+  - mascot_ip
+  - medium
+- id: mascot_super_treat_jump
+  category: mascot_ip
+  name_zh: 收到豪华大礼激动起飞
+  name_en: Mega Gift Joyful Hop
+  kind: instant
+  role: instant
+  tier: rare
+  weight: 25.0
+  cooldown_sec: 0.0
+  duration_sec: 5.0
+  start_anchor: F_home
+  end_anchor: F_home
+  compatible_scenarios:
+  - mascot_ip
+  gift_tier: mega
+  intent: gift
+  event: gift
+  motion_prompt: Hops joyfully upward waving both fluffy paws in ecstatic celebration
+    for mega gift, landing cleanly at F_home.
+  default_line_zh: 天呐豪华大鱼干罐头！！本喵直接原地幸福起飞啦！！
+  default_line_en: MEGA TREAT ALERT!! Happiest mascot on the internet right now!!
+  tags:
+  - mascot_ip
+  - mega
+- id: mascot_action_paws_up
+  category: mascot_ip
+  name_zh: 动作锚点举双爪招财定格
+  name_en: Action Anchor Paws-Up Hold
+  kind: idle
+  role: idle
+  tier: medium
+  weight: 35.0
+  cooldown_sec: 15.0
+  duration_sec: 5.0
+  start_anchor: F_action
+  end_anchor: F_action
+  compatible_scenarios:
+  - mascot_ip
+  gift_tier: ''
+  intent: ''
+  event: ''
+  motion_prompt: Holds both fluffy paws raised joyfully with crescent happy eyes cleanly
+    at F_action.
+  default_line_zh: ''
+  default_line_en: ''
+  tags:
+  - mascot_ip
+  - medium

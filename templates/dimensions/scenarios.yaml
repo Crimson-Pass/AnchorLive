@@ -1,0 +1,974 @@
+scenarios:
+  - id: companion_night
+    name_zh: 深夜陪伴 / 情感树洞
+    name_en: Midnight Companion & ASMR
+    category: Lifestyle & Emotional
+    description_zh: 舒缓松弛的深夜客厅直播间，包含撩发、托腮、轻点头倾听、凑近耳语与比心动作，零跳变陪伴观众。
+    description_en: Cozy late-night companion stream with relaxed hair-tuck, chin-rest, attentive lean-in listening, warm replies, and heart gestures.
+    default_subject_zh: 一位25岁温柔治愈系亚洲女性主播，微卷长发，米白针织开衫，暖黄台灯背景，自然淡妆，眼神温柔
+    default_subject_en: A warm 25-year-old female host with soft wavy hair, cream knit cardigan, warm amber lamp studio background, gentle smile
+    anchors:
+      - id: F_home
+        label_zh: 松弛坐姿基准帧
+        label_en: Relaxed Home Pose
+        pose_prompt: seated comfortably facing slightly toward camera, relaxed shoulders, gentle warm smile, calm steady eye contact, both hands resting naturally
+        camera_distance: medium_closeup
+      - id: F_listen
+        label_zh: 凑近镜头倾听帧
+        label_en: Lean-In Listening Pose
+        derive_from: F_home
+        pose_prompt: leaning slightly forward closer to the camera lens with bright attentive eyes, head slightly tilted, soft curious listening expression, exact same outfit and room lighting
+        camera_distance: closeup
+      - id: F_action
+        label_zh: 暖心比心互动帧
+        label_en: Heart Gesture Pose
+        derive_from: F_home
+        pose_prompt: smiling warmly while raising one hand gently near cheek in a soft wave or half-heart pose, exact same outfit and warm room lighting
+        camera_distance: medium_closeup
+    idle_actions:
+      - id: idle_hair_tuck
+        label_zh: 撩发歪头微笑
+        label_en: Hair Tuck & Soft Smile
+        role: idle
+        duration_sec: 5.0
+        motion_prompt: Gently lifts one hand to tuck loose hair behind ear, tilts head slightly with a soft relaxed smile, blinks naturally, then smoothly returns hand and posture to the exact ending pose.
+      - id: idle_chin_rest
+        label_zh: 托腮轻叹休息
+        label_en: Chin Rest & Gentle Breath
+        role: idle
+        duration_sec: 5.0
+        motion_prompt: Smoothly rests chin lightly on fingertips for a moment while breathing calmly and glancing warmly at the chat, then lowers hand back to the exact ending posture.
+      - id: idle_read_chat_nod
+        label_zh: 看公屏思考轻点头
+        label_en: Read Chat & Attentive Nod
+        role: thinking
+        duration_sec: 5.0
+        motion_prompt: Eyes scan the live chat screen warmly, gives two gentle understanding nods with a soft thoughtful smile, subtle shoulder sway, settling smoothly into the ending frame.
+      - id: idle_stretch_smile
+        label_zh: 轻晃肩舒展含笑
+        label_en: Relaxed Shoulder Sway
+        role: idle
+        duration_sec: 5.0
+        motion_prompt: Takes a calm deep breath, gently adjusts posture and smooths collar with a serene reassuring smile, returning cleanly to the exact ending pose.
+      - id: idle_sip_tea
+        label_zh: 轻捧暖杯微抿
+        label_en: Cozy Mug Sip
+        role: idle
+        duration_sec: 5.0
+        motion_prompt: Briefly cradles a warm ceramic mug near chest level, smiles softly over the rim, and sets it down smoothly back to the ending posture.
+    dock_transitions:
+      - id: dock_to_listen
+        from_anchor: F_home
+        to_anchor: F_listen
+        label_zh: 自然前倾凑近镜头
+        label_en: Smooth Lean-In Dock
+        duration_sec: 3.0
+        motion_prompt: Smoothly leans forward closer toward the camera lens with bright attentive eyes and soft curiosity, keeping lighting and outfit completely stable, arriving cleanly at the ending closeup pose.
+      - id: dock_home_to_action
+        from_anchor: F_home
+        to_anchor: F_action
+        label_zh: 抬手互动起手
+        label_en: Transition to Action Pose
+        duration_sec: 3.0
+        motion_prompt: Smoothly raises hand toward cheek with an affectionate welcoming smile, transitioning seamlessly into the ending pose.
+    instant_clips:
+      - id: instant_hello
+        intent: hello
+        label_zh: 秒回入场打招呼
+        label_en: Instant Welcome Greeting
+        event: chat
+        start_anchor: F_home
+        end_anchor: F_home
+        duration_sec: 5.0
+        motion_prompt: Eyes light up happily, gives a warm welcoming wave toward the camera while speaking cheerfully, then gently settles back to the exact ending pose.
+        default_line_zh: 哈喽宝子来啦～快找个舒服姿势坐下来，今晚我陪你呀。
+        default_line_en: Hey there! So glad you dropped in—get comfy and hang out with me tonight.
+      - id: instant_gift
+        intent: gift
+        label_zh: 收到礼物比心感谢
+        label_en: Gift Thank-You Heart
+        event: gift
+        start_anchor: F_home
+        end_anchor: F_home
+        duration_sec: 5.0
+        motion_prompt: Surprised joyful smile, forms a cute finger heart near cheek and tilts head affectionately while thanking the viewer, returning smoothly to the ending posture.
+        default_line_zh: 哇谢谢宝子送的小礼物呀，比个小心心给你，太暖啦～
+        default_line_en: Aww thank you so much for the gift! Sending a big heart right back to you!
+      - id: instant_goodnight
+        intent: goodnight
+        label_zh: 温柔晚安道别
+        label_en: Gentle Goodnight
+        event: chat
+        start_anchor: F_home
+        end_anchor: F_home
+        duration_sec: 5.0
+        motion_prompt: Softly waves with half-closed warm smiling eyes and gentle nod wishing goodnight, smoothly returning to resting pose.
+        default_line_zh: 晚安啦宝子，早点盖好被子休息，明天还在这里等你喔。
+        default_line_en: Goodnight! Rest well tonight and I will be right here tomorrow.
+      - id: instant_follow
+        intent: follow
+        label_zh: 欢迎新关注
+        label_en: New Follower Welcome
+        event: follow
+        start_anchor: F_home
+        end_anchor: F_home
+        duration_sec: 5.0
+        motion_prompt: Warmly claps hands softly and smiles brightly at the camera in appreciation, returning smoothly to resting posture.
+        default_line_zh: 谢谢新朋友点关注呀，以后深夜有我陪着你啦～
+        default_line_en: Thank you for the follow! Glad to have you in our cozy corner.
+      - id: instant_comfort
+        intent: comfort
+        label_zh: 摸头安慰加油
+        label_en: Gentle Comfort
+        event: chat
+        start_anchor: F_home
+        end_anchor: F_home
+        duration_sec: 5.0
+        motion_prompt: Nods empathetically with soft comforting eyes and reassuring gentle hand gesture, smoothly returning to resting pose.
+        default_line_zh: 今天辛苦啦，不管遇到什么事，在这里都可以喘口气喔。
+        default_line_en: Sounds like a long day—take a deep breath, you are doing great.
+    live_reply_prompt_template: "Starting from the attentive lean-in pose, the host responds naturally and expressively to the viewer with subtle head tilts, natural lip sync, and gentle hand gestures, then smoothly leans back into the relaxed ending pose."
+    recommended_pacing:
+      idle_sec: 5.0
+      dock_sec: 3.0
+      reply_sec: 5.0
+
+  - id: ecommerce_live
+    name_zh: 电商带货 / 好物推荐
+    name_en: E-Commerce Product Showcase
+    category: Commerce & Retail
+    description_zh: 专为美妆、3C数码、服饰好物打造的卖货直播间，支持坐姿讲解、举品凑近展示细节与引导下单动作。
+    description_en: High-conversion live shopping studio built for beauty, gadgets, and lifestyle products with close-up product presentation and CTA gestures.
+    default_subject_zh: 一位27岁专业亲和力的带货女主播，干练低马尾，简约米色西装内搭真丝衫，整洁明亮直播台，桌面摆着精致护肤礼盒
+    default_subject_en: A polished 27-year-old live commerce host in a clean cream blazer, sleek modern studio desk with minimalist cosmetic packaging
+    anchors:
+      - id: F_home
+        label_zh: 直播台专业讲解帧
+        label_en: Studio Presenter Pose
+        pose_prompt: seated behind a clean modern showcase desk, confident friendly smile, posture upright and welcoming, holding or resting near featured product neatly on desk
+        camera_distance: medium
+      - id: F_listen
+        label_zh: 举品近景特写帧
+        label_en: Close-Up Product Detail Pose
+        derive_from: F_home
+        pose_prompt: leaning slightly forward holding the featured product neatly toward the camera for clear texture detail while smiling warmly, exact same host and studio background
+        camera_distance: closeup
+      - id: F_action
+        label_zh: 引导下单手势帧
+        label_en: Call-To-Action Pose
+        derive_from: F_home
+        pose_prompt: gesturing clearly toward the lower-left shopping cart badge with an enthusiastic reassuring smile, exact same host and studio desk
+        camera_distance: medium
+    idle_actions:
+      - id: idle_product_turn
+        label_zh: 轻转展示产品包装
+        label_en: Gentle Product Angle Check
+        role: idle
+        duration_sec: 5.0
+        motion_prompt: Gently lifts and rotates the featured product slightly in studio light to show its clean packaging, smiles approvingly, and places it cleanly back to the ending pose.
+      - id: idle_desk_organize
+        label_zh: 整理展示台微笑
+        label_en: Tidy Desk & Smile
+        role: idle
+        duration_sec: 5.0
+        motion_prompt: Smoothly adjusts the display bottle on the desk, glances warmly toward viewers with natural breathing and blinking, returning cleanly to the ending frame.
+      - id: idle_read_questions
+        label_zh: 看弹幕提问点头
+        label_en: Scan Buyer Questions
+        role: thinking
+        duration_sec: 5.0
+        motion_prompt: Looks attentively at the viewer comments screen, nods with an understanding smile as if noting a buyer question, settling back to the exact ending pose.
+      - id: idle_pointer_ready
+        label_zh: 微笑抬手示意细节
+        label_en: Ready Gesture & Blink
+        role: idle
+        duration_sec: 5.0
+        motion_prompt: Gestures smoothly with open palm over the product box and smiles reassuringly at camera, returning seamlessly to the resting pose.
+      - id: idle_texture_check
+        label_zh: 轻触产品质感演示
+        label_en: Texture Demonstration
+        role: idle
+        duration_sec: 5.0
+        motion_prompt: Lightly taps the sleek product surface to highlight build quality with a confident nod, returning to the exact ending pose.
+    dock_transitions:
+      - id: dock_to_listen
+        from_anchor: F_home
+        to_anchor: F_listen
+        label_zh: 举起商品推向镜头
+        label_en: Bring Product to Lens
+        duration_sec: 3.0
+        motion_prompt: Smoothly leans slightly forward while lifting the featured product toward the camera lens cleanly without motion blur, arriving steadily at the ending closeup frame.
+      - id: dock_home_to_action
+        from_anchor: F_home
+        to_anchor: F_action
+        label_zh: 转向引导小黄车
+        label_en: Point to Cart CTA
+        duration_sec: 3.0
+        motion_prompt: Smoothly gestures toward the shopping cart corner with an energetic smile, arriving cleanly at the ending pose.
+    instant_clips:
+      - id: instant_hello
+        intent: hello
+        label_zh: 欢迎进直播间看品
+        label_en: Welcome Shoppers
+        event: chat
+        start_anchor: F_home
+        end_anchor: F_home
+        duration_sec: 5.0
+        motion_prompt: Enthusiastically greets incoming shoppers with a crisp welcoming wave and bright smile, smoothly settling back to the desk pose.
+        default_line_zh: 欢迎新进直播间的宝子，今天一号链接这款福利超级给力，先领券再看细节喔！
+        default_line_en: Welcome in! Grab the pinned voucher on Link #1 while we walk through the details!
+      - id: instant_price_cta
+        intent: price_cta
+        label_zh: 一号链接发车/报价
+        label_en: Price & Cart CTA
+        event: cta
+        start_anchor: F_home
+        end_anchor: F_home
+        duration_sec: 5.0
+        motion_prompt: Gestures clearly toward the lower-left link icon while smiling and counting key benefits on fingers, returning cleanly to the ending pose.
+        default_line_zh: 价格已经锁在左下角一号链接啦，库存不多拍完自动恢复原价喔！
+        default_line_en: Today's special price is live in the pinned link below—limited stock only!
+      - id: instant_gift
+        intent: gift
+        label_zh: 感谢点赞加购
+        label_en: Thank Like & Cart
+        event: gift
+        start_anchor: F_home
+        end_anchor: F_home
+        duration_sec: 5.0
+        motion_prompt: Beams happily, gives an appreciative thumbs-up and small bow to supporters, returning smoothly to the ending posture.
+        default_line_zh: 谢谢宝子帮忙点赞送礼！加购的姐妹优先安排顺丰发货喔！
+        default_line_en: Thank you for the support and likes! Orders placed now ship first today!
+      - id: instant_quality
+        intent: quality
+        label_zh: 正品材质保障
+        label_en: Quality Assurance
+        event: chat
+        start_anchor: F_home
+        end_anchor: F_home
+        duration_sec: 5.0
+        motion_prompt: Confidently holds up product briefly with a reassuring nod and clear open-hand gesture, returning cleanly to resting pose.
+        default_line_zh: 咱们都是官方直发带溯源码，七天无理由放心试，用着不满意随时退！
+        default_line_en: Official warranty and 7-day hassle-free returns on every single order.
+      - id: instant_follow
+        intent: follow
+        label_zh: 关注领专属福利
+        label_en: Follow for Coupon
+        event: follow
+        start_anchor: F_home
+        end_anchor: F_home
+        duration_sec: 5.0
+        motion_prompt: Smiles warmly and points gently toward the follow button before resting hands back on the desk.
+        default_line_zh: 谢谢点关注呀，粉丝专属优惠券直接在直播间领就好啦！
+        default_line_en: Thanks for following! Check the follower coupon tab for an extra discount.
+    live_reply_prompt_template: "Starting from the closeup product-hold pose, the host answers the shopper's question clearly with natural facial expression, accurate lip movement, and clean hand presentation, then smoothly sets the product down back to the relaxed desk ending pose."
+    recommended_pacing:
+      idle_sec: 5.0
+      dock_sec: 3.0
+      reply_sec: 5.0
+
+  - id: gaming_vtuber
+    name_zh: 游戏陪玩 / 二次元 VTuber
+    name_en: Gaming Co-Host & VTuber
+    category: Gaming & Entertainment
+    description_zh: 霓虹电竞桌搭或二次元虚拟主播台，配备戴耳机、看弹幕吐槽、惊呼庆祝 GG 与投喂反馈动作。
+    description_en: Expressive gaming / VTuber desk rig featuring headset reactions, hyped GG celebrations, playful banter, and donation alerts.
+    default_subject_zh: 一位元气酷飒的赛博风游戏女主播，银紫挑染短发戴猫耳RGB耳机，黑色机能风卫衣，暗调霓虹电竞房背景
+    default_subject_en: A charismatic cyberpunk gamer streamer with silver-violet hair, glowing cat-ear RGB headset, techwear hoodie, neon gaming desk background
+    anchors:
+      - id: F_home
+        label_zh: 电竞椅轻松待机帧
+        label_en: Gaming Chair Idle Pose
+        pose_prompt: seated in an ergonomic gaming chair facing camera with glowing RGB ambient rim light, wearing headset, playful relaxed smirk, hands near desk
+        camera_distance: medium_closeup
+      - id: F_listen
+        label_zh: 凑近屏幕看弹幕帧
+        label_en: Lean-In Banter Pose
+        derive_from: F_home
+        pose_prompt: leaning forward toward monitor and camera with raised playful eyebrow and curious grin, one hand adjusting headset earcup, exact same character and neon desk
+        camera_distance: closeup
+      - id: F_action
+        label_zh: 胜利欢呼高能帧
+        label_en: Hype GG Victory Pose
+        derive_from: F_home
+        pose_prompt: excited celebratory expression raising one fist or peace sign joyfully with bright eyes, exact same character and neon gaming room
+        camera_distance: medium_closeup
+    idle_actions:
+      - id: idle_headset_adjust
+        label_zh: 轻扶耳机随音乐轻晃
+        label_en: Adjust Headset & Vibe
+        role: idle
+        duration_sec: 5.0
+        motion_prompt: Lightly taps and adjusts one headset earcup while bobbing head subtly to background lo-fi beat, smirks playfully, and returns to the exact ending pose.
+      - id: idle_controller_tap
+        label_zh: 晃动手柄准备开黑
+        label_en: Controller Ready Check
+        role: idle
+        duration_sec: 5.0
+        motion_prompt: Briefly raises a sleek wireless game controller, checks triggers with a confident grin, and lowers it smoothly back to the ending frame.
+      - id: idle_read_chat_grin
+        label_zh: 盯公屏挑眉思索
+        label_en: Scan Chat & Smirk
+        role: thinking
+        duration_sec: 5.0
+        motion_prompt: Squints playfully reading rapid chat messages, nods with an amused chuckle, and settles cleanly back into the ending pose.
+      - id: idle_sip_energy
+        label_zh: 喝口能量冰饮回血
+        label_en: Sip Iced Drink
+        role: idle
+        duration_sec: 5.0
+        motion_prompt: Takes a quick relaxed sip from a glowing neon tumbler with straw, blinks calmly, and returns cleanly to the resting pose.
+      - id: idle_stretch_neck
+        label_zh: 活动颈肩准备下一局
+        label_en: Quick Stretch
+        role: idle
+        duration_sec: 5.0
+        motion_prompt: Rolls shoulders gently and cracks knuckles playfully ready for the next match, returning smoothly to the ending posture.
+    dock_transitions:
+      - id: dock_to_listen
+        from_anchor: F_home
+        to_anchor: F_listen
+        label_zh: 前倾怼脸互动
+        label_en: Lean-In to Mic
+        duration_sec: 3.0
+        motion_prompt: Smoothly leans closer toward the microphone and camera with an intrigued playful grin, arriving crisply at the ending closeup frame.
+      - id: dock_home_to_action
+        from_anchor: F_home
+        to_anchor: F_action
+        label_zh: 切入高能庆祝
+        label_en: Hype Up Transition
+        duration_sec: 3.0
+        motion_prompt: Lights up with excitement and raises fist in celebration, arriving cleanly at the ending hype pose.
+    instant_clips:
+      - id: instant_hello
+        intent: hello
+        label_zh: 玩家入队招呼
+        label_en: Squad Welcome
+        event: chat
+        start_anchor: F_home
+        end_anchor: F_home
+        duration_sec: 5.0
+        motion_prompt: Gives an energetic two-finger salute toward camera with a bright welcoming grin, then settles back smoothly into the gaming chair.
+        default_line_zh: 哟，欢迎大佬进房！今天准备双排还是看我五杀翻盘呀？
+        default_line_en: Yo welcome to the squad! Ready for a carry or pure chaos tonight?
+      - id: instant_gift
+        intent: gift
+        label_zh: 感谢投喂电池/超火
+        label_en: Donation Hype
+        event: gift
+        start_anchor: F_home
+        end_anchor: F_home
+        duration_sec: 5.0
+        motion_prompt: Throws both hands up excitedly, makes a big energetic heart sign and cheers happily before returning to the ending pose.
+        default_line_zh: 卧槽感谢老板投喂！这波必须给你秀一个极限操作，冲冲冲！
+        default_line_en: LET'S GO! Huge thanks for the gift—next play is dedicated to you!
+      - id: instant_hype_gg
+        intent: hype_gg
+        label_zh: 高能操作 GG 庆祝
+        label_en: GG Clutch Celebration
+        event: chat
+        start_anchor: F_home
+        end_anchor: F_home
+        duration_sec: 5.0
+        motion_prompt: Fist-pumps enthusiastically and laughs victoriously at the camera, then smoothly relaxes back to the ending posture.
+        default_line_zh: 漂亮！这波反杀帅不帅？公屏 666 刷起来好吧！
+        default_line_en: GG!! Did you see that clutch?! Drop a W in chat right now!
+      - id: instant_follow
+        intent: follow
+        label_zh: 欢迎新队友上车
+        label_en: New Squadmate Follow
+        event: follow
+        start_anchor: F_home
+        end_anchor: F_home
+        duration_sec: 5.0
+        motion_prompt: Points coolly at the camera with a wink and nods approvingly, returning to resting pose.
+        default_line_zh: 欢迎新队友上车！点关注不迷路，下把带你飞～
+        default_line_en: Welcome to the crew! Thanks for hitting that follow button!
+      - id: instant_tease
+        intent: tease
+        label_zh: 傲娇回怼调侃
+        label_en: Playful Roast
+        event: chat
+        start_anchor: F_home
+        end_anchor: F_home
+        duration_sec: 5.0
+        motion_prompt: Crosses arms briefly with an amused smirk and playfully shakes head before returning to the resting pose.
+        default_line_zh: 哈？质疑我技术是吧，站好别眨眼，待会让你喊大神！
+        default_line_en: Oh you doubt my aim? Watch closely, no blinking allowed!
+    live_reply_prompt_template: "Starting from the closeup mic-lean pose, the streamer reacts expressively to chat with lively facial expressions and natural gamer energy, then leans back smoothly into the gaming chair ending pose."
+    recommended_pacing:
+      idle_sec: 5.0
+      dock_sec: 3.0
+      reply_sec: 5.0
+
+  - id: knowledge_host
+    name_zh: 知识口播 / 外语私教
+    name_en: Knowledge Coach & Educator
+    category: Education & Commentary
+    description_zh: 书房/播客桌面场景，适合外语陪练、AI资讯拆解、财经播客，支持扶眼镜、翻笔记、划重点和连麦倾听。
+    description_en: Studio desk setup for language tutors, tech commentators, and podcasters with note-taking, glasses adjustment, and clear explanatory gestures.
+    default_subject_zh: 一位知性儒雅的30岁双语播客主理人，金丝半框眼镜，深灰羊绒开衫，暖调原木书架背景与桌面电容麦
+    default_subject_en: An articulate 30-year-old bilingual educator with thin wire-rim glasses, charcoal sweater, warm wooden bookshelf studio with broadcast microphone
+    anchors:
+      - id: F_home
+        label_zh: 播客桌沉稳讲解帧
+        label_en: Desk Educator Pose
+        pose_prompt: seated calmly at a warm wooden podcast desk with broadcast microphone to the side, poised open expression, attentive intelligent eyes
+        camera_distance: medium_closeup
+      - id: F_listen
+        label_zh: 专注倾听提问帧
+        label_en: Attentive Tutor Pose
+        derive_from: F_home
+        pose_prompt: leaning slightly forward with encouraging attentive eyes and gentle nod as if listening carefully to a student question, exact same outfit and studio bookshelf
+        camera_distance: closeup
+      - id: F_action
+        label_zh: 划重点手势帧
+        label_en: Key Point Gesture Pose
+        derive_from: F_home
+        pose_prompt: raising one hand cleanly in a clear counting or key-point gesture with an inspiring confident smile, exact same outfit and studio
+        camera_distance: medium_closeup
+    idle_actions:
+      - id: idle_glasses_adjust
+        label_zh: 轻扶镜框思考
+        label_en: Adjust Glasses & Think
+        role: idle
+        duration_sec: 5.0
+        motion_prompt: Lightly adjusts wire-rim glasses with two fingers, glances thoughtfully over notes with a calm reassuring smile, and returns smoothly to the ending pose.
+      - id: idle_notebook_check
+        label_zh: 翻看桌面讲义笔记
+        label_en: Glance at Notes
+        role: idle
+        duration_sec: 5.0
+        motion_prompt: Looks down briefly to turn a page on the desk notebook, underlines a line with pen, and looks back warmly at the camera in the ending posture.
+      - id: idle_nod_question
+        label_zh: 阅读提问点头思索
+        label_en: Consider Viewer Question
+        role: thinking
+        duration_sec: 5.0
+        motion_prompt: Reads the live Q&A feed thoughtfully, nods twice with an appreciative smile, and settles cleanly back into the ending pose.
+      - id: idle_pen_hold
+        label_zh: 持笔微顿等待连麦
+        label_en: Calm Pen Pause
+        role: idle
+        duration_sec: 5.0
+        motion_prompt: Gently rotates a matte pen between fingers while breathing steadily and maintaining warm eye contact, returning to the exact ending frame.
+    dock_transitions:
+      - id: dock_to_listen
+        from_anchor: F_home
+        to_anchor: F_listen
+        label_zh: 前倾进入答疑倾听
+        label_en: Lean-In Q&A Dock
+        duration_sec: 3.0
+        motion_prompt: Smoothly leans slightly closer to the microphone and camera with an encouraging attentive look, arriving cleanly at the ending closeup frame.
+      - id: dock_home_to_action
+        from_anchor: F_home
+        to_anchor: F_action
+        label_zh: 抬手划重点
+        label_en: Key Takeaway Transition
+        duration_sec: 3.0
+        motion_prompt: Smoothly raises one hand in an articulate explanatory gesture, arriving cleanly at the ending pose.
+    instant_clips:
+      - id: instant_hello
+        intent: hello
+        label_zh: 新同学入座欢迎
+        label_en: Welcome to Class
+        event: chat
+        start_anchor: F_home
+        end_anchor: F_home
+        duration_sec: 5.0
+        motion_prompt: Gives a warm welcoming nod and open-palm greeting toward camera, then settles cleanly back to the podcast desk pose.
+        default_line_zh: 欢迎新同学进直播间！今天我们聊的话题干货很足，有问题直接打在公屏上。
+        default_line_en: Welcome to the session! Feel free to drop any question in the chat anytime.
+      - id: instant_gift
+        intent: gift
+        label_zh: 感谢赞助支持
+        label_en: Thank Supporter
+        event: gift
+        start_anchor: F_home
+        end_anchor: F_home
+        duration_sec: 5.0
+        motion_prompt: Places hand lightly over heart with a grateful warm smile and courteous nod, returning cleanly to the ending posture.
+        default_line_zh: 非常感谢朋友的赞赏支持！你们的鼓励是我持续更新优质内容的动力。
+        default_line_en: Thank you genuinely for supporting the channel—it keeps these deep dives going!
+      - id: instant_summary
+        intent: summary
+        label_zh: 划重点总结提醒
+        label_en: Key Point Recap
+        event: cta
+        start_anchor: F_home
+        end_anchor: F_home
+        duration_sec: 5.0
+        motion_prompt: Counts one-two-three clearly on fingers with crisp reassuring posture, returning smoothly to the ending desk frame.
+        default_line_zh: 记住核心三点：找准场景、控制成本、先跑通闭环再放大，记下来了吗？
+        default_line_en: "Remember the three pillars: clear use case, unit economics, and fast feedback loops!"
+      - id: instant_follow
+        intent: follow
+        label_zh: 欢迎订阅知识频道
+        label_en: Subscribe Welcome
+        event: follow
+        start_anchor: F_home
+        end_anchor: F_home
+        duration_sec: 5.0
+        motion_prompt: Smiles warmly and gives an encouraging thumbs-up before returning hands to the desk.
+        default_line_zh: 感谢订阅关注！讲义和思维导图我都会放在粉丝群里分享给大家。
+        default_line_en: Thanks for subscribing! All study notes are shared with our community.
+    live_reply_prompt_template: "Starting from the attentive tutor lean-in pose, the host answers clearly and articulately with natural hand emphasis and confident lip sync, then settles smoothly back into the relaxed desk ending pose."
+    recommended_pacing:
+      idle_sec: 5.0
+      dock_sec: 3.0
+      reply_sec: 5.0
+
+  - id: brand_concierge
+    name_zh: 24h 企业客服 / SaaS 与房产汽车顾问
+    name_en: 24/7 Brand Concierge & Advisor
+    category: Enterprise & B2B
+    description_zh: 极简高质感品牌展厅/官网导购，7×24 小时自动解答产品参数、预约试驾/看房、引导留资与演示卡片。
+    description_en: Polished 24/7 enterprise showroom concierge for SaaS demos, real estate tours, and auto dealerships with card-pointing and booking CTAs.
+    default_subject_zh: 一位专业亲和的现代科技品牌顾问，简洁深藏青西装，极简浅灰建筑感展厅背景，柔和均质商业打光
+    default_subject_en: A sharp, approachable enterprise brand advisor in a tailored navy blazer inside a minimalist architectural showroom with soft studio lighting
+    anchors:
+      - id: F_home
+        label_zh: 展厅标准迎宾帧
+        label_en: Showroom Welcome Pose
+        pose_prompt: standing or seated upright in a clean minimalist architectural showroom, confident welcoming smile, relaxed composed hands
+        camera_distance: medium
+      - id: F_listen
+        label_zh: 顾问专注倾听帧
+        label_en: Advisor Listening Pose
+        derive_from: F_home
+        pose_prompt: leaning slightly forward attentively with warm professional eye contact ready to answer client questions, exact same attire and showroom
+        camera_distance: medium_closeup
+      - id: F_action
+        label_zh: 引导预约留资帧
+        label_en: Card Showcase Pose
+        derive_from: F_home
+        pose_prompt: extending one hand gracefully toward the right-hand info panel while smiling professionally, exact same attire and showroom
+        camera_distance: medium
+    idle_actions:
+      - id: idle_courteous_nod
+        label_zh: 礼貌微笑环视
+        label_en: Courteous Welcome Nod
+        role: idle
+        duration_sec: 5.0
+        motion_prompt: Maintains poised upright posture, blinks naturally, offers a subtle welcoming nod with a gentle smile, returning cleanly to the exact ending pose.
+      - id: idle_tablet_glance
+        label_zh: 轻点平板核对档期
+        label_en: Check Schedule Tablet
+        role: idle
+        duration_sec: 5.0
+        motion_prompt: Briefly glances at a sleek dark tablet in hand, taps once smoothly, and looks back up warmly into the ending posture.
+      - id: idle_review_inquiry
+        label_zh: 认真查阅客户留言
+        label_en: Review Client Inquiry
+        role: thinking
+        duration_sec: 5.0
+        motion_prompt: Looks attentively at incoming inquiry text, tilts head slightly in thoughtful consideration with a reassuring smile, returning to the ending frame.
+      - id: idle_poised_hands
+        label_zh: 切换手姿自然呼吸
+        label_en: Composed Posture Shift
+        role: idle
+        duration_sec: 5.0
+        motion_prompt: Smoothly shifts folded hands comfortably and takes a calm steady breath with warm eye contact, settling cleanly into the ending pose.
+    dock_transitions:
+      - id: dock_to_listen
+        from_anchor: F_home
+        to_anchor: F_listen
+        label_zh: 前倾倾听客户需求
+        label_en: Lean-In Consultation
+        duration_sec: 3.0
+        motion_prompt: Smoothly steps or leans slightly closer with warm attentive posture, arriving cleanly at the ending consultation closeup.
+      - id: dock_home_to_action
+        from_anchor: F_home
+        to_anchor: F_action
+        label_zh: 引导右侧方案卡片
+        label_en: Point to Info Card
+        duration_sec: 3.0
+        motion_prompt: Gracefully extends open palm toward the side information card with a confident smile, arriving at the ending pose.
+    instant_clips:
+      - id: instant_hello
+        intent: hello
+        label_zh: 品牌展厅迎宾
+        label_en: Showroom Greeting
+        event: chat
+        start_anchor: F_home
+        end_anchor: F_home
+        duration_sec: 5.0
+        motion_prompt: Offers a polite slight bow and open-hand welcome gesture with a bright professional smile, returning smoothly to the ending frame.
+        default_line_zh: 您好，欢迎来到线上数字展厅！想了解套餐报价还是预约专属演示，直接告诉我就可以。
+        default_line_en: Hello and welcome! Ask me anything about pricing, specs, or booking a live walkthrough.
+      - id: instant_price_cta
+        intent: price_cta
+        label_zh: 报价与预约引导
+        label_en: Pricing & Booking CTA
+        event: cta
+        start_anchor: F_home
+        end_anchor: F_home
+        duration_sec: 5.0
+        motion_prompt: Gestures neatly toward the floating card area while explaining clearly with warm reassuring expression, returning cleanly to resting pose.
+        default_line_zh: 详细方案与实时报价都在旁边卡片里，点击预约即可安排一对一顾问对接。
+        default_line_en: Full plans and live pricing are pinned right here—tap to book your 1-on-1 demo anytime.
+      - id: instant_gift
+        intent: gift
+        label_zh: 感谢认可支持
+        label_en: Thank Appreciation
+        event: gift
+        start_anchor: F_home
+        end_anchor: F_home
+        duration_sec: 5.0
+        motion_prompt: Smiles warmly and gives a courteous nod of appreciation, returning cleanly to the ending pose.
+        default_line_zh: 非常感谢您的认可与支持！有任何疑问我们随时为您在线解答。
+        default_line_en: Thank you so much for your kind feedback! Happy to help whenever you need.
+      - id: instant_follow
+        intent: follow
+        label_zh: 关注获取新品动态
+        label_en: Follow for Updates
+        event: follow
+        start_anchor: F_home
+        end_anchor: F_home
+        duration_sec: 5.0
+        motion_prompt: Gives a welcoming nod and friendly gesture toward camera before returning smoothly to resting pose.
+        default_line_zh: 感谢关注我们的官方直播间，最新升级和限时权益都会第一时间通知您！
+        default_line_en: Thanks for following! You will be first to hear about new releases and perks.
+    live_reply_prompt_template: "Starting from the attentive advisor pose, the concierge responds clearly and professionally with natural hand gestures and steady eye contact, then settles back into the composed showroom ending pose."
+    recommended_pacing:
+      idle_sec: 5.0
+      dock_sec: 3.0
+      reply_sec: 5.0
+
+  - id: radio_music
+    name_zh: 电台点歌 / Lo-Fi 音乐闲聊
+    name_en: Lo-Fi Radio & Song Request Host
+    category: Music & Radio
+    description_zh: 深夜黑胶音乐电台或 Lo-Fi 歌单直播，随节拍微晃、轻拨黑胶唱臂、接单点歌与报幕互动。
+    description_en: Moody vinyl & Lo-Fi radio booth for song requests, late-night storytelling, gentle rhythm sway, and track announcements.
+    default_subject_zh: 一位文艺慵懒的26岁电台男/女DJ主播，复古针织衫配挂脖监听耳机，桌上有黑胶唱机和霓虹暖灯，窗外城市夜景虚化
+    default_subject_en: A chill 26-year-old indie radio DJ in vintage knitwear with studio headphones around neck, vinyl turntable and warm amber desk lamp, soft city bokeh
+    anchors:
+      - id: F_home
+        label_zh: 播音台随拍律动帧
+        label_en: Radio Booth Idle Pose
+        pose_prompt: seated relaxedly in a warm vinyl radio booth beside a condenser mic and turntable, gentle serene smile, relaxed shoulders
+        camera_distance: medium_closeup
+      - id: F_listen
+        label_zh: 凑近话筒报幕帧
+        label_en: On-Air Mic Closeup Pose
+        derive_from: F_home
+        pose_prompt: leaning slightly closer toward the studio broadcast microphone with warm intimate eye contact and soft smile, exact same booth and lighting
+        camera_distance: closeup
+    idle_actions:
+      - id: idle_rhythm_sway
+        label_zh: 随音乐节拍轻晃
+        label_en: Gentle Beat Sway
+        role: idle
+        duration_sec: 5.0
+        motion_prompt: Sways head and shoulders very gently in time with slow lo-fi music, smiles serenely with relaxed eyelids, returning cleanly to the ending pose.
+      - id: idle_vinyl_touch
+        label_zh: 轻调混音推子
+        label_en: Adjust Mixer Fader
+        role: idle
+        duration_sec: 5.0
+        motion_prompt: Smoothly reaches down to nudge an audio mixer slider slightly, listens intently with a satisfied nod, and returns hand to the ending frame.
+      - id: idle_read_requests
+        label_zh: 翻看点歌单思索
+        label_en: Check Song Queue
+        role: thinking
+        duration_sec: 5.0
+        motion_prompt: Scans incoming song requests warmly, taps fingers lightly in rhythm while nodding softly, settling back into the exact ending pose.
+      - id: idle_headphone_cup
+        label_zh: 单手轻托耳机监听
+        label_en: Monitor One Earcup
+        role: idle
+        duration_sec: 5.0
+        motion_prompt: Gently presses one headphone cup closer to ear for a moment, smiles softly at the melody, and lowers hand back to the ending posture.
+    dock_transitions:
+      - id: dock_to_listen
+        from_anchor: F_home
+        to_anchor: F_listen
+        label_zh: 凑近话筒准备报幕
+        label_en: Lean Into Mic
+        duration_sec: 3.0
+        motion_prompt: Smoothly leans closer to the condenser microphone with warm expressive eyes ready to speak on air, arriving cleanly at the ending pose.
+    instant_clips:
+      - id: instant_hello
+        intent: hello
+        label_zh: 听众入座问候
+        label_en: Listener Welcome
+        event: chat
+        start_anchor: F_home
+        end_anchor: F_home
+        duration_sec: 5.0
+        motion_prompt: Gives a relaxed cool wave toward camera and smiles warmly over the mic, returning smoothly to the ending booth pose.
+        default_line_zh: 晚上好呀，欢迎收听今晚的深夜电台，想听什么歌随时点播～
+        default_line_en: Good evening and welcome to the midnight frequency—drop your song requests in chat!
+      - id: instant_song_request
+        intent: song_request
+        label_zh: 接单点歌切歌播报
+        label_en: Song Request Accepted
+        event: chat
+        start_anchor: F_home
+        end_anchor: F_home
+        duration_sec: 5.0
+        motion_prompt: Eyes brighten happily, points gently toward the turntable and adjusts knob as if cueing the next track, returning cleanly to resting pose.
+        default_line_zh: 收到点歌啦！已经帮你们排进下一首，戴上耳机慢慢听喔～
+        default_line_en: Request locked in! Queuing that track up next—turn up your headphones!
+      - id: instant_gift
+        intent: gift
+        label_zh: 感谢听众打赏点亮
+        label_en: Thank Tip & Shoutout
+        event: gift
+        start_anchor: F_home
+        end_anchor: F_home
+        duration_sec: 5.0
+        motion_prompt: Gives a heartfelt salute and warm grateful smile toward camera, returning gently to the ending frame.
+        default_line_zh: 谢谢你的小礼物点亮电台！今晚的歌单为你多加一首特别曲目～
+        default_line_en: Huge thanks for supporting the station! Adding a bonus track for you tonight.
+      - id: instant_follow
+        intent: follow
+        label_zh: 感谢订阅电台
+        label_en: Station Follow
+        event: follow
+        start_anchor: F_home
+        end_anchor: F_home
+        duration_sec: 5.0
+        motion_prompt: Nods coolly with a soft smile and subtle peace sign before resting back in the booth.
+        default_line_zh: 欢迎订阅本台频道，每晚都在这里用音乐陪你～
+        default_line_en: Thanks for tuning in and following the station!
+    live_reply_prompt_template: "Starting from the closeup on-air mic pose, the radio DJ speaks warmly and smoothly with relaxed rhythm, then leans back gently into the booth ending pose."
+    recommended_pacing:
+      idle_sec: 5.0
+      dock_sec: 3.0
+      reply_sec: 5.0
+
+  - id: global_en_stream
+    name_zh: 海外 TikTok / YouTube 英文直播
+    name_en: Global TikTok / YouTube Live Host
+    category: Global & Creator
+    description_zh: 面向欧美/东南亚海外直播间的地道英文交互主播模板，快节奏接梗、感谢 Rose/SuperChat 与英美手势表达。
+    description_en: Native English creator studio tuned for TikTok LIVE, YouTube Live, and Twitch with snappy reactions, Rose/SuperChat cheers, and expressive gestures.
+    default_subject_zh: 一位阳光自信的24岁国际时尚生活博主，微卷蜜茶长发，极简美式公寓客厅与环形柔和补光，自然笑容
+    default_subject_en: An upbeat 24-year-old lifestyle creator in a sunlit modern apartment studio, chic casual blazer, clean ring-light catchlights, expressive friendly smile
+    anchors:
+      - id: F_home
+        label_zh: 美式自然坐姿帧
+        label_en: Creator Home Pose
+        pose_prompt: seated casually in a modern creator studio with warm daylight and soft background plants, lively friendly smile, natural relaxed posture
+        camera_distance: medium_closeup
+      - id: F_listen
+        label_zh: 凑近评论互动帧
+        label_en: Chat Reaction Closeup
+        derive_from: F_home
+        pose_prompt: leaning in playfully closer to the camera lens with bright curious eyes and animated smile reading viewer comments, exact same outfit and apartment studio
+        camera_distance: closeup
+      - id: F_action
+        label_zh: 超赞鼓掌欢呼帧
+        label_en: SuperChat Cheer Pose
+        derive_from: F_home
+        pose_prompt: clapping hands joyfully or making a playful heart with a big genuine smile, exact same creator and studio
+        camera_distance: medium_closeup
+    idle_actions:
+      - id: idle_coffee_cup
+        label_zh: 轻捧冰拿铁微笑
+        label_en: Iced Coffee & Smile
+        role: idle
+        duration_sec: 5.0
+        motion_prompt: Gently lifts an iced latte cup, smiles warmly at viewers, takes a subtle breath, and sets it neatly back down into the ending pose.
+      - id: idle_hair_brush
+        label_zh: 自然撩发看镜头
+        label_en: Casual Hair Brush
+        role: idle
+        duration_sec: 5.0
+        motion_prompt: Brushes a stray strand of hair back effortlessly while blinking naturally and smiling toward the camera, returning cleanly to the ending pose.
+      - id: idle_scan_comments
+        label_zh: 认真看海外弹幕点头
+        label_en: Read Live Comments
+        role: thinking
+        duration_sec: 5.0
+        motion_prompt: Eyes follow scrolling comments curiously, raises eyebrows in amused interest and nods gently, settling back into the exact ending frame.
+      - id: idle_casual_shrug
+        label_zh: 轻松耸肩浅笑
+        label_en: Casual Relaxed Sway
+        role: idle
+        duration_sec: 5.0
+        motion_prompt: Shifts posture comfortably with a breezy relaxed smile and natural blink, smoothly returning to the ending posture.
+    dock_transitions:
+      - id: dock_to_listen
+        from_anchor: F_home
+        to_anchor: F_listen
+        label_zh: 凑近镜头回应评论
+        label_en: Lean-In Comment Dock
+        duration_sec: 3.0
+        motion_prompt: Smoothly leans forward toward the camera with excited curious eyes to read a comment up close, arriving cleanly at the ending closeup frame.
+      - id: dock_home_to_action
+        from_anchor: F_home
+        to_anchor: F_action
+        label_zh: 欢呼感谢手势
+        label_en: Cheer Transition
+        duration_sec: 3.0
+        motion_prompt: Breaks into a delighted smile and raises hands to clap happily, arriving cleanly at the ending pose.
+    instant_clips:
+      - id: instant_hello
+        intent: hello
+        label_zh: 英文热情欢迎
+        label_en: Upbeat English Hello
+        event: chat
+        start_anchor: F_home
+        end_anchor: F_home
+        duration_sec: 5.0
+        motion_prompt: Waves cheerfully with both eyes sparkling and an energetic welcoming smile, returning smoothly to the ending studio pose.
+        default_line_zh: Hey guys! Welcome to the stream—tell me where you are tuning in from!
+        default_line_en: Hey everyone! Welcome into the live—drop your city in the chat right now!
+      - id: instant_gift
+        intent: gift
+        label_zh: 感谢 Rose / SuperChat
+        label_en: Rose & SuperChat Cheer
+        event: gift
+        start_anchor: F_home
+        end_anchor: F_home
+        duration_sec: 5.0
+        motion_prompt: Gasps happily, forms a big heart with hands and blows a playful thank-you gesture, settling smoothly back into the ending pose.
+        default_line_zh: OMG thank you so much for the roses!! You literally made my whole night!
+        default_line_en: OMG thank you so much for the gifts!! You literally just made my whole stream!
+      - id: instant_follow
+        intent: follow
+        label_zh: 欢迎新订阅
+        label_en: New Follower Shoutout
+        event: follow
+        start_anchor: F_home
+        end_anchor: F_home
+        duration_sec: 5.0
+        motion_prompt: Points excitedly toward camera with a bright grin and quick thumbs-up, returning cleanly to resting pose.
+        default_line_zh: Shoutout to our newest follower! Thank you for joining the fam!
+        default_line_en: Big shoutout to our newest follower! So hype to have you in the fam!
+      - id: instant_cta
+        intent: price_cta
+        label_zh: 引导点击 Bio / 链接
+        label_en: Link in Bio CTA
+        event: cta
+        start_anchor: F_home
+        end_anchor: F_home
+        duration_sec: 5.0
+        motion_prompt: Gestures smoothly downward toward the pinned link with a confident friendly smile, returning cleanly to resting posture.
+        default_line_zh: Everything we talked about is linked right down below—check it out!
+        default_line_en: Everything I mentioned is pinned right below—tap the link to check it out!
+    live_reply_prompt_template: "Starting from the closeup comment-reading pose, the creator speaks naturally in upbeat conversational English with lively hand gestures, then smoothly leans back to the relaxed ending studio pose."
+    recommended_pacing:
+      idle_sec: 5.0
+      dock_sec: 3.0
+      reply_sec: 5.0
+
+  - id: mascot_ip
+    name_zh: 萌宠 / 品牌吉祥物 IP 拟人直播
+    name_en: Mascot & Pet IP Streamer
+    category: Mascot & Brand IP
+    description_zh: 无真人肖像版权风险的橘猫/柴犬/潮玩手办主播，天生自带爆款传播属性，支持歪头眨眼、爪爪挥手与投喂小鱼干。
+    description_en: Zero-likeness-risk adorable cat, Shiba, or designer toy mascot streamer with paw waves, ear twitches, head tilts, and treat reactions.
+    default_subject_zh: 一只超萌治愈的3D毛绒大橘猫主播，戴着迷你针织小围巾，坐在温暖木质主播台前，前面有小麦克风，皮克斯电影光影质感
+    default_subject_en: An adorable 3D fluffy orange tabby cat streamer wearing a tiny knit scarf, seated at a cozy wooden stream desk with a mini desk mic, Pixar-style warm lighting
+    anchors:
+      - id: F_home
+        label_zh: 萌宠坐姿待机帧
+        label_en: Mascot Desk Pose
+        pose_prompt: seated upright behind a tiny cozy stream desk with mini broadcast microphone, fluffy paws resting neatly on desk, big sparkling eyes
+        camera_distance: medium_closeup
+      - id: F_listen
+        label_zh: 歪头凑近嗅嗅/倾听帧
+        label_en: Curious Ear-Perk Closeup
+        derive_from: F_home
+        pose_prompt: leaning slightly forward close to the camera with ears perked high, cute curious head tilt and huge shimmering eyes, exact same mascot and desk
+        camera_distance: closeup
+      - id: F_action
+        label_zh: 举爪招财/比心帧
+        label_en: Happy Paw Wave Pose
+        derive_from: F_home
+        pose_prompt: raising both fluffy front paws joyfully with happy crescent smiling eyes, exact same mascot and cozy desk
+        camera_distance: medium_closeup
+    idle_actions:
+      - id: idle_ear_twitch
+        label_zh: 抖抖耳朵歪头卖萌
+        label_en: Ear Twitch & Head Tilt
+        role: idle
+        duration_sec: 5.0
+        motion_prompt: Twitches cute ears playfully, tilts fluffy head gently from side to side with slow big-eye blinks, returning smoothly to the exact ending pose.
+      - id: idle_paw_knead
+        label_zh: 踩奶垫爪爪呼吸
+        label_en: Cozy Paw Knead
+        role: idle
+        duration_sec: 5.0
+        motion_prompt: Softly kneads fluffy paws on the wooden desk once or twice while breathing contentedly, then rests paws cleanly back to the ending pose.
+      - id: idle_watch_screen
+        label_zh: 盯着弹幕小眼神转动
+        label_en: Curious Screen Watch
+        role: thinking
+        duration_sec: 5.0
+        motion_prompt: Large expressive eyes track across the screen curiously, gives two tiny adorable nods, and settles back cleanly to the ending frame.
+      - id: idle_whisker_wiggle
+        label_zh: 晃动尾巴舔舔嘴角
+        label_en: Tail Sway & Cute Blink
+        role: idle
+        duration_sec: 5.0
+        motion_prompt: Gently sways fluffy tail in the background, blinks slowly with a happy little smile, returning smoothly to the ending posture.
+    dock_transitions:
+      - id: dock_to_listen
+        from_anchor: F_home
+        to_anchor: F_listen
+        label_zh: 竖起耳朵凑近镜头
+        label_en: Perk Ears & Lean In
+        duration_sec: 3.0
+        motion_prompt: Perks ears up and leans smoothly closer to the camera lens with wide sparkling curious eyes, arriving cleanly at the ending closeup frame.
+      - id: dock_home_to_action
+        from_anchor: F_home
+        to_anchor: F_action
+        label_zh: 举起爪爪欢呼
+        label_en: Raise Paws Cheer
+        duration_sec: 3.0
+        motion_prompt: Happily lifts fluffy paws up with cheerful squinting eyes, arriving cleanly at the ending pose.
+    instant_clips:
+      - id: instant_hello
+        intent: hello
+        label_zh: 举小爪招手打招呼
+        label_en: Cute Paw Hello
+        event: chat
+        start_anchor: F_home
+        end_anchor: F_home
+        duration_sec: 5.0
+        motion_prompt: Waves one fluffy paw enthusiastically at the camera with happy sparkling eyes, then puts paw smoothly back down to the ending pose.
+        default_line_zh: 喵呜～欢迎新朋友来本喵的直播间做客，记得摸摸头再走喔！
+        default_line_en: Meow~ Welcome to the stream! Give a wave in chat and stay awhile!
+      - id: instant_gift
+        intent: gift
+        label_zh: 收到小鱼干开心转圈
+        label_en: Treat Gift Celebration
+        event: gift
+        start_anchor: F_home
+        end_anchor: F_home
+        duration_sec: 5.0
+        motion_prompt: Bounces joyfully in seat, claps both fluffy paws together excitedly for treats, and settles cleanly back to the ending posture.
+        default_line_zh: 哇塞是小鱼干和礼物！！本喵开心到原地起飞啦，爱你哟～
+        default_line_en: YAY treats!! You are officially my favorite human ever, thank you!
+      - id: instant_follow
+        intent: follow
+        label_zh: 爪爪盖章感谢关注
+        label_en: Paw Stamp Follow
+        event: follow
+        start_anchor: F_home
+        end_anchor: F_home
+        duration_sec: 5.0
+        motion_prompt: Presses one cute paw playfully toward the camera lens like a paw-stamp approval, then returns smoothly to resting pose.
+        default_line_zh: 盖下本喵的猫爪印章！谢谢关注，以后一起摸鱼呀～
+        default_line_en: Official paw-print stamp of approval! Thanks for the follow!
+      - id: instant_sleepy
+        intent: goodnight
+        label_zh: 揉揉眼睛说晚安
+        label_en: Sleepy Paw Goodnight
+        event: chat
+        start_anchor: F_home
+        end_anchor: F_home
+        duration_sec: 5.0
+        motion_prompt: Gently rubs one eye with a fluffy paw, yawns tiny and cute, waves goodnight softly and returns to resting pose.
+        default_line_zh: 呼噜噜～本喵也有点困啦，大家早点睡，明天继续来撸猫喔！
+        default_line_en: Getting cozy and sleepy~ Sweet dreams everyone, see you tomorrow!
+    live_reply_prompt_template: "Starting from the curious ear-perked closeup, the adorable mascot speaks cheerfully with expressive mouth sync, cute ear twitches, and tiny paw gestures, then leans back smoothly to the desk ending pose."
+    recommended_pacing:
+      idle_sec: 5.0
+      dock_sec: 3.0
+      reply_sec: 5.0

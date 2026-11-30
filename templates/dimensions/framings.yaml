@@ -1,0 +1,60 @@
+framings:
+  - id: vertical_9_16
+    name_zh: 9:16 竖屏直播（抖音 / TikTok / 视频号）
+    name_en: 9:16 Vertical Mobile Live (TikTok / Douyin / Reels)
+    ratio: "9:16"
+    width: 768
+    height: 1344
+    h3_resolution: "720p"
+    image_size_hint: "2k"
+    composition_prompt: "vertical 9:16 portrait framing, subject centered slightly above middle so bottom 25% has clean breathing space for live chat subtitles and right edge stays clear for floating icons"
+    green_screen: false
+    safe_zone_notes: "Bottom 24% reserved for danmaku & subtitle safe zone; right 12% reserved for like/share icons."
+
+  - id: landscape_16_9
+    name_zh: 16:9 横屏演播室（B站 / YouTube / Twitch）
+    name_en: 16:9 Widescreen Studio (YouTube / Twitch / Bilibili)
+    ratio: "16:9"
+    width: 1280
+    height: 720
+    h3_resolution: "720p"
+    image_size_hint: "2k"
+    composition_prompt: "widescreen 16:9 studio framing, subject positioned cleanly on rule-of-thirds center or slight left with balanced desk space on right for overlays"
+    green_screen: false
+    safe_zone_notes: "Left/right margins suitable for chat widgets or presentation slides."
+
+  - id: square_1_1
+    name_zh: 1:1 方形桌宠 / 官网悬浮导购窗
+    name_en: 1:1 Square Corner Widget / Desktop Pet
+    ratio: "1:1"
+    width: 768
+    height: 768
+    h3_resolution: "720p"
+    image_size_hint: "2k"
+    composition_prompt: "balanced 1:1 square closeup framing, generous headroom, clean uncluttered background ideal for corner picture-in-picture overlay"
+    green_screen: false
+    safe_zone_notes: "Rounded-corner PiP friendly; keep face inside inner 70% circle."
+
+  - id: green_screen_9_16
+    name_zh: 9:16 绿幕抠像（OBS 叠加任意背景）
+    name_en: 9:16 Chroma Key Green Screen (OBS Overlay)
+    ratio: "9:16"
+    width: 768
+    height: 1344
+    h3_resolution: "720p"
+    image_size_hint: "2k"
+    composition_prompt: "vertical 9:16 portrait framing against a solid uniform matte chroma-key green (#00B140) seamless studio backdrop with clean subject edge separation and zero green spill on skin or hair"
+    green_screen: true
+    safe_zone_notes: "Designed for OBS Chroma Key filter over product pages, slides, or games."
+
+  - id: green_screen_16_9
+    name_zh: 16:9 绿幕抠像（横屏游戏/PPT叠加）
+    name_en: 16:9 Chroma Key Green Screen (OBS Game/Slide Overlay)
+    ratio: "16:9"
+    width: 1280
+    height: 720
+    h3_resolution: "720p"
+    image_size_hint: "2k"
+    composition_prompt: "widescreen 16:9 framing against a solid uniform matte chroma-key green (#00B140) seamless studio backdrop with clean hair and shoulder edge separation"
+    green_screen: true
+    safe_zone_notes: "Use OBS Chroma Key to float the avatar cleanly in the corner of any desktop or game."

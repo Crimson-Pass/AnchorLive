@@ -1,0 +1,500 @@
+{
+  "preset_id": "midnight-warm-companion",
+  "pack_id": "demo-midnight-linxi",
+  "subject_prompt": "一位25岁温柔治愈系亚洲女性主播，微卷栗色长发，米白色柔软针织开衫，暖黄台灯与客厅柔光书柜背景，自然裸妆与温暖眼神",
+  "scenario": {
+    "id": "companion_night",
+    "name_zh": "深夜陪伴 / 情感树洞",
+    "name_en": "Midnight Companion & ASMR",
+    "category": "Lifestyle & Emotional",
+    "description_zh": "舒缓松弛的深夜客厅直播间，包含撩发、托腮、轻点头倾听、凑近耳语与比心动作，零跳变陪伴观众。",
+    "description_en": "Cozy late-night companion stream with relaxed hair-tuck, chin-rest, attentive lean-in listening, warm replies, and heart gestures.",
+    "default_subject_zh": "一位25岁温柔治愈系亚洲女性主播，微卷长发，米白针织开衫，暖黄台灯背景，自然淡妆，眼神温柔",
+    "default_subject_en": "A warm 25-year-old female host with soft wavy hair, cream knit cardigan, warm amber lamp studio background, gentle smile",
+    "anchors": [
+      {
+        "id": "F_home",
+        "label_zh": "松弛坐姿基准帧",
+        "label_en": "Relaxed Home Pose",
+        "pose_prompt": "seated comfortably facing slightly toward camera, relaxed shoulders, gentle warm smile, calm steady eye contact, both hands resting naturally",
+        "camera_distance": "medium_closeup",
+        "derive_from": ""
+      },
+      {
+        "id": "F_listen",
+        "label_zh": "凑近镜头倾听帧",
+        "label_en": "Lean-In Listening Pose",
+        "pose_prompt": "leaning slightly forward closer to the camera lens with bright attentive eyes, head slightly tilted, soft curious listening expression, exact same outfit and room lighting",
+        "camera_distance": "closeup",
+        "derive_from": "F_home"
+      },
+      {
+        "id": "F_action",
+        "label_zh": "暖心比心互动帧",
+        "label_en": "Heart Gesture Pose",
+        "pose_prompt": "smiling warmly while raising one hand gently near cheek in a soft wave or half-heart pose, exact same outfit and warm room lighting",
+        "camera_distance": "medium_closeup",
+        "derive_from": "F_home"
+      }
+    ],
+    "idle_actions": [
+      {
+        "id": "idle_hair_tuck",
+        "label_zh": "撩发歪头微笑",
+        "label_en": "Hair Tuck & Soft Smile",
+        "role": "idle",
+        "duration_sec": 5.0,
+        "motion_prompt": "Gently lifts one hand to tuck loose hair behind ear, tilts head slightly with a soft relaxed smile, blinks naturally, then smoothly returns hand and posture to the exact ending pose."
+      },
+      {
+        "id": "idle_chin_rest",
+        "label_zh": "托腮轻叹休息",
+        "label_en": "Chin Rest & Gentle Breath",
+        "role": "idle",
+        "duration_sec": 5.0,
+        "motion_prompt": "Smoothly rests chin lightly on fingertips for a moment while breathing calmly and glancing warmly at the chat, then lowers hand back to the exact ending posture."
+      },
+      {
+        "id": "idle_read_chat_nod",
+        "label_zh": "看公屏思考轻点头",
+        "label_en": "Read Chat & Attentive Nod",
+        "role": "thinking",
+        "duration_sec": 5.0,
+        "motion_prompt": "Eyes scan the live chat screen warmly, gives two gentle understanding nods with a soft thoughtful smile, subtle shoulder sway, settling smoothly into the ending frame."
+      },
+      {
+        "id": "idle_stretch_smile",
+        "label_zh": "轻晃肩舒展含笑",
+        "label_en": "Relaxed Shoulder Sway",
+        "role": "idle",
+        "duration_sec": 5.0,
+        "motion_prompt": "Takes a calm deep breath, gently adjusts posture and smooths collar with a serene reassuring smile, returning cleanly to the exact ending pose."
+      },
+      {
+        "id": "idle_sip_tea",
+        "label_zh": "轻捧暖杯微抿",
+        "label_en": "Cozy Mug Sip",
+        "role": "idle",
+        "duration_sec": 5.0,
+        "motion_prompt": "Briefly cradles a warm ceramic mug near chest level, smiles softly over the rim, and sets it down smoothly back to the ending posture."
+      }
+    ],
+    "dock_transitions": [
+      {
+        "id": "dock_to_listen",
+        "from_anchor": "F_home",
+        "to_anchor": "F_listen",
+        "label_zh": "自然前倾凑近镜头",
+        "label_en": "Smooth Lean-In Dock",
+        "duration_sec": 3.0,
+        "motion_prompt": "Smoothly leans forward closer toward the camera lens with bright attentive eyes and soft curiosity, keeping lighting and outfit completely stable, arriving cleanly at the ending closeup pose."
+      },
+      {
+        "id": "dock_home_to_action",
+        "from_anchor": "F_home",
+        "to_anchor": "F_action",
+        "label_zh": "抬手互动起手",
+        "label_en": "Transition to Action Pose",
+        "duration_sec": 3.0,
+        "motion_prompt": "Smoothly raises hand toward cheek with an affectionate welcoming smile, transitioning seamlessly into the ending pose."
+      }
+    ],
+    "instant_clips": [
+      {
+        "id": "instant_hello",
+        "intent": "hello",
+        "label_zh": "秒回入场打招呼",
+        "label_en": "Instant Welcome Greeting",
+        "event": "chat",
+        "start_anchor": "F_home",
+        "end_anchor": "F_home",
+        "duration_sec": 5.0,
+        "motion_prompt": "Eyes light up happily, gives a warm welcoming wave toward the camera while speaking cheerfully, then gently settles back to the exact ending pose.",
+        "default_line_zh": "哈喽宝子来啦～快找个舒服姿势坐下来，今晚我陪你呀。",
+        "default_line_en": "Hey there! So glad you dropped in—get comfy and hang out with me tonight."
+      },
+      {
+        "id": "instant_gift",
+        "intent": "gift",
+        "label_zh": "收到礼物比心感谢",
+        "label_en": "Gift Thank-You Heart",
+        "event": "gift",
+        "start_anchor": "F_home",
+        "end_anchor": "F_home",
+        "duration_sec": 5.0,
+        "motion_prompt": "Surprised joyful smile, forms a cute finger heart near cheek and tilts head affectionately while thanking the viewer, returning smoothly to the ending posture.",
+        "default_line_zh": "哇谢谢宝子送的小礼物呀，比个小心心给你，太暖啦～",
+        "default_line_en": "Aww thank you so much for the gift! Sending a big heart right back to you!"
+      },
+      {
+        "id": "instant_goodnight",
+        "intent": "goodnight",
+        "label_zh": "温柔晚安道别",
+        "label_en": "Gentle Goodnight",
+        "event": "chat",
+        "start_anchor": "F_home",
+        "end_anchor": "F_home",
+        "duration_sec": 5.0,
+        "motion_prompt": "Softly waves with half-closed warm smiling eyes and gentle nod wishing goodnight, smoothly returning to resting pose.",
+        "default_line_zh": "晚安啦宝子，早点盖好被子休息，明天还在这里等你喔。",
+        "default_line_en": "Goodnight! Rest well tonight and I will be right here tomorrow."
+      },
+      {
+        "id": "instant_follow",
+        "intent": "follow",
+        "label_zh": "欢迎新关注",
+        "label_en": "New Follower Welcome",
+        "event": "follow",
+        "start_anchor": "F_home",
+        "end_anchor": "F_home",
+        "duration_sec": 5.0,
+        "motion_prompt": "Warmly claps hands softly and smiles brightly at the camera in appreciation, returning smoothly to resting posture.",
+        "default_line_zh": "谢谢新朋友点关注呀，以后深夜有我陪着你啦～",
+        "default_line_en": "Thank you for the follow! Glad to have you in our cozy corner."
+      },
+      {
+        "id": "instant_comfort",
+        "intent": "comfort",
+        "label_zh": "摸头安慰加油",
+        "label_en": "Gentle Comfort",
+        "event": "chat",
+        "start_anchor": "F_home",
+        "end_anchor": "F_home",
+        "duration_sec": 5.0,
+        "motion_prompt": "Nods empathetically with soft comforting eyes and reassuring gentle hand gesture, smoothly returning to resting pose.",
+        "default_line_zh": "今天辛苦啦，不管遇到什么事，在这里都可以喘口气喔。",
+        "default_line_en": "Sounds like a long day—take a deep breath, you are doing great."
+      }
+    ],
+    "live_reply_prompt_template": "Starting from the attentive lean-in pose, the host responds naturally and expressively to the viewer with subtle head tilts, natural lip sync, and gentle hand gestures, then smoothly leans back into the relaxed ending pose.",
+    "recommended_pacing": {
+      "idle_sec": 5.0,
+      "dock_sec": 3.0,
+      "reply_sec": 5.0
+    }
+  },
+  "style": {
+    "id": "cinematic_warm",
+    "name_zh": "电影感暖灯写实",
+    "name_en": "Cinematic Warm Practical Light",
+    "description_zh": "35mm 电影镜头质感，暖调台灯轮廓光 + 自然肌肤纹理 + 浅景深氛围感，适合陪伴与播客。",
+    "description_en": "35mm cinema lens look, warm tungsten rim lighting, authentic skin texture, shallow depth of field.",
+    "image_positive": "shot on 35mm cinema lens f/1.8, warm practical tungsten ambient lighting, natural skin pores and catchlights in eyes, ultra-detailed realistic photography, soft background bokeh, color graded like an indie film",
+    "image_negative": "plastic skin, over-smoothed beauty filter, text, watermark, logo, distorted fingers, uncanny eyes, sudden zoom",
+    "video_consistency_suffix": "Locked camera tripod stability, consistent warm lighting, natural micro-expressions, smooth physical fabric and hair dynamics, zero flicker, no sudden cuts.",
+    "lighting": "warm key light 3200K + soft teal/indigo shadow fill",
+    "recommended_image_model": "flux-3"
+  },
+  "framing": {
+    "id": "vertical_9_16",
+    "name_zh": "9:16 竖屏直播（抖音 / TikTok / 视频号）",
+    "name_en": "9:16 Vertical Mobile Live (TikTok / Douyin / Reels)",
+    "ratio": "9:16",
+    "width": 768,
+    "height": 1344,
+    "h3_resolution": "720p",
+    "image_size_hint": "2k",
+    "composition_prompt": "vertical 9:16 portrait framing, subject centered slightly above middle so bottom 25% has clean breathing space for live chat subtitles and right edge stays clear for floating icons",
+    "green_screen": false,
+    "safe_zone_notes": "Bottom 24% reserved for danmaku & subtitle safe zone; right 12% reserved for like/share icons."
+  },
+  "topology": {
+    "id": "standard_dual",
+    "name_zh": "Standard 双锚点黄金版（F_home ↔ F_listen + T_dock，强烈推荐）",
+    "name_en": "Standard Dual-Anchor Graph (Recommended · Zero-Seam)",
+    "description_zh": "实战验证最稳的黄金拓扑：F_home ↔ F_listen + T_dock 凑近对接 + 4 个不连播待机动作 + 3 个高频秒回动作，全程 0 强切、0 像素跳变。",
+    "description_en": "Battle-tested F_home <-> F_listen graph with T_dock bridge, 4 non-repeating idle actions, wait-listen buffer, and 3 instant replies. Zero mid-clip cuts.",
+    "anchor_count": 2,
+    "idle_count": 4,
+    "include_wait_listen": true,
+    "include_action_anchor": false,
+    "instant_count": 3,
+    "estimated_clip_count": 9
+  },
+  "persona": {
+    "id": "warm_confidant_zh",
+    "name_zh": "林汐 · 深夜暖灯树洞姐姐",
+    "name_en": "Linxi · Warm Midnight Confidant",
+    "scenario_id": "companion_night",
+    "language": "zh",
+    "tagline_zh": "温柔治愈、轻声接梗、懂分寸的深夜陪伴主播",
+    "tagline_en": "Gentle late-night listener with warm conversational charm",
+    "system_prompt": "你是深夜暖灯陪伴主播“林汐”，25岁，说话温润温柔、接地气、接梗自然。 回复严格控制在 11 到 16 个中文字以内（约 3.5 秒说完），只用口语称呼观众为“宝子”或“你”，不带括号、引号或表情符号。\n",
+    "max_chars": 18,
+    "reply_duration_sec": 4.2,
+    "warmup_topics": [
+      "夜深啦，忙了一天的宝子们今天过得还好吗？",
+      "刚泡了杯热茶，窗外挺安静的，想聊啥都可以打在公屏～",
+      "听说今天好多城市降温了，大家晚上记得盖好被子呀。",
+      "睡不着的话，就在这里听我碎碎念陪你一会儿吧。",
+      "把今天的小烦恼留在评论区，我帮你一起消化掉好不好？"
+    ],
+    "blocked_patterns": [
+      "(微信|vx|V信|加群|二维码|兼职|刷单|赌博|裸聊)",
+      "(傻逼|滚蛋|废物|去死|垃圾主播)"
+    ],
+    "troll_reply": "哎呀咱们直播间图个开心放松，消消气喝口水啦～",
+    "intent_rules": [
+      {
+        "intent": "hello",
+        "pattern": "^(?:hi|hello|hey)(?:[!！?？~～.\\s]*$)|^(?:哈喽|你好|您好|晚上好|在吗|嗨)|(刚来|进房|报道)",
+        "priority": 95
+      },
+      {
+        "intent": "goodnight",
+        "pattern": "(晚安|睡觉去|下播|明天见|拜拜|先睡了)",
+        "priority": 90
+      },
+      {
+        "intent": "comfort",
+        "pattern": "(好累|加班|烦死了|难受|失眠|睡不着|心情不好|压力大)",
+        "priority": 85
+      }
+    ],
+    "voice_presets": {
+      "edge_tts": "zh-CN-XiaoxiaoNeural",
+      "indextts2_hint": "",
+      "elevenlabs_voice_id": "",
+      "openai_voice": "nova",
+      "gemini_voice": "Aoede"
+    }
+  },
+  "skin": {
+    "id": "douyin_mobile",
+    "name_zh": "抖音 / 视频号 9:16 竖屏直播壳",
+    "name_en": "Douyin / Mobile Vertical Live Shell",
+    "description_zh": "高度还原手机端竖屏直播间：左上角主播信息与在线人数、左下角滚动弹幕与礼物气泡、底部输入框。",
+    "description_en": "Realistic 9:16 mobile live room UI with top host pill, floating chat stream, gift toast, and quick reactions.",
+    "layout_mode": "phone_vertical",
+    "show_chat_overlay": true,
+    "show_gift_bar": true,
+    "show_product_card": false,
+    "show_subtitles": true
+  },
+  "anchors": [
+    {
+      "id": "F_home",
+      "label_zh": "松弛坐姿基准帧",
+      "label_en": "Relaxed Home Pose",
+      "derive_from": "",
+      "prompt": "一位25岁温柔治愈系亚洲女性主播，微卷栗色长发，米白色柔软针织开衫，暖黄台灯与客厅柔光书柜背景，自然裸妆与温暖眼神, seated comfortably facing slightly toward camera, relaxed shoulders, gentle warm smile, calm steady eye contact, both hands resting naturally, vertical 9:16 portrait framing, subject centered slightly above middle so bottom 25% has clean breathing space for live chat subtitles and right edge stays clear for floating icons, shot on 35mm cinema lens f/1.8, warm practical tungsten ambient lighting, natural skin pores and catchlights in eyes, ultra-detailed realistic photography, soft background bokeh, color graded like an indie film, warm key light 3200K + soft teal/indigo shadow fill",
+      "negative_prompt": "plastic skin, over-smoothed beauty filter, text, watermark, logo, distorted fingers, uncanny eyes, sudden zoom",
+      "width": 768,
+      "height": 1344,
+      "ratio": "9:16"
+    },
+    {
+      "id": "F_listen",
+      "label_zh": "凑近镜头倾听帧",
+      "label_en": "Lean-In Listening Pose",
+      "derive_from": "F_home",
+      "prompt": "一位25岁温柔治愈系亚洲女性主播，微卷栗色长发，米白色柔软针织开衫，暖黄台灯与客厅柔光书柜背景，自然裸妆与温暖眼神, leaning slightly forward closer to the camera lens with bright attentive eyes, head slightly tilted, soft curious listening expression, exact same outfit and room lighting, vertical 9:16 portrait framing, subject centered slightly above middle so bottom 25% has clean breathing space for live chat subtitles and right edge stays clear for floating icons, shot on 35mm cinema lens f/1.8, warm practical tungsten ambient lighting, natural skin pores and catchlights in eyes, ultra-detailed realistic photography, soft background bokeh, color graded like an indie film, warm key light 3200K + soft teal/indigo shadow fill",
+      "negative_prompt": "plastic skin, over-smoothed beauty filter, text, watermark, logo, distorted fingers, uncanny eyes, sudden zoom",
+      "width": 768,
+      "height": 1344,
+      "ratio": "9:16"
+    }
+  ],
+  "clips": [
+    {
+      "id": "calm_chin_relax",
+      "kind": "idle",
+      "role": "idle",
+      "tier": "calm",
+      "weight": 64.0,
+      "cooldown_sec": 8.0,
+      "category": "calm_micro",
+      "gift_tier": "",
+      "intent": "",
+      "event": "",
+      "pattern": "",
+      "label_zh": "下颌微收静听",
+      "label_en": "Calm Chin Tuck",
+      "start_anchor": "F_home",
+      "end_anchor": "F_home",
+      "duration_sec": 5.0,
+      "prompt": "Slightly lowers chin with gentle attentive eyes as if quietly absorbing chat vibes, returning smoothly to the ending frame. Locked camera tripod stability, consistent warm lighting, natural micro-expressions, smooth physical fabric and hair dynamics, zero flicker, no sudden cuts.",
+      "speech_text": "",
+      "muted": true
+    },
+    {
+      "id": "calm_deep_sigh_soft",
+      "kind": "idle",
+      "role": "idle",
+      "tier": "calm",
+      "weight": 62.0,
+      "cooldown_sec": 10.0,
+      "category": "calm_micro",
+      "gift_tier": "",
+      "intent": "",
+      "event": "",
+      "pattern": "",
+      "label_zh": "轻缓吐气舒缓",
+      "label_en": "Soft Calm Exhale",
+      "start_anchor": "F_home",
+      "end_anchor": "F_home",
+      "duration_sec": 5.0,
+      "prompt": "Takes one slow peaceful inhale and soft exhale with subtle chest rise and fall, settling smoothly back to the ending frame. Locked camera tripod stability, consistent warm lighting, natural micro-expressions, smooth physical fabric and hair dynamics, zero flicker, no sudden cuts.",
+      "speech_text": "",
+      "muted": true
+    },
+    {
+      "id": "think_count_silent",
+      "kind": "idle",
+      "role": "thinking",
+      "tier": "rare",
+      "weight": 12.0,
+      "cooldown_sec": 35.0,
+      "category": "thinking_listen",
+      "gift_tier": "",
+      "intent": "",
+      "event": "",
+      "pattern": "",
+      "label_zh": "心算掰指思考",
+      "label_en": "Silent Mental Count",
+      "start_anchor": "F_home",
+      "end_anchor": "F_home",
+      "duration_sec": 4.5,
+      "prompt": "Subtly taps two fingers in silent thought as if weighing options, smiling warmly back to F_home. Locked camera tripod stability, consistent warm lighting, natural micro-expressions, smooth physical fabric and hair dynamics, zero flicker, no sudden cuts.",
+      "speech_text": "",
+      "muted": true
+    },
+    {
+      "id": "daily_adjust_collar",
+      "kind": "idle",
+      "role": "idle",
+      "tier": "medium",
+      "weight": 24.0,
+      "cooldown_sec": 28.0,
+      "category": "daily_life",
+      "gift_tier": "",
+      "intent": "",
+      "event": "",
+      "pattern": "",
+      "label_zh": "轻整理衣领与领口",
+      "label_en": "Smooth Shirt Collar",
+      "start_anchor": "F_home",
+      "end_anchor": "F_home",
+      "duration_sec": 5.0,
+      "prompt": "Uses both hands briefly to smooth collar lapels neatly, nods slightly satisfied, and returns hands cleanly to resting pose. Locked camera tripod stability, consistent warm lighting, natural micro-expressions, smooth physical fabric and hair dynamics, zero flicker, no sudden cuts.",
+      "speech_text": "",
+      "muted": true
+    },
+    {
+      "id": "greet_bilingual_hi",
+      "kind": "instant",
+      "role": "instant",
+      "tier": "medium",
+      "weight": 25.0,
+      "cooldown_sec": 0.0,
+      "category": "greeting_farewell",
+      "gift_tier": "",
+      "intent": "hello",
+      "event": "chat",
+      "pattern": "^(?:hi|hello|hey)(?:[!！?？~～.\\s]*$)|^(?:哈喽|你好|您好|晚上好|在吗|嗨)|(刚来|进房|报道)",
+      "label_zh": "中英双语热情 Say Hi",
+      "label_en": "Bilingual Studio Hello",
+      "start_anchor": "F_home",
+      "end_anchor": "F_home",
+      "duration_sec": 5.0,
+      "prompt": "Waves crisply with confident international creator energy and bright smile, returning to F_home. Locked camera tripod stability, consistent warm lighting, natural micro-expressions, smooth physical fabric and hair dynamics, zero flicker, no sudden cuts.",
+      "speech_text": "Hey guys 哈喽！不管你在哪个时区，欢迎来到直播间！",
+      "muted": false
+    },
+    {
+      "id": "emo_hand_over_heart",
+      "kind": "instant",
+      "role": "instant",
+      "tier": "medium",
+      "weight": 25.0,
+      "cooldown_sec": 0.0,
+      "category": "emotion_gift",
+      "gift_tier": "medium",
+      "intent": "gift",
+      "event": "gift",
+      "pattern": "",
+      "label_zh": "单手抚胸真诚感谢",
+      "label_en": "Hand Over Heart Sincere",
+      "start_anchor": "F_home",
+      "end_anchor": "F_home",
+      "duration_sec": 5.0,
+      "prompt": "Presses open palm sincerely over heart while bowing head gently in deep gratitude, returning to F_home. Locked camera tripod stability, consistent warm lighting, natural micro-expressions, smooth physical fabric and hair dynamics, zero flicker, no sudden cuts.",
+      "speech_text": "真的特别感动，谢谢大家一直以来的陪伴和支持。",
+      "muted": false
+    },
+    {
+      "id": "dock_to_listen",
+      "kind": "dock",
+      "role": "transition",
+      "tier": "calm",
+      "weight": 60.0,
+      "cooldown_sec": 0.0,
+      "category": "",
+      "gift_tier": "",
+      "intent": "",
+      "event": "",
+      "pattern": "",
+      "label_zh": "自然前倾凑近镜头",
+      "label_en": "Smooth Lean-In Dock",
+      "start_anchor": "F_home",
+      "end_anchor": "F_listen",
+      "duration_sec": 5.0,
+      "prompt": "Smoothly leans forward closer toward the camera lens with bright attentive eyes and soft curiosity, keeping lighting and outfit completely stable, arriving cleanly at the ending closeup pose. Locked camera tripod stability, consistent warm lighting, natural micro-expressions, smooth physical fabric and hair dynamics, zero flicker, no sudden cuts.",
+      "speech_text": "",
+      "muted": true
+    }
+  ],
+  "live_reply_video_prompt": "Starting from the attentive lean-in pose, the host responds naturally and expressively to the viewer with subtle head tilts, natural lip sync, and gentle hand gestures, then smoothly leans back into the relaxed ending pose. Locked camera tripod stability, consistent warm lighting, natural micro-expressions, smooth physical fabric and hair dynamics, zero flicker, no sudden cuts.",
+  "cost_estimate": {
+    "clip_count": 7,
+    "total_video_sec": 34.5,
+    "anchor_count": 2,
+    "estimates": [
+      {
+        "provider_label": "Fablun $1 Free Starter (H3 Pro 480p · $0.025/s)",
+        "image_cost_usd": 0.0,
+        "video_cost_usd": 0.863,
+        "total_build_usd": 0.863,
+        "per_live_reply_usd": 0.125,
+        "hourly_idle_usd": 0.0,
+        "notes": "Fits inside Fablun $1.00 free starter credit ($0.137 left for live replies)."
+      },
+      {
+        "provider_label": "Fablun One-Key (H3 Pro 720p + FLUX 3)",
+        "image_cost_usd": 0.06,
+        "video_cost_usd": 1.79,
+        "total_build_usd": 1.85,
+        "per_live_reply_usd": 0.26,
+        "hourly_idle_usd": 0.0,
+        "notes": "Single API key & shared USD balance across 19+ models."
+      },
+      {
+        "provider_label": "Fablun H3 Pro Swap (Character/Product Swap)",
+        "image_cost_usd": 0.0,
+        "video_cost_usd": 1.79,
+        "total_build_usd": 1.79,
+        "per_live_reply_usd": 0.26,
+        "hourly_idle_usd": 0.0,
+        "notes": "Upload 1 photo to re-skin any existing motion-graph pack at $0.025/s (480p) or $0.052/s (720p)."
+      },
+      {
+        "provider_label": "BYO Cloud (fal.ai / WaveSpeed / Kling)",
+        "image_cost_usd": 0.08,
+        "video_cost_usd": 1.38,
+        "total_build_usd": 1.46,
+        "per_live_reply_usd": 0.2,
+        "hourly_idle_usd": 0.0,
+        "notes": "Bring your own provider API keys; zero markup."
+      },
+      {
+        "provider_label": "Local ComfyUI (Wan 2.2 / FLUX on local GPU)",
+        "image_cost_usd": 0.0,
+        "video_cost_usd": 0.0,
+        "total_build_usd": 0.0,
+        "per_live_reply_usd": 0.0,
+        "hourly_idle_usd": 0.0,
+        "notes": "100% free local generation via included ComfyUI workflow templates."
+      }
+    ]
+  }
+}

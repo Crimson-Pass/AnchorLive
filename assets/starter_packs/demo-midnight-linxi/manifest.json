@@ -1,0 +1,245 @@
+{
+  "version": "1.0.0",
+  "pack_id": "demo-midnight-linxi",
+  "title": "林汐 · 深夜暖灯治愈美女 (Starter)",
+  "scenario_id": "companion_night",
+  "style_id": "cinematic_warm",
+  "framing_id": "vertical_9_16",
+  "topology_id": "standard_dual",
+  "persona_id": "warm_confidant_zh",
+  "skin_id": "douyin_mobile",
+  "ratio": "9:16",
+  "width": 480,
+  "height": 854,
+  "is_demo": true,
+  "render_engine": "gemini:gemini-omni-1.2-flash+native_audio_partial",
+  "primary_anchor": "F_home",
+  "listen_anchor": "F_listen",
+  "anchors": {
+    "F_home": {
+      "id": "F_home",
+      "image_url": "/packs/demo-midnight-linxi/anchors/F_home.png",
+      "width": 480,
+      "height": 854
+    },
+    "F_listen": {
+      "id": "F_listen",
+      "image_url": "/packs/demo-midnight-linxi/anchors/F_listen.png",
+      "width": 480,
+      "height": 854
+    }
+  },
+  "idle_nodes": [
+    {
+      "id": "calm_steady_breath",
+      "label": "平稳呼吸微笑 (Calm)",
+      "role": "idle",
+      "tier": "calm",
+      "weight": 55.0,
+      "cooldown_sec": 8.0,
+      "clip_url": "/packs/demo-midnight-linxi/clips/calm_steady_breath.mp4",
+      "start_anchor": "F_home",
+      "end_anchor": "F_home",
+      "duration_sec": 4.0
+    },
+    {
+      "id": "calm_slow_blink",
+      "label": "柔光轻眨歪头 (Calm)",
+      "role": "idle",
+      "tier": "calm",
+      "weight": 55.0,
+      "cooldown_sec": 8.0,
+      "clip_url": "/packs/demo-midnight-linxi/clips/calm_slow_blink.mp4",
+      "start_anchor": "F_home",
+      "end_anchor": "F_home",
+      "duration_sec": 4.0
+    },
+    {
+      "id": "calm_glance_chat",
+      "label": "扫视公屏微抿唇 (Calm)",
+      "role": "idle",
+      "tier": "calm",
+      "weight": 48.0,
+      "cooldown_sec": 10.0,
+      "clip_url": "/packs/demo-midnight-linxi/clips/calm_glance_chat.mp4",
+      "start_anchor": "F_home",
+      "end_anchor": "F_home",
+      "duration_sec": 5.0
+    },
+    {
+      "id": "calm_relaxed_sway",
+      "label": "微晃肩颈舒缓 (Calm)",
+      "role": "idle",
+      "tier": "calm",
+      "weight": 48.0,
+      "cooldown_sec": 10.0,
+      "clip_url": "/packs/demo-midnight-linxi/clips/calm_relaxed_sway.mp4",
+      "start_anchor": "F_home",
+      "end_anchor": "F_home",
+      "duration_sec": 6.0
+    },
+    {
+      "id": "idle_hair_tuck",
+      "label": "轻拨鬓发柔和律动 (Medium)",
+      "role": "idle",
+      "tier": "medium",
+      "weight": 25.0,
+      "cooldown_sec": 16.0,
+      "clip_url": "/packs/demo-midnight-linxi/clips/idle_hair_tuck.mp4",
+      "start_anchor": "F_home",
+      "end_anchor": "F_home",
+      "duration_sec": 4.0
+    },
+    {
+      "id": "idle_chin_rest",
+      "label": "托腮沉思浅笑 (Medium)",
+      "role": "idle",
+      "tier": "medium",
+      "weight": 22.0,
+      "cooldown_sec": 18.0,
+      "clip_url": "/packs/demo-midnight-linxi/clips/idle_chin_rest.mp4",
+      "start_anchor": "F_home",
+      "end_anchor": "F_home",
+      "duration_sec": 4.0
+    },
+    {
+      "id": "idle_mic_adjust",
+      "label": "轻触调麦小动作 (Medium)",
+      "role": "idle",
+      "tier": "medium",
+      "weight": 22.0,
+      "cooldown_sec": 18.0,
+      "clip_url": "/packs/demo-midnight-linxi/clips/idle_mic_adjust.mp4",
+      "start_anchor": "F_home",
+      "end_anchor": "F_home",
+      "duration_sec": 4.0
+    },
+    {
+      "id": "idle_read_chat_nod",
+      "label": "看公屏思考轻点头 (Thinking)",
+      "role": "thinking",
+      "tier": "medium",
+      "weight": 28.0,
+      "cooldown_sec": 12.0,
+      "clip_url": "/packs/demo-midnight-linxi/clips/idle_read_chat_nod.mp4",
+      "start_anchor": "F_home",
+      "end_anchor": "F_home",
+      "duration_sec": 4.0
+    },
+    {
+      "id": "idle_stretch_smile",
+      "label": "舒展微笑彩蛋 (Rare)",
+      "role": "idle",
+      "tier": "rare",
+      "weight": 10.0,
+      "cooldown_sec": 32.0,
+      "clip_url": "/packs/demo-midnight-linxi/clips/idle_stretch_smile.mp4",
+      "start_anchor": "F_home",
+      "end_anchor": "F_home",
+      "duration_sec": 4.0
+    },
+    {
+      "id": "idle_listen_calm",
+      "label": "凑近托腮静候 (Listen)",
+      "role": "idle",
+      "tier": "calm",
+      "weight": 50.0,
+      "cooldown_sec": 6.0,
+      "clip_url": "/packs/demo-midnight-linxi/clips/idle_listen_calm.mp4",
+      "start_anchor": "F_listen",
+      "end_anchor": "F_listen",
+      "duration_sec": 5.0
+    }
+  ],
+  "dock_transitions": [
+    {
+      "id": "dock_to_listen",
+      "from_anchor": "F_home",
+      "to_anchor": "F_listen",
+      "clip_url": "/packs/demo-midnight-linxi/clips/dock_to_listen.mp4",
+      "duration_sec": 3.0
+    },
+    {
+      "id": "return_to_home",
+      "from_anchor": "F_listen",
+      "to_anchor": "F_home",
+      "clip_url": "/packs/demo-midnight-linxi/clips/return_to_home.mp4",
+      "duration_sec": 3.0
+    }
+  ],
+  "wait_listen": {
+    "id": "wait_listen",
+    "kind": "wait",
+    "clip_url": "/packs/demo-midnight-linxi/clips/wait_listen.mp4",
+    "start_anchor": "F_listen",
+    "end_anchor": "F_listen",
+    "duration_sec": 4.0,
+    "muted": true
+  },
+  "instant_clips": [
+    {
+      "id": "instant_hello_1",
+      "event": "chat",
+      "intent": "hello",
+      "gift_tier": "",
+      "pattern": "^(?:hi|hello|hey)(?:[!！?？~～.\\s]*$)|^(?:哈喽|你好|您好|晚上好|在吗|嗨)|(刚来|进房|报道)",
+      "text": "哈喽宝子来啦，快坐下来陪我聊会儿天吧。",
+      "clip_url": "/packs/demo-midnight-linxi/clips/instant_hello_1.mp4",
+      "start_anchor": "F_home",
+      "end_anchor": "F_home",
+      "duration_sec": 4.1
+    },
+    {
+      "id": "instant_hello_2",
+      "event": "chat",
+      "intent": "hello",
+      "gift_tier": "",
+      "pattern": "^(?:hi|hello|hey)(?:[!！?？~～.\\s]*$)|^(?:哈喽|你好|您好|晚上好|在吗|嗨)|(刚来|进房|报道)",
+      "text": "晚上好呀，刚忙完的话来这里歇口气。",
+      "clip_url": "/packs/demo-midnight-linxi/clips/instant_hello_2.mp4",
+      "start_anchor": "F_home",
+      "end_anchor": "F_home",
+      "duration_sec": 4.1
+    },
+    {
+      "id": "instant_gift_1",
+      "event": "gift",
+      "intent": "gift",
+      "gift_tier": "",
+      "pattern": "(礼物|送你|小心心|玫瑰|火箭|嘉年华|比心|打赏)",
+      "text": "哇谢谢宝子送的礼物，比个小心心给你！",
+      "clip_url": "/packs/demo-midnight-linxi/clips/instant_gift_1.mp4",
+      "start_anchor": "F_home",
+      "end_anchor": "F_home",
+      "duration_sec": 4.1
+    },
+    {
+      "id": "instant_goodnight",
+      "event": "chat",
+      "intent": "goodnight",
+      "gift_tier": "",
+      "pattern": "(晚安|睡觉|下播|明天见|拜拜)",
+      "text": "晚安啦宝子，早点盖好被子休息，明天还在这里等你喔～",
+      "clip_url": "/packs/demo-midnight-linxi/clips/instant_goodnight.mp4",
+      "start_anchor": "F_home",
+      "end_anchor": "F_home",
+      "duration_sec": 4.0
+    }
+  ],
+  "demo_live_replies": [
+    {
+      "id": "demo_live_reply_1",
+      "clip_url": "/packs/demo-midnight-linxi/clips/demo_live_reply_1.mp4",
+      "text": "哈哈看到你的弹幕啦，今晚不管多忙都记得先歇一口气喔～",
+      "duration_sec": "4.0"
+    },
+    {
+      "id": "demo_live_reply_2",
+      "clip_url": "/packs/demo-midnight-linxi/clips/demo_live_reply_2.mp4",
+      "text": "这个梗我接住啦！能在这里陪你聊会儿天超开心的。",
+      "duration_sec": "4.0"
+    }
+  ],
+  "qa_passed": true,
+  "qa_max_mad": 11.3462
+}

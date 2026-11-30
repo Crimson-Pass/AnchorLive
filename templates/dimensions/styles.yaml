@@ -1,0 +1,77 @@
+styles:
+  - id: cinematic_warm
+    name_zh: 电影感暖灯写实
+    name_en: Cinematic Warm Practical Light
+    description_zh: 35mm 电影镜头质感，暖调台灯轮廓光 + 自然肌肤纹理 + 浅景深氛围感，适合陪伴与播客。
+    description_en: 35mm cinema lens look, warm tungsten rim lighting, authentic skin texture, shallow depth of field.
+    image_positive: "shot on 35mm cinema lens f/1.8, warm practical tungsten ambient lighting, natural skin pores and catchlights in eyes, ultra-detailed realistic photography, soft background bokeh, color graded like an indie film"
+    image_negative: "plastic skin, over-smoothed beauty filter, text, watermark, logo, distorted fingers, uncanny eyes, sudden zoom"
+    video_consistency_suffix: "Locked camera tripod stability, consistent warm lighting, natural micro-expressions, smooth physical fabric and hair dynamics, zero flicker, no sudden cuts."
+    lighting: "warm key light 3200K + soft teal/indigo shadow fill"
+    recommended_image_model: "flux-3"
+
+  - id: airy_natural
+    name_zh: 清透日韩自然光
+    name_en: Airy Daylight Natural
+    description_zh: 柔和窗边漫反射日光，干净通透、清新亲切，适合美妆好物、日常分享和英语口语教练。
+    description_en: Soft diffused window daylight, crisp clean tones, fresh friendly look ideal for beauty and lifestyle.
+    image_positive: "clean soft diffused window daylight, Korean editorial lifestyle photography, crisp natural tones, soft airy shadows, fine hair strands, authentic natural expression, 50mm portrait lens"
+    image_negative: "harsh flash, muddy shadows, oversaturated neon, text, watermark, extra limbs, distorted hands"
+    video_consistency_suffix: "Steady camera framing, pure natural daylight consistency, realistic subtle eye blinks and natural mouth motion, zero color shift."
+    lighting: "5500K soft window diffusion"
+    recommended_image_model: "nano-banana-2.1"
+
+  - id: commercial_studio
+    name_zh: 高级商业棚拍
+    name_en: Commercial Studio Softbox
+    description_zh: 干净均匀的柔光箱商业级布光，主体与商品边缘锐利清晰，适合带货、SaaS 客服、汽车房产顾问。
+    description_en: Clean balanced softbox studio lighting with razor-sharp product and presenter clarity for commerce and enterprise.
+    image_positive: "commercial broadcast studio photography, large octagonal softbox key light, clean crisp contrast, sharp focus on presenter and product textures, uncluttered luxury studio set, 8k editorial clarity"
+    image_negative: "cluttered messy desk, lens flare obscuring face, grainy low light, text overlay, watermark, warped packaging"
+    video_consistency_suffix: "Tripod-locked broadcast framing, stable studio exposure, crisp product geometry without warping, smooth hand kinematics."
+    lighting: "5200K studio softbox key + clean rim separation"
+    recommended_image_model: "gpt-image-2"
+
+  - id: anime_25d
+    name_zh: 2.5D 日系精致二次元
+    name_en: 2.5D Anime Illustration
+    description_zh: 细腻日系赛璐璐+半厚涂质感，瞳孔高光与发丝层次丰富，适合 VTuber 与二次元陪伴直播。
+    description_en: High-craft 2.5D anime key visual with luminous eyes, expressive linework, and cel-shaded rim highlights.
+    image_positive: "high-craft 2.5D anime visual style, luminous detailed eyes, clean cel-shaded hair highlights, modern VTuber studio background, crisp line art with soft volumetric glow, studio masterwork illustration"
+    image_negative: "photorealistic photo, blurry low-res, muddy colors, extra fingers, text, watermark, inconsistent outfit"
+    video_consistency_suffix: "Consistent 2.5D anime cel-shading across every frame, smooth hand-drawn-like hair flow, expressive anime eye blinks, locked camera."
+    lighting: "vibrant rim glow + soft key fill"
+    recommended_image_model: "nano-banana-pro"
+
+  - id: pixar_3d_toy
+    name_zh: 3D 皮克斯 / 潮玩渲染
+    name_en: 3D Stylized Toy & Animation
+    description_zh: 柔润次表面散射材质、毛绒微纤维细节与电影级 3D 灯光，适合萌宠 IP、品牌吉祥物与盲盒潮玩。
+    description_en: Tactile 3D animation render with soft subsurface scattering, micro-fur/vinyl detail, and studio global illumination.
+    image_positive: "high-end 3D animated film render, Octane render global illumination, soft tactile fur or matte vinyl toy finish, expressive oversized glossy eyes, warm studio rim lighting, crisp depth of field"
+    image_negative: "flat 2D sketch, creepy uncanny teeth, noisy grain, text, watermark, broken anatomy"
+    video_consistency_suffix: "Consistent 3D CGI rendering quality, smooth squash-and-stretch character animation, stable fur and surface texture, locked tripod camera."
+    lighting: "global illumination with warm key and cool rim"
+    recommended_image_model: "seedream-5.5"
+
+  - id: cyber_neon_y2k
+    name_zh: 赛博霓虹 / 电竞 Y2K
+    name_en: Cyber Neon & Esports Y2K
+    description_zh: 紫青双色霓虹轮廓光 + 暗调质感桌面，视觉记忆点极强，适合游戏陪玩与夜间电台 DJ。
+    description_en: Electric magenta-cyan rim lights over dark moody studio shadows for gaming streamers and late-night DJs.
+    image_positive: "sleek dark esports studio, dual cyan and magenta neon rim lighting, subtle volumetric haze, high-contrast sharp portrait, modern cyberpunk aesthetic, cinematic 35mm lens"
+    image_negative: "flat white office lighting, washed-out gray tones, text, watermark, distorted headset, blurry face"
+    video_consistency_suffix: "Consistent dual-tone neon lighting without strobing, stable headset and mic geometry, locked camera frame, crisp motion."
+    lighting: "cyan key rim + magenta backlight on dark charcoal backdrop"
+    recommended_image_model: "flux-3"
+
+  - id: plush_mascot
+    name_zh: 温暖毛绒绘本风
+    name_en: Cozy Plush Storybook
+    description_zh: 极具治愈感的毛绒纹理与柔焦童话书屋氛围，零审核风险且男女老少通吃。
+    description_en: Heartwarming tactile plush and storybook studio aesthetic with zero likeness risk and instant emotional appeal.
+    image_positive: "tactile handcrafted plush felt and soft fur aesthetic, cozy miniature studio desk with warm fairy lights, gentle dreamy bokeh, charming expressive button or glossy eyes, ultra-clean composition"
+    image_negative: "scary horror doll, gritty dark grime, text, watermark, sharp metallic clutter"
+    video_consistency_suffix: "Gentle cozy motion, soft plush fabric stability, steady warm fairy-light background, zero flickering, locked camera."
+    lighting: "warm golden fairy lights + soft bounce fill"
+    recommended_image_model: "h3-image"

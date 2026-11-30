@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AnchorLive Stage · Interactive Live Stream</title>
+  <link rel="stylesheet" href="/static/css/stage.css" />
+</head>
+<body class="skin-douyin_mobile">
+  <header class="stage-bar" id="stageBar">
+    <div class="bar-left">
+      <a class="back-link" href="/">← Studio</a>
+      <select id="packSelect"></select>
+      <select id="skinSelect"></select>
+    </div>
+    <div class="bar-center">
+      <div class="mode-switcher" id="modeSwitcher">
+        <button type="button" class="mode-pill active" id="modeSwitchPreset" data-mode="preset_only">模式 1 · 纯预设即玩</button>
+        <button type="button" class="mode-pill" id="modeSwitchLive" data-mode="live_model">模式 2 · 自由弹幕</button>
+      </div>
+      <button type="button" class="pill-btn provider-status-btn" id="btnStageProviders">⚙️ 连接模型 (未连接)</button>
+    </div>
+    <div class="bar-right">
+      <button class="pill-btn" id="btnUnlockAudio">🔊 Enable Audio</button>
+      <button class="pill-btn" id="btnToggleHud">HUD: ON</button>
+      <button class="pill-btn" id="btnCopyObs">Copy OBS URL</button>
+    </div>
+  </header>
+
+  <main class="stage-workspace">
+    <!-- Video Stage Frame (adapts to skin) -->
+    <section class="stage-frame" id="stageFrame">
+      <div class="video-stack" id="videoStack">
+        <video id="vidA" playsinline muted preload="auto"></video>
+        <video id="vidB" playsinline muted preload="auto"></video>
+
+        <!-- Top Host Pill (shown on mobile/studio skins) -->
+        <div class="overlay-top" id="overlayTop">
+          <div class="top-main-row">
+            <div class="host-pill douyin-host-card">
+              <img class="host-avatar" id="hostAvatar" alt="" />
+              <div class="host-meta">
+                <div class="host-name-row">
+                  <span class="host-name" id="hostTitle">AnchorLive Demo</span>
+                  <span class="follow-pill" id="followPill">+ 关注</span>
+                </div>
+                <div class="host-sub-row">
+                  <span class="live-dot"></span>
+                  <span class="host-likes" id="hostLikes">本场点赞 6.8万</span>
+                </div>
+              </div>
+            </div>
+            <div class="top-right-group">
+              <span class="viewer-pill" id="viewerCount">1.2k</span>
+            </div>
+          </div>
+          <div class="top-badge-row">
+            <span class="rank-pill">小时榜 · LIVE</span>
+            <span class="stage-tag" id="stageTag">Idle · F_home</span>
+          </div>
+        </div>
+
+        <!-- Subtitle Bar -->
+        <div class="subtitle-box" id="subtitleBox"></div>
+
+        <!-- Product Card Overlay (ecommerce_card / corner_widget) -->
+        <div class="product-card" id="productCard">
+          <div class="prod-badge">Link #1 · Flash Deal</div>
+          <div class="prod-name">Featured Studio Item</div>
+          <button class="prod-cta" id="btnTriggerCta">Ask Price / Buy</button>
+        </div>
+
+        <!-- Floating Danmaku Feed & Rising Hearts -->
+        <div class="bottom-scrim" id="bottomScrim"></div>
+        <div class="chat-feed" id="chatFeed"></div>
+        <div class="hearts-layer" id="heartsLayer"></div>
+        <div class="douyin-bottom-bar" id="douyinBottomBar">
+          <button type="button" class="dy-say-btn" id="btnQuickSay">说点什么...</button>
+          <div class="dy-actions">
+            <button type="button" class="dy-icon-btn dy-rose" id="btnQuickRose" title="送玫瑰">🌹</button>
+            <button type="button" class="dy-icon-btn dy-gift" id="btnQuickGift" title="送礼物">🎁</button>
+            <button type="button" class="dy-icon-btn dy-heart" id="btnQuickHeart" title="点赞">♥</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Telemetry HUD -->
+      <aside class="telemetry-hud" id="telemetryHud">
+        <div class="hud-title">State-Graph Telemetry</div>
+        <div class="hud-row"><span>Anchor</span><code id="hudAnchor">F_home</code></div>
+        <div class="hud-row"><span>Node</span><code id="hudNode">-</code></div>
+        <div class="hud-row"><span>Kind</span><code id="hudKind">idle</code></div>
+        <div class="hud-row"><span>Tier</span><code id="hudTier">calm</code></div>
+        <div class="hud-row"><span>Cooldowns</span><code id="hudCooldowns">0</code></div>
+        <div class="hud-row"><span>Pending</span><code id="hudPending">none</code></div>
+        <div class="hud-row"><span>In Dock</span><code id="hudDock">false</code></div>
+        <div class="hud-row"><span>Last Cut</span><code id="hudCut">0 ms</code></div>
+      </aside>
+    </section>
+
+    <!-- Interactive Danmaku Control Dock (hidden in /obs or obs_clean) -->
+    <section class="control-dock" id="controlDock">
+      <div class="mode-banner" id="modeBanner">
+        <span id="modeBannerText">当前为 <strong>模式 1（纯预设零模型体验）</strong>：点下方预设按钮或发弹幕即可 0ms 瞬时互动。</span>
+        <button type="button" class="banner-action" id="btnBannerConnect">连接模型解锁模式 2 →</button>
+      </div>
+      <div class="quick-triggers-wrap">
+        <div class="quick-triggers" id="quickTriggers">
+          <button class="qbtn" data-event="chat" data-text="哈喽晚上好呀！">👋 晚上好 (0ms)</button>
+          <button class="qbtn" data-event="gift" data-text="送你一朵小玫瑰！">🎁 送玫瑰 (0ms)</button>
+          <button class="qbtn" data-event="cta" data-text="一号链接多少钱？">🛒 问价格</button>
+        </div>
+        <button class="qbtn accent" id="btnForceLive">✨ 触发倾听回复 (T_dock → F_listen → F_home)</button>
+      </div>
+      <form class="chat-form" id="chatForm">
+        <input id="chatUser" type="text" value="Alex" maxlength="20" placeholder="User" />
+        <input id="chatInput" type="text" placeholder="发送弹幕（模式 1 匹配预设 · 模式 2 实时 AI 生成）..." />
+        <button class="send-btn" type="submit">Send</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- In-Stage Model Connection Modal (Mode 2 Setup) -->
+  <dialog class="stage-modal" id="stageProviderModal">
+    <form method="dialog" class="stage-modal-card">
+      <div class="stage-modal-head">
+        <h3>连接你的视频 &amp; 对话模型（开启模式 2 自由弹幕）</h3>
+        <button class="stage-close-x" value="cancel">✕</button>
+      </div>
+      <p class="stage-modal-desc">
+        继续复用当前预设美女形象，填好你自己的视频模型 Key 即可对任意弹幕实时生成说话回复视频。
+        使用 <strong>Fablun</strong>（<code>fablun.com</code>）新账号自带 <strong>$1.00 免费额度</strong>，480p 档约够 <strong>8 轮真实自由对话</strong>；也支持 fal / Kling / MiniMax / Vidu / Gemini / 本地 ComfyUI。
+      </p>
+      <div class="stage-modal-grid">
+        <div class="sfield">
+          <label>视频生成平台 (Video Provider)</label>
+          <select id="stVidProvider">
+            <option value="fablun">fablun (一站式 H3 Pro / MAGI-2 / Seedance / Kling)</option>
+            <option value="fal">fal (FAL_KEY)</option>
+            <option value="wavespeed">wavespeed (WAVESPEED_API_KEY)</option>
+            <option value="kling">kling (KLING_API_KEY)</option>
+            <option value="minimax">minimax (MINIMAX_API_KEY)</option>
+            <option value="vidu">vidu (VIDU_API_KEY)</option>
+            <option value="gemini">gemini (Omni 1.2 Flash / Veo 3.1)</option>
+            <option value="comfyui">comfyui (本地 Wan 2.2 $0)</option>
+          </select>
+        </div>
+        <div class="sfield">
+          <label>视频模型 &amp; 分辨率</label>
+          <div class="srow-2">
+            <input id="stVidModel" type="text" value="h3-pro" />
+            <select id="stVidRes"><option value="480p">480p ($0.125/次 · 推荐)</option><option value="720p">720p ($0.26/次)</option></select>
+          </div>
+        </div>
+        <div class="sfield sfull" id="stVidBaseWrap" hidden>
+          <label>ComfyUI / 视频服务地址 (Video Base URL)</label>
+          <input id="stVidBase" type="text" placeholder="http://127.0.0.1:8188" />
+        </div>
+        <div class="sfield sfull">
+          <label>Video API Key（留空保留现有 / ComfyUI 无需填写 / <span id="stFablunTip">支持 `npx -y fablun login`</span>）</label>
+          <input id="stVidKey" type="password" placeholder="粘贴你的 Fablun / fal / Kling / Gemini API Key" />
+        </div>
+        <div class="sfield">
+          <label>对话模型 (LLM Provider)</label>
+          <select id="stLlmProvider">
+            <option value="openai_compat">openai_compat (DeepSeek / OpenAI / Ollama)</option>
+            <option value="gemini">gemini (Google Gemini)</option>
+          </select>
+        </div>
+        <div class="sfield">
+          <label>LLM Base URL &amp; Model</label>
+          <div class="srow-2 srow-llm">
+            <input id="stLlmBase" type="text" value="https://api.deepseek.com/v1" />
+            <input id="stLlmModel" type="text" value="deepseek-chat" />
+          </div>
+        </div>
+        <div class="sfield sfull">
+          <label>LLM API Key（可选：不填也可先用人设兜底文案 + 免费 Edge-TTS 发声）</label>
+          <input id="stLlmKey" type="password" placeholder="粘贴 DeepSeek / OpenAI / Gemini API Key" />
+        </div>
+        <div class="sfield">
+          <label>语音合成 (TTS Provider)</label>
+          <select id="stTtsProvider">
+            <option value="edge_tts">edge_tts (免费零 Key 中文声线)</option>
+            <option value="gemini_tts">gemini_tts (Gemini 语音合成)</option>
+            <option value="indextts2">indextts2 (声音克隆)</option>
+            <option value="elevenlabs">elevenlabs</option>
+            <option value="fish">fish</option>
+            <option value="openai">openai</option>
+          </select>
+        </div>
+        <div class="sfield">
+          <label>TTS 音色</label>
+          <input id="stTtsVoice" type="text" value="zh-CN-XiaoxiaoNeural" />
+        </div>
+        <div class="sfield sfull" id="stTtsKeyWrap" hidden>
+          <label>TTS API Key（若使用 gemini_tts 可留空复用 Gemini Key）</label>
+          <input id="stTtsKey" type="password" placeholder="粘贴 ElevenLabs / Fish / OpenAI / Gemini Key" />
+        </div>
+      </div>
+      <div class="stage-test-log" id="stProviderTestLog" hidden></div>
+      <div class="stage-modal-foot">
+        <button class="pill-btn" id="btnTestStageProviders" type="button">测试连接 (0消费)</button>
+        <button class="pill-btn" value="cancel">取消</button>
+        <button class="send-btn" id="btnSaveStageProviders" type="button">保存并开启模式 2</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="/static/js/stage.js"></script>
+</body>
+</html>

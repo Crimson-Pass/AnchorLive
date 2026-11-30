@@ -1,0 +1,68 @@
+# AnchorLive Configuration Example
+# Copy to config.yaml or configure directly via the Web Studio UI (http://127.0.0.1:8780).
+# Environment variables (e.g. FABLUN_API_KEY, FAL_KEY, OPENAI_API_KEY, GEMINI_API_KEY) override values below.
+
+server:
+  host: "127.0.0.1"
+  port: 8780
+  default_pack: "demo-midnight-linxi"
+
+providers:
+  # ---------------------------------------------------------------------------
+  # 1. Image Provider (anchor frames F_home / F_listen / outfit variants)
+  # Options: fablun | fal | openai | gemini | comfyui
+  # Tip: Use "fablun" + `npx fablun login` (auto-reads ~/.config/fablun/config.json)
+  #      to share 1 key & balance across H3 Image, FLUX 3, GPT Image 2, Nano Banana,
+  #      H3 Pro Video, MAGI-2, Seedance 2.5, Kling 4.0, and Veo 3.1.
+  # ---------------------------------------------------------------------------
+  image:
+    provider: "fablun"
+    model: "flux-3"                # fablun: h3-image | flux-3 | gpt-image-2 | nano-banana-2.1 | nano-banana-pro | seedream-5.5
+    api_key: ""                    # Optional if FABLUN_API_KEY or ~/.config/fablun/config.json exists
+    base_url: "https://fablun.com"
+
+  # ---------------------------------------------------------------------------
+  # 2. Video Provider (first+last frame state-graph clips + live danmaku replies)
+  # Options: fablun | fal | wavespeed | kling | minimax | vidu | gemini | comfyui
+  # ---------------------------------------------------------------------------
+  video:
+    provider: "fablun"
+    model: "h3-pro"                # fablun: h3-pro | h3-standard | magi-2 | seedance-2.5 | kling-4.0 | veo-3.1 | gemini-omni-1.2-flash
+    api_key: ""                    # Optional if FABLUN_API_KEY or ~/.config/fablun/config.json exists
+    base_url: "https://fablun.com"
+    resolution: "720p"
+    # For local GPU ComfyUI users ($0 per clip):
+    # provider: "comfyui"
+    # base_url: "http://127.0.0.1:8188"
+    # workflow: "templates/comfyui/wan22_flf2v.json"
+
+  # ---------------------------------------------------------------------------
+  # 3. LLM Provider (danmaku reply brain — any OpenAI-compatible or Gemini API)
+  # Options: openai_compat | gemini
+  # ---------------------------------------------------------------------------
+  llm:
+    provider: "openai_compat"
+    model: "deepseek-chat"         # or gpt-4o-mini | gemini-2.5-flash | qwen2.5:14b (Ollama)
+    base_url: "https://api.deepseek.com/v1"
+    api_key: ""                    # Or set OPENAI_API_KEY / DEEPSEEK_API_KEY
+    timeout_sec: 7.0
+
+  # ---------------------------------------------------------------------------
+  # 4. TTS Provider (voice synthesis)
+  # Options: edge_tts (free default) | indextts2 | elevenlabs | fish | openai | gemini_tts
+  # ---------------------------------------------------------------------------
+  tts:
+    provider: "edge_tts"
+    voice: "zh-CN-XiaoxiaoNeural"
+    api_key: ""
+    ref_audio_path: ""             # For IndexTTS-2 / Fish Audio voice cloning
+    emo_audio_path: ""             # Optional emotional reference for IndexTTS-2
+
+live:
+  warmup_interval_sec: 28
+  max_queue_size: 20
+  auto_fallback_to_demo_reply: true
+
+obs:
+  default_skin: "obs_clean"
+  show_subtitles: true

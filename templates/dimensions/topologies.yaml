@@ -1,0 +1,36 @@
+topologies:
+  - id: lite_star
+    name_zh: Lite 轻量单锚点（省预算快速试水）
+    name_en: Lite Single-Anchor Star (Low Budget)
+    description_zh: 1 个核心枢纽帧 F_home，包含 3 个不重复待机动作 + 2 个秒回动作。建包成本最低，适合轻量客服与快速验证。
+    description_en: 1 anchor frame (F_home) with 3 distinct idle loops and 2 instant clips. Lowest build cost for quick validation.
+    anchor_count: 1
+    idle_count: 3
+    include_wait_listen: false
+    include_action_anchor: false
+    instant_count: 2
+    estimated_clip_count: 5
+
+  - id: standard_dual
+    name_zh: Standard 双锚点黄金版（F_home ↔ F_listen + T_dock，强烈推荐）
+    name_en: Standard Dual-Anchor Graph (Recommended · Zero-Seam)
+    description_zh: 实战验证最稳的黄金拓扑：F_home ↔ F_listen + T_dock 凑近对接 + 4 个不连播待机动作 + 3 个高频秒回动作，全程 0 强切、0 像素跳变。
+    description_en: Battle-tested F_home <-> F_listen graph with T_dock bridge, 4 non-repeating idle actions, wait-listen buffer, and 3 instant replies. Zero mid-clip cuts.
+    anchor_count: 2
+    idle_count: 4
+    include_wait_listen: true
+    include_action_anchor: false
+    instant_count: 3
+    estimated_clip_count: 9
+
+  - id: pro_tri_anchor
+    name_zh: Pro 三锚点全能版（增设 F_action 专属特写/引导位）
+    name_en: Pro Tri-Anchor Graph (Full Showcase & Hype)
+    description_zh: 在双锚点基础上增加第 3 个业务锚点 F_action（如举品展示 / 比心 / 划重点），配全套 5 动作待机与 4+ 秒回动作，表现力拉满。
+    description_en: Adds a dedicated 3rd business anchor (F_action for product closeups, hype cheers, or CTA pointing) with 5 idle actions and 4+ instant clips.
+    anchor_count: 3
+    idle_count: 5
+    include_wait_listen: true
+    include_action_anchor: true
+    instant_count: 4
+    estimated_clip_count: 13

@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AnchorLive Studio · 6-Dimension AI Live-Avatar Hub</title>
+  <link rel="stylesheet" href="/static/css/studio.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-dot"></div>
+      <div>
+        <span class="brand-title">AnchorLive</span>
+        <span class="brand-sub">零跳变 AI 直播工作台</span>
+      </div>
+    </div>
+    <nav class="nav-links">
+      <a class="nav-pill active" href="/">三种体验入口</a>
+      <a class="nav-pill" href="/stage?mode=preset_only">直播舞台 (Stage)</a>
+      <a class="nav-pill" href="/obs?skin=obs_clean" target="_blank">OBS 纯净推流源 ↗</a>
+    </nav>
+    <div class="provider-badges" id="providerBadges">
+      <button class="badge-btn" id="btnOpenProviders">⚙️ 连接模型 / API</button>
+    </div>
+  </header>
+
+  <main class="studio-shell">
+    <!-- Minimal Focused Welcome -->
+    <section class="welcome-head">
+      <h1>选择你的使用方式</h1>
+      <p>新用户建议先点 <strong>模式 1（推荐）</strong> 零配置体验完整直播间，再按需接入模型或深度定制。</p>
+    </section>
+
+    <!-- 3-Mode Onboarding Strip (Clean Landing View) -->
+    <section class="three-modes-strip" id="threeModesStrip">
+      <div class="mode-card is-recommended">
+        <div class="mode-card-top">
+          <span class="mode-tag mode-1">模式 1（推荐）· 纯预设即玩</span>
+          <span class="mode-cost">$0 · 零模型 Key</span>
+        </div>
+        <h3>打开即播 · 点按钮 / 弹幕 0ms 互动</h3>
+        <p>内置 3 位高颜值直播间预设美女（林汐 / 乔安 / 星瞳 Kiko）。无需任何 API Key，点击预设反应按钮或发常见弹幕立即有回应。</p>
+        <div class="mode-card-actions">
+          <a class="btn btn-primary" href="/stage?mode=preset_only">立即开播体验 →</a>
+          <button type="button" class="btn btn-ghost" id="btnToggleStarters">查看 3 位预设主播 ▾</button>
+        </div>
+      </div>
+
+      <div class="mode-card">
+        <div class="mode-card-top">
+          <span class="mode-tag mode-2">模式 2 · 预设形象 + 自接模型</span>
+          <span class="mode-cost" id="mode2StatusBadge">未连接视频模型</span>
+        </div>
+        <h3>复用预设美女 · 自由发射弹幕实时生成</h3>
+        <p>直接复用现有预设主播，只需填入你的视频模型（Fablun 新号 $1 免费额度 480p 可实时聊 ~8 轮）+ 对话 LLM。</p>
+        <div class="mode-card-actions">
+          <button type="button" class="btn btn-primary" id="btnMode2Connect">⚙️ 连接我的模型</button>
+          <a class="btn btn-ghost" href="/stage?mode=live_model">进入自由弹幕台</a>
+        </div>
+      </div>
+
+      <div class="mode-card">
+        <div class="mode-card-top">
+          <span class="mode-tag mode-3">模式 3 · 全定制主播工坊</span>
+          <span class="mode-cost">6 维度 + 188 动作 + 模型</span>
+        </div>
+        <h3>自定角色 / 商品 · 自由组装或单图换人</h3>
+        <p>自定义场景、画风、人设与 188 动作库，或用 Fablun H3 Pro 上传 1 张照片无损换人换品，搭配自有模型生成整包。</p>
+        <div class="mode-card-actions">
+          <button type="button" class="btn btn-ghost" id="btnMode3Custom">进入定制工坊 ↓</button>
+          <button type="button" class="btn btn-ghost" id="btnOpenSwap">1 张图换脸/换品</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Collapsible 3 Beauty Starter Showcase Strip (Expanded on demand) -->
+    <section class="starter-drawer" id="starterDrawer" hidden>
+      <div class="drawer-head">
+        <span>内置 3 位直播间美女示范主播（点击直接进房或单图换装）</span>
+        <button type="button" class="btn-link-muted" id="btnCloseStarters">收起 ↑</button>
+      </div>
+      <div class="starter-showcase" id="starterShowcase"></div>
+    </section>
+
+    <!-- Collapsible Mode 3 Full Customizer Workbench (Hidden on clean landing) -->
+    <section class="mode3-workspace" id="mode3Workspace" hidden>
+      <div class="drawer-head">
+        <span><strong>模式 3 定制工坊</strong> · 6 大维度 × 16 套预设 × 188 动作库 × 实时报价</span>
+        <button type="button" class="btn-link-muted" id="btnCollapseMode3">收起定制工坊 ↑</button>
+      </div>
+      <div class="workspace-grid">
+      <div class="left-pane">
+        <div class="pane-tabs">
+          <button class="tab-btn active" data-tab="presets">16 One-Click Presets</button>
+          <button class="tab-btn" data-tab="custom">6-Dimension Customizer</button>
+          <button class="tab-btn" data-tab="actions">Motion Library (188+ 动作库)</button>
+          <button class="tab-btn" data-tab="packs">Built Packs &amp; QA</button>
+        </div>
+
+        <!-- Tab 1: Presets -->
+        <div class="tab-panel active" id="tab-presets">
+          <div class="filter-bar">
+            <select id="filterScenario"><option value="">All Scenarios (8)</option></select>
+            <select id="filterStyle"><option value="">All Styles (7)</option></select>
+            <select id="filterFraming"><option value="">All Ratios (5)</option></select>
+            <input id="filterSearch" type="search" placeholder="Search presets (e.g. cat, ecommerce, tiktok, 1:1)..." />
+          </div>
+          <div class="preset-grid" id="presetGrid"></div>
+        </div>
+
+        <!-- Tab 2: 6-Dimension Customizer -->
+        <div class="tab-panel" id="tab-custom">
+          <div class="composer-grid">
+            <div class="field">
+              <label>1. Scenario &amp; Motion Graph (场景拓扑)</label>
+              <select id="dimScenario"></select>
+            </div>
+            <div class="field">
+              <label>2. Visual Style (视觉画风)</label>
+              <select id="dimStyle"></select>
+            </div>
+            <div class="field">
+              <label>3. Framing &amp; Ratio (画幅机位)</label>
+              <select id="dimFraming"></select>
+            </div>
+            <div class="field">
+              <label>4. Graph Tier (状态机档位)</label>
+              <select id="dimTopology"></select>
+            </div>
+            <div class="field">
+              <label>5. Persona &amp; Voice (人设与声线)</label>
+              <select id="dimPersona"></select>
+            </div>
+            <div class="field">
+              <label>6. Stage Skin (直播间皮肤)</label>
+              <select id="dimSkin"></select>
+            </div>
+          </div>
+          <div class="field full">
+            <label>Custom Avatar / Product Subject Prompt (可选自定义形象描述)</label>
+            <textarea id="customSubject" rows="3" placeholder="Leave blank to use preset default, or describe your custom character / product..."></textarea>
+          </div>
+          <div class="field full row-inline">
+            <div>
+              <label>Target Pack ID</label>
+              <input id="customPackId" type="text" placeholder="my-custom-streamer" />
+            </div>
+            <button class="btn btn-primary" id="btnCompileCustom">Compile Blueprint &amp; Estimate Cost</button>
+          </div>
+        </div>
+
+        <!-- Tab 3: Motion Library Picker -->
+        <div class="tab-panel" id="tab-actions">
+          <div class="pack-size-bar">
+            <span class="pack-size-label">Quick Action Bundles:</span>
+            <button class="btn btn-ghost size-btn" data-pack-size="starter_1usd">🎁 $1 Free Credit (7 动作 · $0.86)</button>
+            <button class="btn btn-ghost size-btn" data-pack-size="lite">Lite (6 动作)</button>
+            <button class="btn btn-ghost size-btn" data-pack-size="standard">Standard (12 动作)</button>
+            <button class="btn btn-ghost size-btn" data-pack-size="ultra">Ultra (22 动作)</button>
+            <button class="btn btn-ghost" id="btnClearActions">Clear Custom Pick</button>
+            <span class="selected-count" id="selectedActionCount">Using scenario default</span>
+          </div>
+          <div class="filter-bar action-filters">
+            <select id="actionFilterCat"><option value="">All Categories (8)</option></select>
+            <select id="actionFilterTier">
+              <option value="">All Tiers</option>
+              <option value="calm">Calm (65% weight)</option>
+              <option value="medium">Medium (25% weight)</option>
+              <option value="rare">Rare (10% weight)</option>
+            </select>
+            <select id="actionFilterKind">
+              <option value="">All Kinds</option>
+              <option value="idle">Idle Loops</option>
+              <option value="instant">Instant Triggers</option>
+              <option value="wait">Wait Listen</option>
+              <option value="dock">Dock Transitions</option>
+            </select>
+            <input id="actionFilterSearch" type="search" placeholder="Search 188+ motions (e.g. 撩发, 咖啡, 礼物, cat, cart)..." />
+          </div>
+          <label class="checkbox-row" style="margin-bottom:10px">
+            <input type="checkbox" id="actionCompatOnly" checked />
+            <span>Show only motions compatible with current scenario</span>
+          </label>
+          <div class="action-grid" id="actionGrid"></div>
+        </div>
+
+        <!-- Tab 4: Built Packs -->
+        <div class="tab-panel" id="tab-packs">
+          <div class="pack-list" id="packList"></div>
+        </div>
+      </div>
+
+      <!-- Right Pane: Live Compiled Blueprint Inspector & Builder -->
+      <aside class="right-pane">
+        <div class="inspector-card">
+          <div class="inspector-head">
+            <div>
+              <span class="eyebrow">COMPILED BLUEPRINT</span>
+              <h2 id="bpTitle">Select a preset or compile a custom graph</h2>
+            </div>
+            <span class="pill-ratio" id="bpRatio">9:16</span>
+          </div>
+
+          <div class="graph-diagram" id="graphDiagram"></div>
+
+          <div class="cost-box" id="costBox"></div>
+
+          <div class="clip-preview-list" id="clipList"></div>
+
+          <div class="build-actions">
+            <label class="checkbox-row">
+              <input type="checkbox" id="chkDryRun" checked />
+              <span>Dry Run first (export blueprint JSON &amp; verify prompts with $0 spend)</span>
+            </label>
+            <div class="btn-row">
+              <button class="btn btn-primary" id="btnBuildPack">Build Pack</button>
+              <button class="btn btn-ghost" id="btnOpenStageWithPreset">Preview in Stage</button>
+            </div>
+            <pre class="build-log" id="buildLog">Ready. Select any preset on the left to inspect its compiled prompts, anchors, and cost breakdown.</pre>
+          </div>
+        </div>
+      </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- Provider Modal -->
+  <dialog class="modal" id="modalProviders">
+    <form method="dialog" class="modal-card">
+      <div class="modal-head">
+        <h3>4-Layer Pluggable Provider Config</h3>
+        <button class="close-x" value="cancel">✕</button>
+      </div>
+      <div class="fablun-callout">
+        <div>
+          <strong>Recommended Fast Path · Fablun Unified API</strong>
+          <p>Run <code>npx -y fablun login</code> in terminal to claim <strong>$1.00 free H3 Pro credit</strong>, or paste your <code>FABLUN_API_KEY</code> below. Works seamlessly with FLUX 3, GPT Image 2, H3 Pro, MAGI-2, Seedance 2.5, Kling 4.0 &amp; Veo 3.1.</p>
+        </div>
+        <span class="status-chip" id="fablunStatusChip">Checking...</span>
+      </div>
+      <div class="modal-grid">
+        <div class="field">
+          <label>Image Provider</label>
+          <select id="cfgImgProvider">
+            <option value="fablun">fablun (One-Key: FLUX 3 / H3 Image / GPT Image 2 / Nano Banana)</option>
+            <option value="fal">fal (BYO FAL_KEY)</option>
+            <option value="openai">openai (BYO OPENAI_API_KEY)</option>
+            <option value="gemini">gemini (BYO GEMINI_API_KEY)</option>
+            <option value="comfyui">comfyui (Local GPU $0)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Image Model</label>
+          <input id="cfgImgModel" type="text" value="flux-3" />
+        </div>
+        <div class="field full">
+          <label>Image API Key (optional if env / ~/.config/fablun/config.json set)</label>
+          <input id="cfgImgKey" type="password" placeholder="Leave blank to keep existing or use CLI auth" />
+        </div>
+
+        <div class="field">
+          <label>Video Provider</label>
+          <select id="cfgVidProvider">
+            <option value="fablun">fablun (One-Key: H3 Pro / MAGI-2 / Seedance 2.5 / Kling 4.0)</option>
+            <option value="fal">fal (BYO FAL_KEY)</option>
+            <option value="wavespeed">wavespeed (BYO WAVESPEED_API_KEY)</option>
+            <option value="kling">kling (BYO KLING_API_KEY)</option>
+            <option value="minimax">minimax (BYO MINIMAX_API_KEY)</option>
+            <option value="vidu">vidu (BYO VIDU_API_KEY)</option>
+            <option value="gemini">gemini (Omni 1.2 Flash / Veo 3.1)</option>
+            <option value="comfyui">comfyui (Local Wan 2.2 FLF2V $0)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Video Model &amp; Resolution</label>
+          <div class="row-2">
+            <input id="cfgVidModel" type="text" value="h3-pro" />
+            <select id="cfgVidRes"><option value="480p">480p ($0.125/次 · 推荐)</option><option value="720p">720p ($0.26/次)</option></select>
+          </div>
+        </div>
+        <div class="field full">
+          <label>Video API Key</label>
+          <input id="cfgVidKey" type="password" placeholder="Leave blank to keep existing or use CLI auth" />
+        </div>
+
+        <div class="field">
+          <label>LLM Provider</label>
+          <select id="cfgLlmProvider">
+            <option value="openai_compat">openai_compat (OpenAI / DeepSeek / Ollama)</option>
+            <option value="gemini">gemini (Google Gemini)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>LLM Base URL &amp; Model</label>
+          <div class="row-2">
+            <input id="cfgLlmBase" type="text" value="https://api.deepseek.com/v1" />
+            <input id="cfgLlmModel" type="text" value="deepseek-chat" />
+          </div>
+        </div>
+        <div class="field full">
+          <label>LLM API Key</label>
+          <input id="cfgLlmKey" type="password" placeholder="Optional for local Ollama" />
+        </div>
+
+        <div class="field">
+          <label>TTS Provider</label>
+          <select id="cfgTtsProvider">
+            <option value="edge_tts">edge_tts (Free Zero-Key Default)</option>
+            <option value="gemini_tts">gemini_tts (Gemini Speech)</option>
+            <option value="indextts2">indextts2 (fal Dual-Ref Clone)</option>
+            <option value="elevenlabs">elevenlabs</option>
+            <option value="fish">fish</option>
+            <option value="openai">openai</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>TTS Voice</label>
+          <input id="cfgTtsVoice" type="text" value="zh-CN-XiaoxiaoNeural" />
+        </div>
+        <div class="field full" id="cfgTtsKeyWrap" hidden>
+          <label>TTS API Key (gemini_tts can reuse GEMINI_API_KEY)</label>
+          <input id="cfgTtsKey" type="password" placeholder="Optional TTS API key" />
+        </div>
+      </div>
+      <pre class="build-log" id="providerTestLog" hidden style="margin-bottom:10px"></pre>
+      <div class="modal-foot">
+        <button class="btn btn-ghost" id="btnTestProviders" type="button">Test Connection ($0)</button>
+        <button class="btn btn-ghost" value="cancel">Close</button>
+        <button class="btn btn-primary" id="btnSaveProviders" type="button">Save Config</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Fablun H3 Pro Swap Modal -->
+  <dialog class="modal" id="modalSwap">
+    <form method="dialog" class="modal-card">
+      <div class="modal-head">
+        <h3>Fablun H3 Pro · 1-Photo Character / Product Swap</h3>
+        <button class="close-x" value="cancel">✕</button>
+      </div>
+      <p class="modal-desc">
+        Pick any existing motion-graph pack (even the built-in demo!) and upload <strong>1 photo</strong>.
+        Fablun <code>h3-pro</code> ($0.025/s 480p · $0.052/s 720p) preserves the exact zero-seam motion graph while swapping in your avatar or product.
+      </p>
+      <div class="modal-grid">
+        <div class="field">
+          <label>Source Motion Pack</label>
+          <select id="swapSourcePack"></select>
+        </div>
+        <div class="field">
+          <label>New Target Pack ID</label>
+          <input id="swapTargetPack" type="text" value="my-swapped-avatar" />
+        </div>
+        <div class="field">
+          <label>Swap Mode</label>
+          <select id="swapMode">
+            <option value="character_swap">character_swap (Replace Host Identity)</option>
+            <option value="preserve_scene">preserve_scene (Swap Product / Prop Only)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Target Object (for preserve_scene)</label>
+          <input id="swapTargetObj" type="text" placeholder="e.g. serum bottle, earbuds case" />
+        </div>
+        <div class="field">
+          <label>Output Resolution &amp; Rate</label>
+          <select id="swapResolution">
+            <option value="480p">480p ($0.025/s · 推荐节省额度)</option>
+            <option value="720p">720p ($0.052/s · 高清)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Reference Photo (PNG / JPG / WebP)</label>
+          <input id="swapFile" type="file" accept="image/*" />
+        </div>
+      </div>
+      <div class="fablun-callout" id="swapCostNotice" style="margin-bottom:10px">
+        <div id="swapCostText">正在计算源动作包时长与预计费用...</div>
+        <span class="status-chip" id="swapFablunChip">Checking...</span>
+      </div>
+      <pre class="build-log" id="swapLog">Upload a photo and click Run Swap.</pre>
+      <div class="modal-foot">
+        <button class="btn btn-ghost" value="cancel">Close</button>
+        <button class="btn btn-primary" id="btnRunSwap" type="button">Run H3 Pro Swap</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="/static/js/studio.js"></script>
+</body>
+</html>
