@@ -12,7 +12,7 @@
   "width": 480,
   "height": 854,
   "is_demo": true,
-  "render_engine": "gemini:gemini-omni-1.1-flash+gemini-3.8-flash-tts",
+  "render_engine": "vertex:gemini-omni-1.2-flash+native_audio",
   "primary_anchor": "F_home",
   "listen_anchor": "F_listen",
   "anchors": {
@@ -35,8 +35,8 @@
       "label": "平稳呼吸静坐 (Calm)",
       "role": "idle",
       "tier": "calm",
-      "weight": 65.0,
-      "cooldown_sec": 0.0,
+      "weight": 55.0,
+      "cooldown_sec": 8.0,
       "clip_url": "/packs/demo-beauty-joanne/clips/calm_steady_breath.mp4",
       "start_anchor": "F_home",
       "end_anchor": "F_home",
@@ -47,20 +47,44 @@
       "label": "清透微笑眨眼 (Calm)",
       "role": "idle",
       "tier": "calm",
-      "weight": 65.0,
-      "cooldown_sec": 0.0,
+      "weight": 55.0,
+      "cooldown_sec": 8.0,
       "clip_url": "/packs/demo-beauty-joanne/clips/calm_slow_blink.mp4",
       "start_anchor": "F_home",
       "end_anchor": "F_home",
       "duration_sec": 4.0
     },
     {
+      "id": "calm_scan_chat",
+      "label": "看弹幕温柔浅笑 (Calm)",
+      "role": "idle",
+      "tier": "calm",
+      "weight": 48.0,
+      "cooldown_sec": 10.0,
+      "clip_url": "/packs/demo-beauty-joanne/clips/calm_scan_chat.mp4",
+      "start_anchor": "F_home",
+      "end_anchor": "F_home",
+      "duration_sec": 5.0
+    },
+    {
+      "id": "calm_cardigan_poise",
+      "label": "仪态端庄甜笑 (Calm)",
+      "role": "idle",
+      "tier": "calm",
+      "weight": 48.0,
+      "cooldown_sec": 10.0,
+      "clip_url": "/packs/demo-beauty-joanne/clips/calm_cardigan_poise.mp4",
+      "start_anchor": "F_home",
+      "end_anchor": "F_home",
+      "duration_sec": 6.0
+    },
+    {
       "id": "idle_product_turn",
-      "label": "轻抬精华瓶展示 (Medium)",
+      "label": "轻抬手整理展示 (Medium)",
       "role": "idle",
       "tier": "medium",
       "weight": 25.0,
-      "cooldown_sec": 12.0,
+      "cooldown_sec": 16.0,
       "clip_url": "/packs/demo-beauty-joanne/clips/idle_product_turn.mp4",
       "start_anchor": "F_home",
       "end_anchor": "F_home",
@@ -68,12 +92,24 @@
     },
     {
       "id": "idle_desk_organize",
-      "label": "整理桌面美妆品 (Medium)",
+      "label": "整理桌面微调仪态 (Medium)",
       "role": "idle",
       "tier": "medium",
-      "weight": 25.0,
-      "cooldown_sec": 12.0,
+      "weight": 22.0,
+      "cooldown_sec": 18.0,
       "clip_url": "/packs/demo-beauty-joanne/clips/idle_desk_organize.mp4",
+      "start_anchor": "F_home",
+      "end_anchor": "F_home",
+      "duration_sec": 4.0
+    },
+    {
+      "id": "idle_count_fingers",
+      "label": "温柔比划卖点手势 (Medium)",
+      "role": "idle",
+      "tier": "medium",
+      "weight": 22.0,
+      "cooldown_sec": 18.0,
+      "clip_url": "/packs/demo-beauty-joanne/clips/idle_count_fingers.mp4",
       "start_anchor": "F_home",
       "end_anchor": "F_home",
       "duration_sec": 4.0
@@ -82,9 +118,9 @@
       "id": "idle_read_chat_nod",
       "label": "看公屏思考轻点头 (Thinking)",
       "role": "thinking",
-      "tier": "calm",
-      "weight": 30.0,
-      "cooldown_sec": 8.0,
+      "tier": "medium",
+      "weight": 28.0,
+      "cooldown_sec": 12.0,
       "clip_url": "/packs/demo-beauty-joanne/clips/idle_read_chat_nod.mp4",
       "start_anchor": "F_home",
       "end_anchor": "F_home",
@@ -92,15 +128,27 @@
     },
     {
       "id": "idle_stretch_smile",
-      "label": "自信微笑展示 (Rare)",
+      "label": "元气元光甜笑彩蛋 (Rare)",
       "role": "idle",
       "tier": "rare",
       "weight": 10.0,
-      "cooldown_sec": 25.0,
+      "cooldown_sec": 32.0,
       "clip_url": "/packs/demo-beauty-joanne/clips/idle_stretch_smile.mp4",
       "start_anchor": "F_home",
       "end_anchor": "F_home",
       "duration_sec": 4.0
+    },
+    {
+      "id": "idle_listen_calm",
+      "label": "举精华瓶静候互动 (Listen)",
+      "role": "idle",
+      "tier": "calm",
+      "weight": 50.0,
+      "cooldown_sec": 6.0,
+      "clip_url": "/packs/demo-beauty-joanne/clips/idle_listen_calm.mp4",
+      "start_anchor": "F_listen",
+      "end_anchor": "F_listen",
+      "duration_sec": 5.0
     }
   ],
   "dock_transitions": [
@@ -109,6 +157,13 @@
       "from_anchor": "F_home",
       "to_anchor": "F_listen",
       "clip_url": "/packs/demo-beauty-joanne/clips/dock_to_listen.mp4",
+      "duration_sec": 3.0
+    },
+    {
+      "id": "return_to_home",
+      "from_anchor": "F_listen",
+      "to_anchor": "F_home",
+      "clip_url": "/packs/demo-beauty-joanne/clips/return_to_home.mp4",
       "duration_sec": 3.0
     }
   ],
@@ -123,54 +178,90 @@
   },
   "instant_clips": [
     {
-      "id": "instant_hello",
+      "id": "instant_hello_1",
       "event": "chat",
       "intent": "hello",
       "gift_tier": "",
       "pattern": "^(?:hi|hello|hey)(?:[!！?？~～.\\s]*$)|^(?:哈喽|你好|您好|晚上好|在吗|嗨)|(刚来|进房|报道)",
-      "text": "欢迎新进直播间的宝子，今天一号链接精华买一送多超划算！",
-      "clip_url": "/packs/demo-beauty-joanne/clips/instant_hello.mp4",
+      "text": "欢迎新进直播间的姐妹，点个关注领福利哦！",
+      "clip_url": "/packs/demo-beauty-joanne/clips/instant_hello_1.mp4",
       "start_anchor": "F_home",
       "end_anchor": "F_home",
-      "duration_sec": 4.0
+      "duration_sec": 4.1
     },
     {
-      "id": "instant_gift",
+      "id": "instant_hello_2",
+      "event": "chat",
+      "intent": "hello",
+      "gift_tier": "",
+      "pattern": "^(?:hi|hello|hey)(?:[!！?？~～.\\s]*$)|^(?:哈喽|你好|您好|晚上好|在吗|嗨)|(刚来|进房|报道)",
+      "text": "哈喽宝子晚上好呀，今晚专场护肤超划算！",
+      "clip_url": "/packs/demo-beauty-joanne/clips/instant_hello_2.mp4",
+      "start_anchor": "F_home",
+      "end_anchor": "F_home",
+      "duration_sec": 4.1
+    },
+    {
+      "id": "instant_gift_1",
       "event": "gift",
       "intent": "gift",
       "gift_tier": "",
       "pattern": "(礼物|送你|小心心|玫瑰|火箭|嘉年华|比心|打赏)",
-      "text": "谢谢宝子点赞送礼！加购的姐妹优先安排顺丰发货喔！",
-      "clip_url": "/packs/demo-beauty-joanne/clips/instant_gift.mp4",
+      "text": "谢谢宝子点赞送礼！加购的姐妹优先发货哦。",
+      "clip_url": "/packs/demo-beauty-joanne/clips/instant_gift_1.mp4",
       "start_anchor": "F_home",
       "end_anchor": "F_home",
-      "duration_sec": 4.0
+      "duration_sec": 4.1
     },
     {
-      "id": "instant_cta",
+      "id": "instant_gift_2",
+      "event": "gift",
+      "intent": "gift",
+      "gift_tier": "",
+      "pattern": "(礼物|送你|小心心|玫瑰|火箭|嘉年华|比心|打赏)",
+      "text": "收到玫瑰啦超开心，今天给宝子们加送赠品！",
+      "clip_url": "/packs/demo-beauty-joanne/clips/instant_gift_2.mp4",
+      "start_anchor": "F_home",
+      "end_anchor": "F_home",
+      "duration_sec": 4.1
+    },
+    {
+      "id": "instant_cta_1",
       "event": "cta",
       "intent": "price_cta",
       "gift_tier": "",
       "pattern": "(多少钱|价格|怎么买|链接|几号|优惠|有券)",
-      "text": "价格已经锁在左下角一号链接啦，拍一发三限时福利喔！",
-      "clip_url": "/packs/demo-beauty-joanne/clips/instant_cta.mp4",
+      "text": "价格已经锁在左下角一号链接啦，拍一发三限时特惠！",
+      "clip_url": "/packs/demo-beauty-joanne/clips/instant_cta_1.mp4",
       "start_anchor": "F_home",
       "end_anchor": "F_home",
-      "duration_sec": 4.0
+      "duration_sec": 4.1
+    },
+    {
+      "id": "instant_cta_2",
+      "event": "cta",
+      "intent": "price_cta",
+      "gift_tier": "",
+      "pattern": "(多少钱|价格|怎么买|链接|几号|优惠|有券)",
+      "text": "左下角一号链接领券立减，库存不多手慢无哦！",
+      "clip_url": "/packs/demo-beauty-joanne/clips/instant_cta_2.mp4",
+      "start_anchor": "F_home",
+      "end_anchor": "F_home",
+      "duration_sec": 4.1
     }
   ],
   "demo_live_replies": [
     {
       "id": "demo_live_reply_1",
       "clip_url": "/packs/demo-beauty-joanne/clips/demo_live_reply_1.mp4",
-      "text": "宝子问得太准啦！这款精华上脸特别清爽不黏腻，敏敏肌放心冲。",
-      "duration_sec": "4.0"
+      "text": "宝子问得太准啦，这款精华上脸特别清爽不黏腻，敏敏肌放心冲。",
+      "duration_sec": "5.1"
     },
     {
       "id": "demo_live_reply_2",
       "clip_url": "/packs/demo-beauty-joanne/clips/demo_live_reply_2.mp4",
-      "text": "一号链接现在拍立减还送旅行装，库存不多先领券锁单喔！",
-      "duration_sec": "4.0"
+      "text": "左下角一号链接现在拍立减还送旅行装，库存不多先锁单喔！",
+      "duration_sec": "5.1"
     }
   ],
   "qa_passed": true,

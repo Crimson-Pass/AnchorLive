@@ -31,7 +31,8 @@ def test_three_beauty_starter_packs_and_colab_notebook(tmp_path: Path):
         mpath = pack_dir / "manifest.json"
         assert mpath.is_file()
         mdata = json.loads(mpath.read_text(encoding="utf-8"))
-        threshold = 28.0 if str(mdata.get("render_engine") or "").startswith("gemini:") else 3.0
+        engine = str(mdata.get("render_engine") or "")
+        threshold = 28.0 if engine.startswith(("gemini:", "vertex:")) else 3.0
         report = audit_pack(pack_dir, mad_threshold=threshold)
         assert report.passed is True
         assert report.clip_count >= 11

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import asyncio
 import base64
+import subprocess
 import time
 import wave
 from pathlib import Path
@@ -350,6 +351,302 @@ class GeminiVideoProvider(GeminiBase, VideoProvider):
                         task_id=op_name,
                         elapsed_sec=round(time.perf_counter() - t0, 3),
                     )
+
+
+class VertexAIVideoProvider(VideoProvider):
+    """Vertex AI video generation via gcloud OAuth (Gemini Omni Interactions + Veo 3.1 LRO)."""
+
+    name = "vertex_ai"
+
+    def __init__(
+        self,
+        *,
+        project_id: str,
+        location: str = "us-central1",
+        model: str = "gemini-omni-1.2-flash",
+        access_token: str = "",
+        transport: httpx.AsyncBaseTransport | None = None,
+    ) -> None:
+        self.project_id = (project_id or "").strip()
+        self.location = (location or "us-central1").strip()
+        self.model = (model or "gemini-omni-1.2-flash").strip()
+        self._explicit_token = (access_token or "").strip()
+        self._cached_token = ""
+        self._token_fetched_at = 0.0
+        self._transport = transport
+
+    def _get_access_token(self) -> str:
+        if self._explicit_token:
+            return self._explicit_token
+        now = time.monotonic()
+        if self._cached_token and (now - self._token_fetched_at) < 2700.0:
+            return self._cached_token
+        try:
+            tok = subprocess.check_output(["gcloud", "auth", "print-access-token"], text=True).strip()
+        except Exception as exc:
+            raise ProviderError(f"Failed to obtain gcloud OAuth access token: {exc}", provider="vertex_ai") from exc
+        if not tok:
+            raise ProviderError("gcloud auth print-access-token returned empty token.", provider="vertex_ai")
+        self._cached_token = tok
+        self._token_fetched_at = now
+        return tok
+
+    def _headers(self) -> dict[str, str]:
+        if not self.project_id:
+            raise ProviderError("Vertex AI project_id is not configured.", provider="vertex_ai")
+        return {
+            "Authorization": f"Bearer {self._get_access_token()}",
+            "x-goog-user-project": self.project_id,
+            "Content-Type": "application/json",
+        }
+
+    async def _post_with_retry(
+        self,
+        client: httpx.AsyncClient,
+        url: str,
+        *,
+        json_body: dict,
+    ) -> httpx.Response:
+        last_exc: Exception | None = None
+        for attempt in range(3):
+            try:
+                resp = await client.post(url, headers=self._headers(), json=json_body)
+                if resp.status_code >= 500 and attempt < 2:
+                    await asyncio.sleep(3.0 * (attempt + 1))
+                    continue
+                return resp
+            except (httpx.ConnectError, httpx.ReadTimeout, httpx.RemoteProtocolError) as exc:
+                last_exc = exc
+                if attempt < 2:
+                    await asyncio.sleep(3.0 * (attempt + 1))
+                    continue
+                raise
+        assert last_exc is not None
+        raise last_exc
+
+    async def _generate_omni_video(
+        self,
+        *,
+        prompt: str,
+        first_frame: Path | str,
+        last_frame: Path | str | None,
+        output_path: Path,
+        duration_sec: float,
+        resolution: str,
+        ratio: str,
+    ) -> MediaResult:
+        t0 = time.perf_counter()
+        first_b64 = base64.b64encode(Path(first_frame).read_bytes()).decode("ascii")
+        input_parts: list[dict] = [{"type": "image", "data": first_b64, "mime_type": "image/png"}]
+        has_last = last_frame is not None and Path(last_frame).is_file()
+        if has_last:
+            last_b64 = base64.b64encode(Path(last_frame).read_bytes()).decode("ascii")
+            input_parts.append({"type": "image", "data": last_b64, "mime_type": "image/png"})
+        input_parts.append({"type": "text", "text": GeminiVideoProvider._build_omni_prompt(prompt, first_frame, last_frame)})
+
+        max_dur = 10 if has_last else 15
+        dur_int = max(3, min(max_dur, int(round(duration_sec))))
+        res_norm = (resolution or "720p").lower().strip()
+        if res_norm not in {"360p", "720p", "1080p", "4k"}:
+            res_norm = "720p"
+
+        body = {
+            "model": self.model,
+            "input": input_parts,
+            "response_format": {
+                "type": "video",
+                "aspect_ratio": ratio if ratio in {"16:9", "9:16"} else "9:16",
+                "duration": f"{dur_int}s",
+                "resolution": res_norm,
+            },
+        }
+        bases = [
+            f"https://aiplatform.googleapis.com/v1beta1/projects/{self.project_id}/locations/global",
+            f"https://{self.location}-aiplatform.googleapis.com/v1beta1/projects/{self.project_id}/locations/{self.location}",
+        ]
+        async with httpx.AsyncClient(timeout=180.0, transport=self._transport) as client:
+            used_base = bases[0]
+            resp = await self._post_with_retry(client, f"{used_base}/interactions", json_body=body)
+            if resp.status_code == 404:
+                used_base = bases[1]
+                resp = await self._post_with_retry(client, f"{used_base}/interactions", json_body=body)
+            if resp.status_code >= 400:
+                raise ProviderError(
+                    f"Vertex AI Omni video error {resp.status_code}: {resp.text[:400]}",
+                    provider="vertex_ai",
+                )
+            data = resp.json()
+            iid = str(data.get("id") or "")
+            while str(data.get("status") or "").lower() in {"queued", "in_progress"} and iid:
+                await asyncio.sleep(3.0)
+                poll = await client.get(f"{used_base}/interactions/{iid}", headers=self._headers())
+                if poll.status_code >= 400:
+                    raise ProviderError(
+                        f"Vertex AI Omni poll error {poll.status_code}: {poll.text[:350]}",
+                        provider="vertex_ai",
+                    )
+                data = poll.json()
+
+            raw_bytes, uri = GeminiVideoProvider._extract_omni_video_payload(data)
+            if raw_bytes is None and uri:
+                dl_url = uri if uri.startswith("http") else f"{used_base}/{uri.lstrip('/')}"
+                dl = await client.get(dl_url, headers=self._headers(), follow_redirects=True)
+                dl.raise_for_status()
+                raw_bytes = dl.content
+
+            if not raw_bytes:
+                raise ProviderError(f"Vertex AI Omni finished without video payload: {str(data)[:300]}", provider="vertex_ai")
+            output_path.parent.mkdir(parents=True, exist_ok=True)
+            output_path.write_bytes(raw_bytes)
+            return MediaResult(
+                path=output_path,
+                remote_url=uri,
+                provider="vertex_ai",
+                model=self.model,
+                task_id=iid,
+                elapsed_sec=round(time.perf_counter() - t0, 3),
+            )
+
+    async def _generate_veo_video(
+        self,
+        *,
+        prompt: str,
+        first_frame: Path | str,
+        last_frame: Path | str | None,
+        output_path: Path,
+        duration_sec: float,
+        resolution: str,
+        ratio: str,
+        generate_audio: bool,
+    ) -> MediaResult:
+        t0 = time.perf_counter()
+        first_b64 = base64.b64encode(Path(first_frame).read_bytes()).decode("ascii")
+        instance: dict = {
+            "prompt": prompt,
+            "image": {"bytesBase64Encoded": first_b64, "mimeType": "image/png"},
+        }
+        if last_frame is not None and Path(last_frame).is_file():
+            last_b64 = base64.b64encode(Path(last_frame).read_bytes()).decode("ascii")
+            instance["lastFrame"] = {"bytesBase64Encoded": last_b64, "mimeType": "image/png"}
+
+        if duration_sec <= 4.5:
+            dur_int = 4
+        elif duration_sec <= 6.5:
+            dur_int = 6
+        else:
+            dur_int = 8
+        res_norm = (resolution or "720p").lower().strip()
+        if res_norm not in {"720p", "1080p", "4k"}:
+            res_norm = "720p"
+
+        model_base = (
+            f"https://{self.location}-aiplatform.googleapis.com/v1/projects/{self.project_id}"
+            f"/locations/{self.location}/publishers/google/models/{self.model}"
+        )
+        body = {
+            "instances": [instance],
+            "parameters": {
+                "aspectRatio": ratio if ratio in {"16:9", "9:16"} else "9:16",
+                "durationSeconds": dur_int,
+                "resolution": res_norm,
+                "generateAudio": bool(generate_audio),
+                "sampleCount": 1,
+            },
+        }
+        async with httpx.AsyncClient(timeout=180.0, transport=self._transport) as client:
+            resp = await self._post_with_retry(client, f"{model_base}:predictLongRunning", json_body=body)
+            if resp.status_code >= 400:
+                raise ProviderError(
+                    f"Vertex AI Veo error {resp.status_code}: {resp.text[:400]}",
+                    provider="vertex_ai",
+                )
+            op_name = str(resp.json().get("name") or "")
+            if not op_name:
+                raise ProviderError("Vertex AI Veo operation missing name.", provider="vertex_ai")
+
+            deadline = time.monotonic() + 300.0
+            while True:
+                if time.monotonic() > deadline:
+                    raise ProviderError(f"Vertex AI Veo timed out waiting for {op_name}", provider="vertex_ai")
+                await asyncio.sleep(4.0)
+                poll = await self._post_with_retry(
+                    client,
+                    f"{model_base}:fetchPredictOperation",
+                    json_body={"operationName": op_name},
+                )
+                if poll.status_code >= 400:
+                    raise ProviderError(
+                        f"Vertex AI Veo poll error {poll.status_code}: {poll.text[:350]}",
+                        provider="vertex_ai",
+                    )
+                op = poll.json()
+                if op.get("done"):
+                    if op.get("error"):
+                        raise ProviderError(f"Vertex AI Veo operation failed: {op['error']}", provider="vertex_ai")
+                    r = op.get("response") or {}
+                    videos = r.get("videos") or (r.get("generateVideoResponse") or {}).get("generatedSamples") or []
+                    if not videos:
+                        raise ProviderError(f"Vertex AI Veo finished without videos: {str(op)[:350]}", provider="vertex_ai")
+                    v0 = videos[0]
+                    raw_bytes: bytes | None = None
+                    uri = ""
+                    if isinstance(v0, dict):
+                        if v0.get("bytesBase64Encoded"):
+                            raw_bytes = base64.b64decode(v0["bytesBase64Encoded"])
+                        elif isinstance(v0.get("video"), dict) and v0["video"].get("uri"):
+                            uri = str(v0["video"]["uri"])
+                        elif v0.get("gcsUri"):
+                            uri = str(v0["gcsUri"])
+                    if raw_bytes is None and uri.startswith("http"):
+                        dl = await client.get(uri, headers=self._headers(), follow_redirects=True)
+                        dl.raise_for_status()
+                        raw_bytes = dl.content
+                    if not raw_bytes:
+                        raise ProviderError(f"Vertex AI Veo output missing bytes: {str(v0)[:300]}", provider="vertex_ai")
+                    output_path.parent.mkdir(parents=True, exist_ok=True)
+                    output_path.write_bytes(raw_bytes)
+                    return MediaResult(
+                        path=output_path,
+                        remote_url=uri,
+                        provider="vertex_ai",
+                        model=self.model,
+                        task_id=op_name,
+                        elapsed_sec=round(time.perf_counter() - t0, 3),
+                    )
+
+    async def generate_video(
+        self,
+        *,
+        prompt: str,
+        first_frame: Path | str,
+        last_frame: Path | str | None,
+        output_path: Path,
+        duration_sec: float = 5.0,
+        resolution: str = "720p",
+        ratio: str = "9:16",
+        generate_audio: bool = False,
+        seed: int = -1,
+    ) -> MediaResult:
+        if self.model.startswith("gemini-omni"):
+            return await self._generate_omni_video(
+                prompt=prompt,
+                first_frame=first_frame,
+                last_frame=last_frame,
+                output_path=output_path,
+                duration_sec=duration_sec,
+                resolution=resolution,
+                ratio=ratio,
+            )
+        return await self._generate_veo_video(
+            prompt=prompt,
+            first_frame=first_frame,
+            last_frame=last_frame,
+            output_path=output_path,
+            duration_sec=duration_sec,
+            resolution=resolution,
+            ratio=ratio,
+            generate_audio=generate_audio,
+        )
 
 
 class GeminiTTSProvider(GeminiBase, TTSProvider):

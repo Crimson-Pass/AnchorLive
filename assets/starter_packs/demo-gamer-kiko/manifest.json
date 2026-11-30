@@ -12,7 +12,7 @@
   "width": 480,
   "height": 854,
   "is_demo": true,
-  "render_engine": "gemini:gemini-omni-1.1-flash+gemini-3.8-flash-tts",
+  "render_engine": "vertex:gemini-omni-1.2-flash+native_audio",
   "primary_anchor": "F_home",
   "listen_anchor": "F_listen",
   "anchors": {
@@ -35,8 +35,8 @@
       "label": "平稳呼吸待机 (Calm)",
       "role": "idle",
       "tier": "calm",
-      "weight": 65.0,
-      "cooldown_sec": 0.0,
+      "weight": 55.0,
+      "cooldown_sec": 8.0,
       "clip_url": "/packs/demo-gamer-kiko/clips/calm_steady_breath.mp4",
       "start_anchor": "F_home",
       "end_anchor": "F_home",
@@ -47,32 +47,68 @@
       "label": "霓虹眨眼微晃 (Calm)",
       "role": "idle",
       "tier": "calm",
-      "weight": 65.0,
-      "cooldown_sec": 0.0,
+      "weight": 55.0,
+      "cooldown_sec": 8.0,
       "clip_url": "/packs/demo-gamer-kiko/clips/calm_slow_blink.mp4",
       "start_anchor": "F_home",
       "end_anchor": "F_home",
       "duration_sec": 4.0
     },
     {
+      "id": "calm_screen_peek",
+      "label": "瞄屏幕盯战绩 (Calm)",
+      "role": "idle",
+      "tier": "calm",
+      "weight": 48.0,
+      "cooldown_sec": 10.0,
+      "clip_url": "/packs/demo-gamer-kiko/clips/calm_screen_peek.mp4",
+      "start_anchor": "F_home",
+      "end_anchor": "F_home",
+      "duration_sec": 5.0
+    },
+    {
+      "id": "calm_beat_groove",
+      "label": "随节拍轻点下巴 (Calm)",
+      "role": "idle",
+      "tier": "calm",
+      "weight": 48.0,
+      "cooldown_sec": 10.0,
+      "clip_url": "/packs/demo-gamer-kiko/clips/calm_beat_groove.mp4",
+      "start_anchor": "F_home",
+      "end_anchor": "F_home",
+      "duration_sec": 6.0
+    },
+    {
       "id": "idle_headset_vibe",
-      "label": "轻扶耳机律动 (Medium)",
+      "label": "轻碰脖间耳机 (Medium)",
       "role": "idle",
       "tier": "medium",
       "weight": 25.0,
-      "cooldown_sec": 12.0,
+      "cooldown_sec": 16.0,
       "clip_url": "/packs/demo-gamer-kiko/clips/idle_headset_vibe.mp4",
       "start_anchor": "F_home",
       "end_anchor": "F_home",
       "duration_sec": 4.0
     },
     {
+      "id": "idle_hair_flip",
+      "label": "轻拨银紫挑染短发 (Medium)",
+      "role": "idle",
+      "tier": "medium",
+      "weight": 22.0,
+      "cooldown_sec": 18.0,
+      "clip_url": "/packs/demo-gamer-kiko/clips/idle_hair_flip.mp4",
+      "start_anchor": "F_home",
+      "end_anchor": "F_home",
+      "duration_sec": 5.0
+    },
+    {
       "id": "idle_controller_sway",
       "label": "松弛切换重心 (Medium)",
       "role": "idle",
       "tier": "medium",
-      "weight": 25.0,
-      "cooldown_sec": 12.0,
+      "weight": 22.0,
+      "cooldown_sec": 18.0,
       "clip_url": "/packs/demo-gamer-kiko/clips/idle_controller_sway.mp4",
       "start_anchor": "F_home",
       "end_anchor": "F_home",
@@ -80,11 +116,11 @@
     },
     {
       "id": "idle_read_chat_nod",
-      "label": "看公屏思考轻点头 (Thinking)",
+      "label": "看公屏挑眉点头 (Thinking)",
       "role": "thinking",
-      "tier": "calm",
-      "weight": 30.0,
-      "cooldown_sec": 8.0,
+      "tier": "medium",
+      "weight": 28.0,
+      "cooldown_sec": 12.0,
       "clip_url": "/packs/demo-gamer-kiko/clips/idle_read_chat_nod.mp4",
       "start_anchor": "F_home",
       "end_anchor": "F_home",
@@ -92,15 +128,27 @@
     },
     {
       "id": "idle_stretch_smile",
-      "label": "舒展歪头微笑 (Rare)",
+      "label": "歪头挑眉彩蛋 (Rare)",
       "role": "idle",
       "tier": "rare",
       "weight": 10.0,
-      "cooldown_sec": 25.0,
+      "cooldown_sec": 32.0,
       "clip_url": "/packs/demo-gamer-kiko/clips/idle_stretch_smile.mp4",
       "start_anchor": "F_home",
       "end_anchor": "F_home",
       "duration_sec": 4.0
+    },
+    {
+      "id": "idle_listen_calm",
+      "label": "托颌挑眉读弹幕 (Listen)",
+      "role": "idle",
+      "tier": "calm",
+      "weight": 50.0,
+      "cooldown_sec": 6.0,
+      "clip_url": "/packs/demo-gamer-kiko/clips/idle_listen_calm.mp4",
+      "start_anchor": "F_listen",
+      "end_anchor": "F_listen",
+      "duration_sec": 5.0
     }
   ],
   "dock_transitions": [
@@ -109,6 +157,13 @@
       "from_anchor": "F_home",
       "to_anchor": "F_listen",
       "clip_url": "/packs/demo-gamer-kiko/clips/dock_to_listen.mp4",
+      "duration_sec": 3.0
+    },
+    {
+      "id": "return_to_home",
+      "from_anchor": "F_listen",
+      "to_anchor": "F_home",
+      "clip_url": "/packs/demo-gamer-kiko/clips/return_to_home.mp4",
       "duration_sec": 3.0
     }
   ],
@@ -123,56 +178,92 @@
   },
   "instant_clips": [
     {
-      "id": "instant_hello",
+      "id": "instant_hello_1",
       "event": "chat",
       "intent": "hello",
       "gift_tier": "",
       "pattern": "^(?:hi|hello|hey)(?:[!！?？~～.\\s]*$)|^(?:哈喽|你好|您好|晚上好|在吗|嗨)|(刚来|进房|报道)",
-      "text": "哟欢迎大佬进房！今天准备双排上分还是看我带飞呀？",
-      "clip_url": "/packs/demo-gamer-kiko/clips/instant_hello.mp4",
+      "text": "哟欢迎大佬进房！今晚双排上分走起啊！",
+      "clip_url": "/packs/demo-gamer-kiko/clips/instant_hello_1.mp4",
       "start_anchor": "F_home",
       "end_anchor": "F_home",
-      "duration_sec": 4.0
+      "duration_sec": 4.1
     },
     {
-      "id": "instant_gift",
+      "id": "instant_hello_2",
+      "event": "chat",
+      "intent": "hello",
+      "gift_tier": "",
+      "pattern": "^(?:hi|hello|hey)(?:[!！?？~～.\\s]*$)|^(?:哈喽|你好|您好|晚上好|在吗|嗨)|(刚来|进房|报道)",
+      "text": "哈喽兄弟们晚上好，这把看我秀翻对面！",
+      "clip_url": "/packs/demo-gamer-kiko/clips/instant_hello_2.mp4",
+      "start_anchor": "F_home",
+      "end_anchor": "F_home",
+      "duration_sec": 4.1
+    },
+    {
+      "id": "instant_gift_1",
       "event": "gift",
       "intent": "gift",
       "gift_tier": "",
       "pattern": "(礼物|送你|小心心|玫瑰|火箭|嘉年华|比心|打赏)",
-      "text": "感谢老板投喂！这波必须给你秀个极限操作，冲冲冲！",
-      "clip_url": "/packs/demo-gamer-kiko/clips/instant_gift.mp4",
+      "text": "感谢老板投喂！这波必须给你拿个五杀回礼！",
+      "clip_url": "/packs/demo-gamer-kiko/clips/instant_gift_1.mp4",
       "start_anchor": "F_home",
       "end_anchor": "F_home",
-      "duration_sec": 4.0
+      "duration_sec": 4.1
     },
     {
-      "id": "instant_hype_gg",
+      "id": "instant_gift_2",
+      "event": "gift",
+      "intent": "gift",
+      "gift_tier": "",
+      "pattern": "(礼物|送你|小心心|玫瑰|火箭|嘉年华|比心|打赏)",
+      "text": "谢谢大哥刷的礼物，排面拉满冲冲冲！",
+      "clip_url": "/packs/demo-gamer-kiko/clips/instant_gift_2.mp4",
+      "start_anchor": "F_home",
+      "end_anchor": "F_home",
+      "duration_sec": 4.1
+    },
+    {
+      "id": "instant_hype_gg_1",
       "event": "chat",
       "intent": "hype_gg",
       "gift_tier": "",
       "pattern": "(666|牛逼|nb|帅|gg|漂亮|绝了)",
-      "text": "漂亮！！这波极限操作帅不帅？公屏 666 刷起来！",
-      "clip_url": "/packs/demo-gamer-kiko/clips/instant_hype_gg.mp4",
+      "text": "漂亮！这波极限操作帅不帅？公屏六六六刷起来！",
+      "clip_url": "/packs/demo-gamer-kiko/clips/instant_hype_gg_1.mp4",
       "start_anchor": "F_home",
       "end_anchor": "F_home",
-      "duration_sec": 4.0
+      "duration_sec": 4.1
+    },
+    {
+      "id": "instant_hype_gg_2",
+      "event": "chat",
+      "intent": "hype_gg",
+      "gift_tier": "",
+      "pattern": "(666|牛逼|nb|帅|gg|漂亮|绝了)",
+      "text": "必须拿捏好吧！下波团战直接接管比赛！",
+      "clip_url": "/packs/demo-gamer-kiko/clips/instant_hype_gg_2.mp4",
+      "start_anchor": "F_home",
+      "end_anchor": "F_home",
+      "duration_sec": 4.1
     }
   ],
   "demo_live_replies": [
     {
       "id": "demo_live_reply_1",
       "clip_url": "/packs/demo-gamer-kiko/clips/demo_live_reply_1.mp4",
-      "text": "收到弹幕啦兄弟！下把开黑缺个给力队友就等你上车～",
-      "duration_sec": "4.0"
+      "text": "收到弹幕啦兄弟，下把开黑缺个给力队友就等你上车了。",
+      "duration_sec": "5.1"
     },
     {
       "id": "demo_live_reply_2",
       "clip_url": "/packs/demo-gamer-kiko/clips/demo_live_reply_2.mp4",
-      "text": "放心吧这局手感火热，看我待会直接把对面拿捏住！",
-      "duration_sec": "4.0"
+      "text": "放心吧这局手感火热，看我待会直接把对面全部拿捏住！",
+      "duration_sec": "5.1"
     }
   ],
   "qa_passed": true,
-  "qa_max_mad": 20.1852
+  "qa_max_mad": 19.6129
 }

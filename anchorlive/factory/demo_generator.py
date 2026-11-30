@@ -659,7 +659,7 @@ def _scale_to_demo_mp4(in_mp4: Path, out_mp4: Path, *, keep_audio: bool = False)
 async def render_gemini_demo_pack(
     pack_id: str,
     *,
-    api_key: str,
+    api_key: str = "",
     packs_dir: Path | None = None,
     video_model: str = "gemini-omni-1.2-flash",
     tts_model: str = "gemini-3.8-flash-tts",
@@ -667,11 +667,14 @@ async def render_gemini_demo_pack(
     concurrency: int = 2,
     save_to_starter_assets: bool = True,
     force: bool = False,
+    vertex_project: str = "",
+    vertex_location: str = "us-central1",
 ) -> Path:
-    """Upgrade a starter beauty pack to real AI video (Gemini Omni 1.2 Flash) with native lip-synced audio."""
+    """Upgrade a starter beauty pack to real AI video (Gemini / Vertex AI) with native lip-synced audio."""
     from anchorlive.factory.builder import PackBuilder
     from anchorlive.providers.base import ProviderError
-    from anchorlive.providers.gemini_provider import GeminiTTSProvider, GeminiVideoProvider
+    from anchorlive.providers.gemini_provider import GeminiTTSProvider, GeminiVideoProvider, VertexAIVideoProvider
+    from anchorlive.providers.tts import EdgeTTSProvider
     import json
     import shutil
 
@@ -700,9 +703,20 @@ async def render_gemini_demo_pack(
     f_home_img.save(f_home_png)
     f_listen_img.save(f_listen_png)
 
-    vid_p = GeminiVideoProvider(api_key=api_key, model=video_model)
-    fallback_vid_p = GeminiVideoProvider(api_key=api_key, model="gemini-omni-1.1-flash") if video_model != "gemini-omni-1.1-flash" else None
-    tts_p = GeminiTTSProvider(api_key=api_key, model=tts_model)
+    if vertex_project:
+        fallback_model = (
+            "veo-3.1-lite-generate-001" if video_model == "veo-3.1-fast-generate-001" else "veo-3.1-fast-generate-001"
+        )
+        ordered_models = list(dict.fromkeys([video_model, fallback_model]))
+        vid_providers = [
+            VertexAIVideoProvider(project_id=vertex_project, location=vertex_location, model=m)
+            for m in ordered_models
+        ]
+    else:
+        ordered_models = list(dict.fromkeys([video_model, "gemini-omni-1.1-flash"]))
+        vid_providers = [GeminiVideoProvider(api_key=api_key, model=m) for m in ordered_models]
+    exhausted_models: set[str] = set()
+    tts_p = GeminiTTSProvider(api_key=api_key, model=tts_model) if api_key else EdgeTTSProvider()
     voice_map = {
         "demo-midnight-linxi": "Aoede",
         "demo-beauty-joanne": "Kore",
@@ -785,32 +799,33 @@ async def render_gemini_demo_pack(
             return dur
         raw_mp4 = clips_dir / f"_raw_{cid}.mp4"
         async with sem:
-            print(f"  [Gemini Video] {pack_id}/{cid} ({dur_sec}s, {resolution}, audio={keep_audio})...", flush=True)
-            try:
-                await vid_p.generate_video(
-                    prompt=prompt,
-                    first_frame=first_p,
-                    last_frame=last_p,
-                    output_path=raw_mp4,
-                    duration_sec=dur_sec,
-                    resolution=resolution,
-                    ratio="9:16",
-                    generate_audio=keep_audio,
-                )
-            except ProviderError as exc:
-                if fallback_vid_p is None:
-                    raise
-                print(f"  [Fallback -> {fallback_vid_p.model}] {pack_id}/{cid} ({exc})", flush=True)
-                await fallback_vid_p.generate_video(
-                    prompt=prompt,
-                    first_frame=first_p,
-                    last_frame=last_p,
-                    output_path=raw_mp4,
-                    duration_sec=dur_sec,
-                    resolution=resolution,
-                    ratio="9:16",
-                    generate_audio=keep_audio,
-                )
+            print(f"  [AI Video] {pack_id}/{cid} ({dur_sec}s, {resolution}, audio={keep_audio})...", flush=True)
+            last_exc: Exception | None = None
+            active_providers = [p for p in vid_providers if p.model not in exhausted_models] or vid_providers
+            for idx_p, prov in enumerate(active_providers):
+                try:
+                    await prov.generate_video(
+                        prompt=prompt,
+                        first_frame=first_p,
+                        last_frame=last_p,
+                        output_path=raw_mp4,
+                        duration_sec=dur_sec,
+                        resolution=resolution,
+                        ratio="9:16",
+                        generate_audio=keep_audio,
+                    )
+                    last_exc = None
+                    break
+                except ProviderError as exc:
+                    last_exc = exc
+                    msg_l = str(exc).lower()
+                    if "429" in msg_l or "too_many_requests" in msg_l or "resource_exhausted" in msg_l:
+                        exhausted_models.add(prov.model)
+                    if idx_p + 1 < len(active_providers):
+                        next_m = active_providers[idx_p + 1].model
+                        print(f"  [Fallback -> {next_m}] {pack_id}/{cid} ({exc})", flush=True)
+            if last_exc is not None:
+                raise last_exc
             _scale_to_demo_mp4(raw_mp4, out_mp4, keep_audio=keep_audio)
             raw_mp4.unlink(missing_ok=True)
         info = ffprobe_media(out_mp4)
@@ -997,7 +1012,7 @@ async def render_gemini_demo_pack(
         width=DEMO_W,
         height=DEMO_H,
         is_demo=True,
-        render_engine=f"gemini:{video_model}+native_audio",
+        render_engine=f"{'vertex' if vertex_project else 'gemini'}:{video_model}+native_audio",
         anchors={
             "F_home": AnchorSpec(id="F_home", image_url=f"/packs/{pack_id}/anchors/F_home.png", width=DEMO_W, height=DEMO_H),
             "F_listen": AnchorSpec(id="F_listen", image_url=f"/packs/{pack_id}/anchors/F_listen.png", width=DEMO_W, height=DEMO_H),

@@ -12,7 +12,7 @@
   "width": 480,
   "height": 854,
   "is_demo": true,
-  "render_engine": "gemini:gemini-omni-1.2-flash+native_audio_partial",
+  "render_engine": "vertex:gemini-omni-1.2-flash+native_audio",
   "primary_anchor": "F_home",
   "listen_anchor": "F_listen",
   "anchors": {
@@ -214,30 +214,54 @@
       "duration_sec": 4.1
     },
     {
-      "id": "instant_goodnight",
+      "id": "instant_gift_2",
+      "event": "gift",
+      "intent": "gift",
+      "gift_tier": "",
+      "pattern": "(礼物|送你|小心心|玫瑰|火箭|嘉年华|比心|打赏)",
+      "text": "收到你的心意啦，今晚有你陪真好。",
+      "clip_url": "/packs/demo-midnight-linxi/clips/instant_gift_2.mp4",
+      "start_anchor": "F_home",
+      "end_anchor": "F_home",
+      "duration_sec": 4.1
+    },
+    {
+      "id": "instant_goodnight_1",
       "event": "chat",
       "intent": "goodnight",
       "gift_tier": "",
       "pattern": "(晚安|睡觉|下播|明天见|拜拜)",
-      "text": "晚安啦宝子，早点盖好被子休息，明天还在这里等你喔～",
-      "clip_url": "/packs/demo-midnight-linxi/clips/instant_goodnight.mp4",
+      "text": "晚安啦宝子，早点休息明天还在这里等你。",
+      "clip_url": "/packs/demo-midnight-linxi/clips/instant_goodnight_1.mp4",
       "start_anchor": "F_home",
       "end_anchor": "F_home",
-      "duration_sec": 4.0
+      "duration_sec": 4.1
+    },
+    {
+      "id": "instant_goodnight_2",
+      "event": "chat",
+      "intent": "goodnight",
+      "gift_tier": "",
+      "pattern": "(晚安|睡觉|下播|明天见|拜拜)",
+      "text": "快去盖好被子睡个好觉喔，晚安好梦。",
+      "clip_url": "/packs/demo-midnight-linxi/clips/instant_goodnight_2.mp4",
+      "start_anchor": "F_home",
+      "end_anchor": "F_home",
+      "duration_sec": 4.1
     }
   ],
   "demo_live_replies": [
     {
       "id": "demo_live_reply_1",
       "clip_url": "/packs/demo-midnight-linxi/clips/demo_live_reply_1.mp4",
-      "text": "哈哈看到你的弹幕啦，今晚不管多忙都记得先歇一口气喔～",
-      "duration_sec": "4.0"
+      "text": "哈哈看到你的弹幕啦，今晚不管多忙都记得先歇一口气喔。",
+      "duration_sec": "5.1"
     },
     {
       "id": "demo_live_reply_2",
       "clip_url": "/packs/demo-midnight-linxi/clips/demo_live_reply_2.mp4",
-      "text": "这个梗我接住啦！能在这里陪你聊会儿天超开心的。",
-      "duration_sec": "4.0"
+      "text": "这个话题我接住啦，能在这里陪你聊会儿天真的超开心。",
+      "duration_sec": "5.1"
     }
   ],
   "qa_passed": true,

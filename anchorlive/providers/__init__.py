@@ -16,7 +16,13 @@ from .comfyui import ComfyUIImageProvider, ComfyUIVideoProvider
 from .external_video import KlingVideoProvider, MiniMaxVideoProvider, ViduVideoProvider, WaveSpeedVideoProvider
 from .fablun import FABLUN_CATALOG_HIGHLIGHTS, FablunClient, FablunImageProvider, FablunVideoProvider
 from .fal_provider import FalImageProvider, FalVideoProvider
-from .gemini_provider import GeminiImageProvider, GeminiLLMProvider, GeminiTTSProvider, GeminiVideoProvider
+from .gemini_provider import (
+    GeminiImageProvider,
+    GeminiLLMProvider,
+    GeminiTTSProvider,
+    GeminiVideoProvider,
+    VertexAIVideoProvider,
+)
 from .openai_compat import OpenAICompatLLMProvider, OpenAIImageProvider
 from .tts import (
     EdgeTTSProvider,
@@ -54,6 +60,7 @@ __all__ = [
     "OpenAITTSProvider",
     "ProviderError",
     "TTSProvider",
+    "VertexAIVideoProvider",
     "VideoProvider",
     "ViduVideoProvider",
     "WaveSpeedVideoProvider",
